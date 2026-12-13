@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Orbit — An offline workspace for Windows and Android</title>
+<meta name="description" content="Try Orbit’s linked notes, daily journal, task list and focus timer. Explore the private beta through a hands-on example.">
+<link rel="icon" href="mark.jpeg">
+<link rel="stylesheet" href="style.css">
+<script src="preview.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v14m-4 2a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M21 11a9 9 0 1 1-5-7m-8 7 4 4L21 5"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14V9m0-7v4M9 2h6m3 6 2-2"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+</svg>
+<header class="wrap">
+<a href="#top" aria-label="Orbit home" class="logo"><span><img src="mark.jpeg" alt=""></span>orbit</a>
+<nav aria-label="Main"><a href="#preview">Preview</a><a href="#about">About</a><button id="theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button></nav>
+</header>
+<main id="top" class="wrap">
+<section class="intro" aria-labelledby="title">
+<div><h1 id="title">One thing<br>at a time.</h1>
+<p>Orbit brings notes, a daily journal, tasks and a focus timer together in one offline workspace for Windows and Android.</p>
+<a href="#preview" class="cta">Try the preview <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="dial">
+<svg class="orbit" viewBox="0 0 600 440" aria-hidden="true">
+<defs><path id="ticks" d="M300 50v9"/><g id="ten"></g></defs>
+<ellipse cx="300" cy="220" rx="308" ry="70" transform="rotate(-26 300 220)" class="path"/>
+<circle cx="300" cy="220" r="179" class="face"/>
+<g id="scale"></g>
+<path d="M23.17 355.02a308 70 -26 0 0 553.66 -270.04" class="path"/>
+<circle cx="513" cy="66" r="11" class="bead"/>
+</svg>
+<div class="digits"><span id="clock">25:00</span><button id="start" aria-label="Start focus timer">Start focus</button></div>
+</div>
+</section>
+
+<section id="preview" aria-label="Interactive Orbit preview">
+<div class="bar"><h2>Inside Orbit</h2><button id="reset" title="Reset all preview examples"><svg><use href="#restart"/></svg>Reset demo</button></div>
+<div class="stage">
+<div class="tabs" role="tablist" aria-label="Try Orbit">
+<button id="tab-notes" role="tab" aria-controls="notes" aria-selected="true"><svg><use href="#paper"/></svg>Notes</button>
+<button id="tab-journal" role="tab" aria-controls="journal" aria-selected="false" tabindex="-1"><svg><use href="#book"/></svg>Journal</button>
+<button id="tab-tasks" role="tab" aria-controls="tasks" aria-selected="false" tabindex="-1"><svg><use href="#check"/></svg>Tasks</button>
+<button id="tab-focus" role="tab" aria-controls="focus" aria-selected="false" tabindex="-1"><svg><use href="#timer"/></svg>Focus</button>
+</div>
+<div role="tabpanel" id="notes" aria-labelledby="tab-notes">
+<div class="notelist"><h3>Photo journal</h3><div id="pages"></div></div>
+<div class="sheet">
+<h3 id="noteTitle"></h3>
+<textarea id="body" aria-label="Edit the sample note" spellcheck="false"></textarea>
+<button id="related"></button>
+</div>
+</div>
+<div role="tabpanel" id="journal" aria-labelledby="tab-journal" hidden>
+<div class="sheet"><h3 id="date"></h3>
+<div id="week" aria-label="Choose a day"></div>
+<textarea id="entry" aria-label="Edit this example journal entry" placeholder="What would you like to remember about this day?"></textarea></div>
+</div>
+<div role="tabpanel" id="tasks" aria-labelledby="tab-tasks" hidden>
+<div class="sheet"><h3>Before the next shoot</h3><div id="todo"></div>
+<form><input aria-label="Add an example task" required maxlength="90" placeholder="Add a task"><button aria-label="Add task"><svg><use href="#plus"/></svg></button></form></div>
+</div>
+<div role="tabpanel" id="focus" aria-labelledby="tab-focus" hidden>
+<div class="sheet"><div id="modes"><button>Focus</button><button>Short break</button><button>Long break</button></div>
+<div id="time" role="timer">25:00</div><div class="controls"><button id="again" aria-label="Reset timer"><svg><use href="#restart"/></svg></button><button id="go">Start</button></div><p id="target"></p></div>
+</div>
+</div>
+<p class="hint">These are sample pages. Try an edit, then reload to clear your changes.</p>
+</section>
+<section id="about">
+<h2>About Orbit</h2>
+<div>
+<details open><summary>Where does my work live?</summary><p>The Windows and Android apps save your work on your device. You can write, search and plan offline without creating an account. The examples above run separately in this tab.</p></details>
+<details><summary>Can I move notes between devices?</summary><p>In Orbit, select the notes you want to send, including any linked pages. Transfer the file privately and review changes on the other device. The file includes attached media and is unencrypted.</p></details>
+<details><summary>When can I get the app?</summary><p>Orbit is in private beta for Windows and Android. There’s no public release date yet.</p></details>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>Orbit · Private beta</span><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
+</body>
+</html>
