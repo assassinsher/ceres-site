@@ -47,7 +47,10 @@ function openPage(i) {
 pages.forEach((name,i)=>button($('pages'),name,()=>openPage(i)));
 $('related').onclick=()=>openPage((current+1)%3);
 $('body').oninput=e=>notes[current]=e.target.value;
-const dates = Array.from({length:7},(_,i)=>new Date(2026,10,2+i));
+const monday = new Date();
+monday.setDate(monday.getDate() - (monday.getDay()+6)%7);
+const dates = Array.from({length:7},(_,i)=>
+  new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i));
 function openDay(i) {
   day = i;
   $('date').textContent=dates[i].toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
@@ -107,8 +110,12 @@ function paint() {
   $('start').textContent=label+' '+(mode?'break':'focus');
   $('start').setAttribute('aria-label', $('start').textContent+' timer');
   $('start').classList.toggle('running',!!deadline);
-  const a=-.57+2*Math.PI*(1-left/(1000*durations[mode]));
+  const progress=1-left/(1000*durations[mode]);
+  document.querySelector('.elapsed').setAttribute('stroke-dasharray', (100*progress)+' 100');
+  const a=-.57+2*Math.PI*progress;
   const bead=document.querySelector('.bead');
+  const behind = Math.sin(a)<0 && Math.hypot(308*Math.cos(a),70*Math.sin(a))<179;
+  bead.style.visibility=behind?'hidden':'visible';
   bead.setAttribute('cx',300+308*Math.cos(a));
   bead.setAttribute('cy',220+70*Math.sin(a));
   bead.setAttribute('transform','rotate(-26 300 220)');
