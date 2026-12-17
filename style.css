@@ -78,7 +78,7 @@ form input{flex:1;min-width:0}
 #target{margin-top:8px;color:var(--muted);overflow-wrap:anywhere;font-size:14px}
 .dial{position:relative;container-type:inline-size;user-select:none;max-width:320px;margin:auto}
 .dial-art{width:100%;height:auto;display:block;overflow:visible}
-.orbit{stroke:var(--track);stroke-width:13}
+.ring{stroke:var(--track);stroke-width:13}
 .face{fill:var(--sheet);stroke-width:17}
 .elapsed{stroke:var(--track);stroke-width:5;stroke-linecap:butt}
 .bead{fill:var(--ink);stroke:none}
