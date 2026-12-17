@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const tabs = Array.from(document.querySelectorAll('[role=tab]'));
 function select(tab) {
+  document.querySelector('.screens').scrollTop = 0;
   for (const button of tabs) {
     const active = tab === button;
     button.setAttribute('aria-selected', active);
@@ -104,9 +105,8 @@ const durations=[1500,300,900];
 let mode, left, deadline;
 function paint() {
   const seconds=Math.ceil(left/1000);
-  $('clock').textContent=$('time').textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  $('clock').textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
   const label=deadline?'Pause':left===0?'Restart':left<durations[mode]*1000?'Resume':'Start';
-  $('go').textContent=label;
   $('start').textContent=label+' '+(mode?'break':'focus');
   $('start').setAttribute('aria-label', $('start').textContent+' timer');
   $('start').classList.toggle('running',!!deadline);
@@ -124,6 +124,7 @@ function phase(i) {
   mode=i;
   left=durations[i]*1000;
   deadline=0;
+  syncTimer();
   modes.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   target();
   paint();
@@ -132,18 +133,24 @@ modes.forEach((b,i)=>b.onclick=()=>{if(mode!==i)phase(i)});
 function tick() {
   if(!deadline) return;
   left=Math.max(0,deadline-Date.now());
-  if(!left)deadline=0;
+  if(!left){deadline=0;syncTimer()}
   paint();
 }
-$('start').onclick=$('go').onclick=()=>{
+$('start').onclick=()=>{
   if(deadline){tick();deadline=0}
   else {if(!left)left=durations[mode]*1000; deadline=Date.now()+left}
+  syncTimer();
   paint();
 };
 $('again').onclick=()=>phase(mode);
-setInterval(tick,250);
-document.addEventListener('visibilitychange',tick);
+let ticker;
+function syncTimer(){
+  clearInterval(ticker);
+  if (deadline && !document.hidden) ticker=setInterval(tick, 250);
+}
+document.addEventListener('visibilitychange',()=>{tick();syncTimer()});
 function reset() {
+  document.querySelector('.screens').scrollTop = 0;
   notes=[
     'Walk down to the harbor just after sunset. There’s a moment when the sky and the water turn the same shade of blue.\n\nTry one frame with the ferry lights in the distance.',
     'The wooden jetty faces west. There’s a clear view of the lighthouse from the last bench.\n\nBring the small tripod and a warm jacket.',

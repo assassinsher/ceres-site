@@ -7,8 +7,8 @@
 <title>Ceres — Offline notes, journal and tasks for Android</title>
 <meta name="description" content="Try the Ceres workspace in your browser, then download the Android public beta. Write linked notes, keep a daily journal, plan tasks and start a focus timer offline.">
 <link rel="icon" href="ceres.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script src="preview.js" defer></script>
+<link rel="stylesheet" href="style.css?v=27">
+<script src="preview.js?v=27" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -25,18 +25,74 @@
 </svg>
 <header class="wrap">
 <a href="#top" aria-label="Ceres home" class="logo"><img src="ceres.webp" alt="Ceres" width="2048" height="2048"></a>
-<nav aria-label="Main"><a href="#preview">Preview</a><a href="#about">About</a><button id="theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button></nav>
+<nav aria-label="Main"><a href="#preview">Demo</a><a href="#about">FAQ</a><button id="theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button></nav>
 </header>
 <main class="wrap">
 <section class="intro" aria-labelledby="title">
-<div><h1 id="title">One thing<br>at a time.</h1>
-<p>Write notes, keep a journal and plan your day in Ceres. Start a focus timer when you’re ready to work. Everything runs offline on Android.</p>
+<div class="copy">
+<h1 id="title">A notebook<br>for your day.</h1>
+<p>Jot down a thought, plan a task or make time to focus. Ceres keeps your notes and journal on your Android device, even offline.</p>
 <div class="actions">
-<a href="https://github.com/assassinsher/orbit-site/releases/download/v0.24.0/Ceres-0.24.0-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download Android APK</a>
+<a href="https://github.com/assassinsher/orbit-site/releases/download/v0.24.0/Ceres-0.24.0-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
 <a href="#preview"><span>Try<span class="long-label"> the</span> demo</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
-<div class="release">Public beta 0.24.0 · Build 26 <a href="https://github.com/assassinsher/orbit-site/releases/download/v0.24.0/SHA256SUMS.txt">SHA-256</a></div>
+<div class="release">Android beta 0.24.0 · 48 MB <a href="https://github.com/assassinsher/orbit-site/releases/download/v0.24.0/SHA256SUMS.txt">SHA-256</a></div>
 </div>
+
+<section id="preview" aria-label="Interactive Ceres preview">
+<div class="stage">
+<div class="bar"><span><img src="ceres.svg" alt="" width="26" height="26">Personal</span>
+<button id="reset" aria-label="Reset demo" title="Reset demo"><svg><use href="#restart"/></svg></button></div>
+<div class="screens">
+<div role="tabpanel" id="notes" aria-labelledby="tab-notes">
+<div class="sheet">
+<div id="pages" aria-label="Sample notes"></div>
+<div class="harbor" aria-hidden="true">
+<svg viewBox="0 0 360 140" preserveAspectRatio="xMidYMid slice" fill="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#aaa"/><stop offset="1" stop-color="#f3f3f3"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#aaa"/><stop offset="1" stop-color="#555"/></linearGradient>
+<pattern id="water" width="84" height="12" patternUnits="userSpaceOnUse">
+<path stroke="#eee" stroke-width=".65" opacity=".42" d="M2 3h28m6 0h6m12 4h25m-67 3h24m9 0h6M0 7h6"/>
+</pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h360v89H0z"/>
+<circle cx="119" cy="54" r="24" fill="#fafafa"/>
+<path fill="#b0b0b0" d="M0 58l28-6 23 4 20-3 60 18 24-6 28-3 26-8 13 4 27-9 34 14 32-4 45-15v50H0z"/>
+<path fill="#898989" d="M0 58l42 8 35-4 28 7 41 8 47-5 15 3 22-4 44-7 45 2 41-10v34H0z"/>
+<path fill="url(#sea)" d="M0 83h360v57H0z"/>
+<path fill="url(#water)" d="M0 83h360v57H0z"/>
+<path stroke="#fff" stroke-width="1.2" opacity=".85" d="M89 85h49m-30 3h35m-51 3h29m-16 3h31m-26 4h21m-34 4h24m-15 5h26m-19 5h10m-19 6h25m-13 7h16m-25 7h11"/>
+<path fill="#535353" d="M0 66l17 1 9 4 18 1 23 7 23 4H0z"/>
+<path fill="#353535" d="M215 88l12-4 8-1 7-5 18-2 6-5 16 1 10 3 12-7 23-2 15-4 18-1v27z"/>
+<path fill="#f3f3f3" d="M264 74l4-35h8l4 35z"/>
+<path fill="#444" d="M272 39h4l4 35h-6z"/>
+<path fill="#252525" d="M265 37h14v3h-14zm2-8h10v8h-10zm-2 0l7-5 7 5zM284 63h15v9h-15zm-3 0l10-7 11 7z"/>
+<path fill="#fafafa" d="M268 31h4v4h-4zm18 34h3v3h-3z"/>
+<path stroke="#181818" stroke-width="1.4" d="M272 25v-5M269 48v4m0 8v4M58 40q4-1 7 3 2-5 7-5m5-9q4 0 5 2 2-4 6-4m103 20q4 0 6 3 3-4 6-4"/>
+<path fill="#222" d="M143 94h45l-7 5h-34zm6-5h32v5h-32zm6-5h17v5h-17z"/>
+<path stroke="#eee" stroke-dasharray="3 2" stroke-width="2" d="M151 91h28m-22-5h13"/>
+<path stroke="#202020" stroke-width="1.2" d="M164 85v-7m-3 3h6"/>
+<path stroke="#eee" d="M123 100h40m-27 2h16"/>
+<path fill="#191919" d="M360 96l-62 9-83 35h145zm-64 14V92h4v18zm42 0V84h6v26zm-72 15v-24h5v24z"/>
+</svg>
+</div>
+<h3 id="noteTitle"></h3>
+<textarea id="body" aria-label="Edit the sample note" spellcheck="false"></textarea>
+<button id="related"></button>
+</div>
+</div>
+<div role="tabpanel" id="journal" aria-labelledby="tab-journal" hidden>
+<div class="sheet"><h3 id="date"></h3>
+<div id="week" aria-label="Choose a day"></div>
+<textarea id="entry" aria-label="Edit this example journal entry" placeholder="What would you like to remember about this day?"></textarea></div>
+</div>
+<div role="tabpanel" id="tasks" aria-labelledby="tab-tasks" hidden>
+<div class="sheet"><h3>Photo walk</h3><div id="todo"></div>
+<form><input aria-label="Add an example task" required maxlength="90" placeholder="Add a task"><button aria-label="Add task"><svg><use href="#plus"/></svg></button></form></div>
+</div>
+<div role="tabpanel" id="focus" aria-labelledby="tab-focus" hidden>
+<div class="sheet"><div id="modes"><button>Focus</button><button>Short break</button><button>Long break</button></div>
 <div class="dial">
 <svg class="dial-art" viewBox="0 0 600 440" aria-hidden="true">
 <defs><path id="ticks" d="M300 50v9"/></defs>
@@ -49,54 +105,31 @@
 </svg>
 <div class="digits"><span id="clock" role="timer">25:00</span><button id="start" aria-label="Start focus timer">Start focus</button></div>
 </div>
-</section>
-
-<section id="preview" aria-label="Interactive Ceres preview">
-<div class="bar"><h2>Inside Ceres</h2><button id="reset" title="Reset all preview examples"><svg><use href="#restart"/></svg>Reset demo</button></div>
-<div class="stage">
+<button id="again" aria-label="Reset timer"><svg><use href="#restart"/></svg>Reset timer</button><p id="target"></p></div>
+</div>
+</div>
 <div class="tabs" role="tablist" aria-label="Try Ceres">
 <button id="tab-notes" role="tab" aria-controls="notes" aria-selected="true"><svg><use href="#paper"/></svg>Notes</button>
 <button id="tab-journal" role="tab" aria-controls="journal" aria-selected="false" tabindex="-1"><svg><use href="#book"/></svg>Journal</button>
 <button id="tab-tasks" role="tab" aria-controls="tasks" aria-selected="false" tabindex="-1"><svg><use href="#check"/></svg>Tasks</button>
 <button id="tab-focus" role="tab" aria-controls="focus" aria-selected="false" tabindex="-1"><svg><use href="#timer"/></svg>Focus</button>
 </div>
-<div role="tabpanel" id="notes" aria-labelledby="tab-notes">
-<div class="notelist"><h3>Photo journal</h3><div id="pages"></div></div>
-<div class="sheet">
-<h3 id="noteTitle"></h3>
-<textarea id="body" aria-label="Edit the sample note" spellcheck="false"></textarea>
-<button id="related"></button>
 </div>
-</div>
-<div role="tabpanel" id="journal" aria-labelledby="tab-journal" hidden>
-<div class="sheet"><h3 id="date"></h3>
-<div id="week" aria-label="Choose a day"></div>
-<textarea id="entry" aria-label="Edit this example journal entry" placeholder="What would you like to remember about this day?"></textarea></div>
-</div>
-<div role="tabpanel" id="tasks" aria-labelledby="tab-tasks" hidden>
-<div class="sheet"><h3>Before the next shoot</h3><div id="todo"></div>
-<form><input aria-label="Add an example task" required maxlength="90" placeholder="Add a task"><button aria-label="Add task"><svg><use href="#plus"/></svg></button></form></div>
-</div>
-<div role="tabpanel" id="focus" aria-labelledby="tab-focus" hidden>
-<div class="sheet"><div id="modes"><button>Focus</button><button>Short break</button><button>Long break</button></div>
-<div id="time" role="timer">25:00</div><div class="controls"><button id="again" aria-label="Reset timer"><svg><use href="#restart"/></svg></button><button id="go">Start</button></div><p id="target"></p></div>
-</div>
-</div>
-<p class="hint">Edit the samples in this tab. Reset the demo or reload the page to clear your changes.</p>
+<p class="hint">Try the demo. Edits clear when you reload.</p>
+</section>
 </section>
 <section id="about">
-<h2>About Ceres</h2>
+<h2>Getting started</h2>
 <div>
-<details open><summary>How do I install the Android beta?</summary>
+<details open><summary>How do I install Ceres?</summary>
 <p>Download the 48 MB APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This beta was tested on an Android 15 emulator.</p>
 <p>Ceres installs alongside Orbit and keeps its files separate. Your notes do not transfer automatically. Keep Orbit installed while you move them.</p>
 </details>
 <details><summary>Where does my work live?</summary><p>Ceres saves your work on your device. You can write, search and plan offline without creating an account. The examples above run separately in this tab.</p></details>
 <details><summary>Can I move notes between devices?</summary><p>Open Local files and choose Send notes. Select the notes and any linked pages you want to include. The file contains attached media and is unencrypted, so transfer it privately. On your other device, choose Receive notes and review the changes.</p></details>
-<details><summary>Who made Ceres?</summary><p>Developed by assassinsher. Find version details and open-source credits in Settings → About Ceres, or read the <a href="https://github.com/assassinsher/orbit-site/releases/download/v0.24.0/THIRD-PARTY-NOTICES.txt"><u>third-party notices</u></a>.</p></details>
 </div>
 </section>
 </main>
-<footer class="wrap"><span>Developer · assassinsher</span><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><a href="https://github.com/assassinsher/orbit-site/releases/download/v0.24.0/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
 </body>
 </html>
