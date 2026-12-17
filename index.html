@@ -7,8 +7,8 @@
 <title>Ceres — Offline notes, journal and tasks for Android</title>
 <meta name="description" content="Try the Ceres workspace in your browser, then download the Android public beta. Write linked notes, keep a daily journal, plan tasks and start a focus timer offline.">
 <link rel="icon" href="ceres.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=27">
-<script src="preview.js?v=27" defer></script>
+<link rel="stylesheet" href="style.css?v=28">
+<script src="preview.js?v=28" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -95,17 +95,21 @@
 <div class="sheet"><div id="modes"><button>Focus</button><button>Short break</button><button>Long break</button></div>
 <div class="dial">
 <svg class="dial-art" viewBox="0 0 600 440" aria-hidden="true">
-<defs><path id="ticks" d="M300 50v9"/></defs>
-<ellipse cx="300" cy="220" rx="308" ry="70" transform="rotate(-26 300 220)" class="path"/>
-<circle cx="300" cy="220" r="179" class="face"/>
-<circle cx="300" cy="220" r="179" class="elapsed" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 300 220)"/>
-<g id="scale"></g>
-<path d="M23.17 355.02a308 70 -26 0 0 553.66 -270.04" class="path"/>
-<circle cx="513" cy="66" r="11" class="bead"/>
+<g transform="rotate(-27 300 220)">
+  <ellipse cx="300" cy="220" rx="310" ry="86" class="orbit"/>
+  <circle cx="300" cy="220" r="179" class="face"/>
+  <path d="M-10 220a310 86 0 0 0 620 0" class="orbit"/>
+  <circle cx="540" cy="166" r="21" class="bead"/>
+</g>
+<circle cx="300" cy="220" r="158" class="elapsed" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 300 220)"/>
 </svg>
-<div class="digits"><span id="clock" role="timer">25:00</span><button id="start" aria-label="Start focus timer">Start focus</button></div>
+<span id="clock" role="timer">25:00</span>
 </div>
-<button id="again" aria-label="Reset timer"><svg><use href="#restart"/></svg>Reset timer</button><p id="target"></p></div>
+<div class="timer-actions">
+<button id="start" aria-label="Start focus timer">Start focus</button>
+<button id="again" aria-label="Reset timer" title="Reset timer"><svg><use href="#restart"/></svg></button>
+</div>
+<p id="target"></p></div>
 </div>
 </div>
 <div class="tabs" role="tablist" aria-label="Try Ceres">

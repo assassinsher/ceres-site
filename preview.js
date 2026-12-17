@@ -92,14 +92,6 @@ document.querySelector('form').onsubmit=e=>{
   input.focus();
 };
 
-const svg='http://www.w3.org/2000/svg';
-for(let n=0;n<60;n++){
-  const tick=document.createElementNS(svg,'use');
-  tick.setAttribute('href','#ticks');
-  tick.setAttribute('transform','rotate('+n*6+' 300 220)');
-  tick.setAttribute('opacity',n%5 ? '.3':'1');
-  $('scale').append(tick);
-}
 const modes=Array.from($('modes').children);
 const durations=[1500,300,900];
 let mode, left, deadline;
@@ -112,13 +104,6 @@ function paint() {
   $('start').classList.toggle('running',!!deadline);
   const progress=1-left/(1000*durations[mode]);
   document.querySelector('.elapsed').setAttribute('stroke-dasharray', (100*progress)+' 100');
-  const a=-.57+2*Math.PI*progress;
-  const bead=document.querySelector('.bead');
-  const behind = Math.sin(a)<0 && Math.hypot(308*Math.cos(a),70*Math.sin(a))<179;
-  bead.style.visibility=behind?'hidden':'visible';
-  bead.setAttribute('cx',300+308*Math.cos(a));
-  bead.setAttribute('cy',220+70*Math.sin(a));
-  bead.setAttribute('transform','rotate(-26 300 220)');
 }
 function phase(i) {
   mode=i;
