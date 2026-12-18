@@ -7,8 +7,8 @@
 <title>Ceres — Offline notes, journal and tasks for Android</title>
 <meta name="description" content="Try the Ceres workspace in your browser, then download the Android public beta. Write linked notes, keep a daily journal, plan tasks and start a focus timer offline.">
 <link rel="icon" href="ceres.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=29">
-<script src="preview.js?v=29" defer></script>
+<link rel="stylesheet" href="style.css?v=30">
+<script src="preview.js?v=30" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -16,6 +16,8 @@
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v14m-4 2a2 2 0 0 1 2-2h13"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="M21 11a9 9 0 1 1-5-7m-8 7 4 4L21 5"/></symbol>
@@ -33,17 +35,32 @@
 <h1 id="title">A notebook<br>for your day.</h1>
 <p>Jot down a thought, plan a task or make time to focus. Ceres keeps your notes and journal on your Android device, even offline.</p>
 <div class="actions">
-<a href="https://github.com/assassinsher/ceres-site/releases/download/v0.25.0/Ceres-0.25.0-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
+<a href="https://github.com/assassinsher/ceres-site/releases/download/v0.26.0/Ceres-0.26.0-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
 <a href="#preview"><span>Try<span class="long-label"> the</span> demo</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
-<div class="release">Android beta 0.25.0 · 48 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v0.25.0/SHA256SUMS.txt">SHA-256</a></div>
+<div class="release">Android public beta 0.26.0 · 50.7 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v0.26.0/SHA256SUMS.txt">SHA-256</a></div>
 </div>
 
 <section id="preview" aria-label="Interactive Ceres preview">
 <div class="stage">
 <div class="bar"><span><img src="ceres.svg" alt="" width="26" height="26">Personal</span>
+<button id="search"><svg aria-hidden="true"><use href="#lens"/></svg><span>Search</span></button>
 <button id="reset" aria-label="Reset demo" title="Reset demo"><svg><use href="#restart"/></svg></button></div>
 <div class="screens">
+<section id="finder" class="sheet" aria-label="Search notes" hidden>
+<input id="query" type="search" placeholder="Search notes" aria-label="Search notes" autocomplete="off">
+<p id="count" role="status"></p><div id="results"></div>
+</section>
+<div role="tabpanel" id="home" aria-labelledby="tab-home" hidden>
+<div class="sheet">
+<form id="capture">
+<h3>Quick capture</h3>
+<textarea id="draft" aria-label="Capture a note in Personal" required placeholder="First line for the title&#10;Then write your note"></textarea>
+<button disabled>Save to Personal</button>
+</form>
+<div id="groups" aria-live="polite"></div>
+</div>
+</div>
 <div role="tabpanel" id="notes" aria-labelledby="tab-notes">
 <div class="sheet">
 <div id="pages" aria-label="Sample notes"></div>
@@ -113,21 +130,27 @@
 </div>
 </div>
 <div class="tabs" role="tablist" aria-label="Try Ceres">
+<button id="tab-home" role="tab" aria-controls="home" aria-selected="false" tabindex="-1"><svg><use href="#house"/></svg>Home</button>
 <button id="tab-notes" role="tab" aria-controls="notes" aria-selected="true"><svg><use href="#paper"/></svg>Notes</button>
 <button id="tab-journal" role="tab" aria-controls="journal" aria-selected="false" tabindex="-1"><svg><use href="#book"/></svg>Journal</button>
 <button id="tab-tasks" role="tab" aria-controls="tasks" aria-selected="false" tabindex="-1"><svg><use href="#check"/></svg>Tasks</button>
 <button id="tab-focus" role="tab" aria-controls="focus" aria-selected="false" tabindex="-1"><svg><use href="#timer"/></svg>Focus</button>
 </div>
 </div>
-<p class="hint">Try the demo. Edits clear when you reload.</p>
+<p class="hint">Try Home or search for “ferry”. Edits clear on reload.</p>
 </section>
 </section>
 <section id="about">
 <h2>Getting started</h2>
 <div>
 <details open><summary>How do I install Ceres?</summary>
-<p>Download the 48 MB APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This beta was tested on an Android 15 emulator.</p>
+<p>Download the 50.7 MB APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This beta was tested on an Android 15 emulator.</p>
 <p>Updating Ceres? Install the new APK over the previous beta. Keep your existing app installed so your local workspace stays in place.</p>
+</details>
+<details><summary>What’s new in 0.26.0?</summary>
+<p>Home groups open tasks under Overdue, Due today and Starred. A starred task due today appears only under Due today. Quick capture shows which workspace will receive your note before you save.</p>
+<p>Open a search result to jump to the matching text. Go back to your results to try another match.</p>
+<p>You can also drag a note onto a folder in Pages and open a note’s Info menu to see word count, attachments and total size. Long notes are faster to edit, and temporary messages disappear sooner.</p>
 </details>
 <details><summary>Where does my work live?</summary><p>Ceres saves your work on your device. You can write, search and plan offline without creating an account. The examples above run separately in this tab.</p></details>
 <details><summary>Can I undo a deleted note?</summary><p>Tap Undo just after deleting it, or open Notes, then the Pages menu and Recently Deleted. Restore brings the note back with its images and links. Deleted notes stay on your device until you restore them.</p></details>
@@ -136,6 +159,6 @@
 </div>
 </section>
 </main>
-<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v0.25.0/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v0.26.0/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
 </body>
 </html>

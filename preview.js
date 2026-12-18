@@ -1,7 +1,12 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const tabs = Array.from(document.querySelectorAll('[role=tab]'));
-function select(tab) {
+let selected, showReturn;
+function select(tab, fromSearch=false) {
+  selected = tab;
+  showReturn = fromSearch;
+  $('finder').hidden = true;
+  $('search').querySelector('span').textContent = fromSearch ? 'Back to results' : 'Search';
   document.querySelector('.screens').scrollTop = 0;
   for (const button of tabs) {
     const active = tab === button;
@@ -13,7 +18,7 @@ function select(tab) {
 tabs.forEach((tab, i) => {
   tab.onclick = () => select(tab);
   tab.onkeydown = e => {
-    const dest = {ArrowLeft:(i+3)%4, ArrowRight:(i+1)%4, Home:0, End:3}[e.key];
+    const dest = {ArrowLeft:(i+tabs.length-1)%tabs.length, ArrowRight:(i+1)%tabs.length, Home:0, End:tabs.length-1}[e.key];
     if (dest === undefined) return;
     e.preventDefault();
     tabs[dest].focus();
@@ -35,19 +40,104 @@ function button(parent, label, handler) {
   parent.append(b);
   return b;
 }
-const pages = ['Blue hour', 'Field notes', 'Print list'];
+let pages;
 let notes, tasks, entries, current, day;
 function openPage(i) {
   current = i;
   $('noteTitle').textContent = pages[i];
+  document.querySelector('.harbor').hidden = i >= 3;
   $('body').value = notes[i];
   $('body').scrollTop = 0;
-  $('related').textContent = 'Linked note · '+pages[(i+1)%3];
+  $('related').textContent = 'Linked note · '+pages[(i+1)%pages.length];
   Array.from($('pages').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+  const list=$('pages'), active=list.children[i];
+  list.scrollLeft += active.getBoundingClientRect().left - list.getBoundingClientRect().left
+    - (list.clientWidth-active.offsetWidth)/2;
 }
-pages.forEach((name,i)=>button($('pages'),name,()=>openPage(i)));
-$('related').onclick=()=>openPage((current+1)%3);
+function addPage(name,body) {
+  const i = pages.length;
+  pages.push(name);
+  notes.push(body);
+  button($('pages'),name,()=>openPage(i));
+}
+$('related').onclick=()=>openPage((current+1)%pages.length);
 $('body').oninput=e=>notes[current]=e.target.value;
+$('draft').oninput=()=>{ $('capture').querySelector('button').disabled=!$('draft').value.trim() };
+$('capture').onsubmit=e=>{
+  e.preventDefault();
+  const text=$('draft').value.trim();
+  if(!text) return;
+  const [name,...body]=text.split('\n');
+  addPage(name.trim(),body.join('\n'));
+  $('draft').value='';
+  $('draft').oninput();
+  select($('tab-notes'));
+  openPage(notes.length-1);
+  $('body').focus({preventScroll:true});
+};
+
+function findNotes() {
+  const query=$('query').value.trim();
+  const results=$('results');
+  results.replaceChildren();
+  if(!query) {
+    $('count').textContent='Try “ferry” or “lighthouse”.';
+    return;
+  }
+  const pattern=new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'iu');
+  notes.forEach((body,i)=>{
+    const match=pattern.exec(body);
+    if(!match && !pattern.test(pages[i])) return;
+    const result=button(results,pages[i],()=>{
+      select($('tab-notes'),true);
+      openPage(i);
+      const editor=$('body');
+      if(match) {
+        // Measure wrapped lines before the match without changing the editable text.
+        const measure=editor.cloneNode();
+        measure.removeAttribute('id');
+        measure.setAttribute('aria-hidden','true');
+        measure.style.cssText='position:absolute;visibility:hidden;height:0;overflow:hidden';
+        measure.style.width=editor.clientWidth+'px';
+        measure.value=body.slice(0,match.index+1);
+        editor.after(measure);
+        const offset=measure.scrollHeight-editor.clientHeight/2;
+        measure.remove();
+        editor.focus({preventScroll:true});
+        editor.scrollTop=offset;
+        editor.setSelectionRange(match.index,match.index+match[0].length);
+      } else {
+        $('pages').children[i].focus({preventScroll:true});
+      }
+    });
+    const snippet=document.createElement('span');
+    const start=match ? Math.max(0,match.index-26) : 0;
+    snippet.textContent=(start?'…':'')+body.slice(start,start+76)+(body.length>start+76?'…':'');
+    result.append(snippet);
+  });
+  const count=results.childElementCount;
+  $('count').textContent=count ? count+' matching note'+(count===1?'':'s') : 'No matching notes.';
+}
+$('query').oninput=findNotes;
+$('search').onclick=()=>{
+  if(!$('finder').hidden) {
+    select(selected,showReturn);
+    return;
+  }
+  document.querySelector('.screens').scrollTop=0;
+  $(selected.getAttribute('aria-controls')).hidden=true;
+  $('finder').hidden=false;
+  $('search').querySelector('span').textContent='Close';
+  findNotes();
+  $('query').focus({preventScroll:true});
+};
+$('finder').onkeydown=e=>{
+  if(e.key==='Escape') {
+    select(selected,showReturn);
+    $('search').focus();
+  }
+};
+
 const monday = new Date();
 monday.setDate(monday.getDate() - (monday.getDay()+6)%7);
 const dates = Array.from({length:7},(_,i)=>
@@ -70,21 +160,44 @@ function target() {
   const next = tasks.find(t=>!t.done);
   $('target').textContent=mode ? 'Take a break from the screen.' : next ? 'Up next · '+next.name : 'All tasks complete.';
 }
-function task(name,done=false) {
-  const item = {name,done};
-  tasks.push(item);
+function taskRow(parent,item) {
   const label=document.createElement('label');
   const box=document.createElement('input');
   const title=document.createElement('span');
   box.type='checkbox';
-  box.checked=done;
-  title.textContent=name;
-  box.onchange=()=>{item.done=box.checked; target()};
+  box.checked=item.done;
+  title.textContent=item.name;
+  box.onchange=()=>{
+    item.done=box.checked;
+    item.checkbox.checked=item.done;
+    renderGroups();
+    target();
+  };
   label.append(box,title);
-  $('todo').append(label);
+  parent.append(label);
+  return box;
+}
+function renderGroups() {
+  const groups=$('groups');
+  groups.replaceChildren();
+  for(const group of ['Overdue','Due today','Starred']) {
+    const items=tasks.filter(t=>!t.done && (t.due || (t.starred && 'Starred'))===group);
+    if(!items.length) continue;
+    const heading=document.createElement('h4');
+    heading.textContent=group;
+    groups.append(heading);
+    items.forEach(t=>taskRow(groups,t));
+  }
+  if(!groups.childElementCount) groups.textContent='No overdue, due today or starred tasks.';
+}
+function task(name,done=false,due='',starred=false) {
+  const item={name,done,due,starred};
+  item.checkbox=taskRow($('todo'),item);
+  tasks.push(item);
+  renderGroups();
   target();
 }
-document.querySelector('form').onsubmit=e=>{
+document.querySelector('#tasks form').onsubmit=e=>{
   e.preventDefault();
   const input=e.target.querySelector('input');
   if(input.value.trim()) task(input.value.trim());
@@ -136,22 +249,31 @@ function syncTimer(){
 document.addEventListener('visibilitychange',()=>{tick();syncTimer()});
 function reset() {
   document.querySelector('.screens').scrollTop = 0;
-  notes=[
+  select($('tab-notes'));
+  $('query').value='';
+  $('results').replaceChildren();
+  $('capture').reset();
+  $('draft').oninput();
+  $('pages').replaceChildren();
+  pages=[];
+  notes=[];
+  const samples=[
     'Walk down to the harbor just after sunset. There’s a moment when the sky and the water turn the same shade of blue.\n\nTry one frame with the ferry lights in the distance.',
     'The wooden jetty faces west. There’s a clear view of the lighthouse from the last bench.\n\nBring the small tripod and a warm jacket.',
     'Print the harbor series on matte paper.\n\nStart with a small proof of the ferry and compare it in daylight.'
   ];
+  ['Blue hour','Field notes','Print list'].forEach((name,i)=>addPage(name,samples[i]));
   entries=['The ferry came in just as I packed up. Tomorrow I’ll stay five minutes longer.','The best frame was the last one. A single light reflected in the harbor.','','','','',''];
   tasks=[];
   $('todo').replaceChildren();
-  document.querySelector('form').reset();
+  document.querySelector('#tasks form').reset();
   openPage(0);
   openDay(1);
   phase(0);
   task('Check the ferry schedule',true);
-  task('Pack the camera bag');
-  task('Walk to the west jetty');
-  task('Choose three frames to print');
+  task('Pack the camera bag',false,'Overdue');
+  task('Walk to the west jetty',false,'Due today',true);
+  task('Choose three frames to print',false,'',true);
 }
 $('reset').onclick=reset;
 reset();
