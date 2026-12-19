@@ -521,7 +521,55 @@ function syncTimer(){
   }
 }
 document.addEventListener('visibilitychange',()=>{tick();syncTimer()});
+// Only the displayed times are simulated. The demo never requests file access.
+const workspaceButtons = [...$('workspaces').querySelectorAll('button')];
+const backupTimes = new Map();
+let workspace;
+function renderBackup(pending, message) {
+  for(const button of workspaceButtons) {
+    button.setAttribute('aria-pressed', button === workspace);
+    button.disabled = pending;
+  }
+  $('backupTime').textContent = backupTimes.get(workspace) || 'No backup yet';
+  $('beginBackup').hidden = pending;
+  $('writeActions').hidden = !pending;
+  $('backupMessage').textContent = message;
+}
+for(const button of workspaceButtons) {
+  button.onclick = () => {
+    workspace = button;
+    renderBackup(false, 'Each workspace has its own backup time.');
+  };
+}
+$('tryBackup').onclick = $('faqBackup').onclick = () => {
+  renderBackup(false, 'Try saving a backup or canceling it.');
+  $('backupSheet').showModal();
+};
+$('beginBackup').onclick = () => {
+  renderBackup(true, 'Simulate saving a backup of ' + workspace.textContent + '.');
+  $('saveBackup').focus();
+};
+function finishBackup(saved) {
+  if(saved) {
+    const time = new Date().toLocaleTimeString('en-GB');
+    backupTimes.set(workspace, 'Today at ' + time);
+  }
+  renderBackup(false, saved ? 'Demo complete. Try the other workspace.' : 'Canceled. The backup time stayed the same.');
+  $('beginBackup').focus();
+}
+$('cancelBackup').onclick = () => finishBackup(false);
+$('saveBackup').onclick = () => finishBackup(true);
+$('backupSheet').oncancel = e => {
+  if(!$('writeActions').hidden) {
+    e.preventDefault();
+    finishBackup(false);
+  }
+};
+
 function reset() {
+  workspace = workspaceButtons[0];
+  backupTimes.clear();
+  backupTimes.set(workspace, 'Yesterday at 18:30:00');
   document.querySelector('.screens').scrollTop = 0;
   select($('tab-notes'));
   $('query').value='';
