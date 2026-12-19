@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Ceres — Offline notes, journal and tasks for Android</title>
-<meta name="description" content="Try the Ceres workspace in your browser, then download the Android public beta. Write linked notes, keep a daily journal, plan tasks and start a focus timer offline.">
+<meta name="description" content="Try the Ceres workspace in your browser, then download the Android release candidate. Write linked notes, keep a daily journal, plan tasks and start a focus timer offline.">
 <link rel="icon" href="ceres.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=30">
 <script src="preview.js?v=30" defer></script>
@@ -35,13 +35,13 @@
 <h1 id="title">A notebook<br>for your day.</h1>
 <p>Jot down a thought, plan a task or make time to focus. Ceres keeps your notes and journal on your Android device, even offline.</p>
 <div class="actions">
-<a href="https://github.com/assassinsher/ceres-site/releases/download/v0.26.0/Ceres-0.26.0-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
+<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.0.0-rc.1/Ceres-1.0.0-rc.1-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
 <a href="#preview"><span>Try<span class="long-label"> the</span> demo</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
-<div class="release">Android public beta 0.26.0 · 50.7 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v0.26.0/SHA256SUMS.txt">SHA-256</a></div>
+<div class="release">Android 1.0 RC 1 · 50.7 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.0.0-rc.1/SHA256SUMS.txt">SHA-256</a></div>
 </div>
 
-<section id="preview" aria-label="Interactive Ceres preview">
+<section id="preview" aria-labelledby="preview-heading"><h2 id="preview-heading" class="sr-only">Interactive Ceres preview</h2>
 <div class="stage">
 <div class="bar"><span><img src="ceres.svg" alt="" width="26" height="26">Personal</span>
 <button id="search"><svg aria-hidden="true"><use href="#lens"/></svg><span>Search</span></button>
@@ -144,10 +144,19 @@
 <h2>Getting started</h2>
 <div>
 <details open><summary>How do I install Ceres?</summary>
-<p>Download the 50.7 MB APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This beta was tested on an Android 15 emulator.</p>
-<p>Updating Ceres? Install the new APK over the previous beta. Keep your existing app installed so your local workspace stays in place.</p>
+<p>Download the 50.7 MB APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This is a release candidate. Testing on physical phones is still pending.</p>
+<p>Updating from 0.26? Back up each workspace under Settings → Local files. Keep the ZIP private. Install the APK over Ceres without uninstalling it.</p>
 </details>
-<details><summary>What’s new in 0.26.0?</summary>
+<details><summary>What’s new in 1.0 RC 1?</summary>
+<p>Tap a reminder to open its task or timer. If Android has blocked alerts, go to Settings → Focus and alerts to turn them back on.</p>
+<p>Journal follows the date when you return after midnight. An entry you’re still writing stays on its original day.</p>
+<p>Moving the cursor in a long note reuses images already on screen. Search keeps the matching passage in view as text wraps.</p>
+<p>Restoring a backup checks file writes before opening the new copy. Its timers and alerts start off.</p>
+</details>
+<details><summary>Where can I find the previous beta?</summary>
+<p><a href="https://github.com/assassinsher/ceres-site/releases/tag/v0.26.0">Ceres 0.26.0</a> is still available. Back up before updating. Android may block installing an older build over a newer one.</p>
+</details>
+<details><summary>How does Today work?</summary>
 <p>Home groups open tasks under Overdue, Due today and Starred. A starred task due today appears only under Due today. Quick capture shows which workspace will receive your note before you save.</p>
 <p>Open a search result to jump to the matching text. Go back to your results to try another match.</p>
 <p>You can also drag a note onto a folder in Pages and open a note’s Info menu to see word count, attachments and total size. Long notes are faster to edit, and temporary messages disappear sooner.</p>
@@ -159,6 +168,6 @@
 </div>
 </section>
 </main>
-<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v0.26.0/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.0.0-rc.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
 </body>
 </html>
