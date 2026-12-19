@@ -245,6 +245,7 @@ function taskRow(parent,item) {
   return box;
 }
 function renderGroups() {
+  renderWidgetCounts();
   const groups=$('groups');
   groups.replaceChildren();
   for(const group of ['Overdue','Due today','Starred']) {
@@ -439,6 +440,7 @@ function resetHabits() {
   updateHabits();
 }
 function updateHabits() {
+  renderWidgetCounts();
   const done=countMarks(marks(today),'Done');
   const skipped=countMarks(marks(today),'Skipped');
   const progress=done+' of '+habits.length+' done'+(skipped?' · '+skipped+' skipped':'');
@@ -472,6 +474,7 @@ function paint() {
   const seconds=Math.ceil(left/1000);
   $('clock').textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
   const label=deadline?'Pause':left===0?'Restart':left<durations[mode]*1000?'Resume':'Start';
+  renderWidgetTimer();
   $('phase').textContent=modes[mode].textContent;
   $('digits').textContent=$('clock').textContent;
   $('play').setAttribute('aria-label',label+' timer');
@@ -566,7 +569,44 @@ $('backupSheet').oncancel = e => {
   }
 };
 
+// Only aggregate counts and timer state belong on the home screen.
+function renderWidgetCounts() {
+  if(!$('widgetDetails').checked) {
+    $('dueStatus').textContent='';
+    return;
+  }
+  const due=tasks.filter(t=>!t.done && t.due).length;
+  const pending=countMarks(marks(today),'');
+  $('dueStatus').textContent=due+(due===1?' task':' tasks')+' · '+pending+(pending===1?' habit':' habits');
+}
+function renderWidgetTimer() {
+  const status=deadline?'Running':left===0?'Finished':left<durations[mode]*1000?'Paused':'Ready';
+  const text=$('widgetDetails').checked?status:'';
+  if($('timerStatus').textContent!==text)$('timerStatus').textContent=text;
+}
+$('widgetDetails').onchange=()=>{
+  renderWidgetCounts();
+  renderWidgetTimer();
+};
+function launchWidget(destination) {
+  select($('tab-home'));
+  $('preview').scrollIntoView({block:'center',behavior:'instant'});
+  if(destination==='focus') {
+    $('openFocus').click();
+  } else if(destination==='capture') {
+    const screens=document.querySelector('.screens');
+    screens.scrollTop=screens.scrollHeight;
+    $('draft').focus({preventScroll:true});
+  } else {
+    $('compact').focus({preventScroll:true});
+  }
+}
+$('widgetCapture').onclick=()=>launchWidget('capture');
+$('widgetToday').onclick=()=>launchWidget('today');
+$('widgetFocus').onclick=()=>launchWidget('focus');
+
 function reset() {
+  $('widgetDetails').checked=false;
   workspace = workspaceButtons[0];
   backupTimes.clear();
   backupTimes.set(workspace, 'Yesterday at 18:30:00');

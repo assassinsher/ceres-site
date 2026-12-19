@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Ceres — Offline notes, journal, tasks and habits for Android</title>
-<meta name="description" content="Try the Ceres workspace in your browser, then download the Android beta. Write linked notes, keep a daily journal, plan tasks, track habits and start a focus timer offline.">
+<meta name="description" content="Try the Ceres workspace in your browser, then download the Android beta. Write linked notes, keep a daily journal, plan tasks, track habits and start a focus timer offline. Try the Android home screen widgets.">
 <link rel="icon" href="ceres.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=37">
-<script src="preview.js?v=37" defer></script>
+<link rel="stylesheet" href="style.css?v=38">
+<script src="preview.js?v=38" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -38,15 +38,20 @@
 <div class="copy">
 <h1 id="title">A notebook<br>for your day.</h1>
 <p>Write notes, keep a journal and track tasks and habits offline on Android.</p>
-<aside id="compatibility" aria-labelledby="installNote">
-<strong id="installNote">Ceres 1.5 installs alongside 1.4.</strong>
-Your data stays in 1.4. Nothing moves automatically. The new app starts empty and can’t open older backups or .ceres transfers. <strong>Export your work before uninstalling 1.4.</strong>
-</aside>
 <div class="actions">
-<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.5.0-beta.1/Ceres-1.5.0-beta.1-Android.apk" download class="cta" aria-describedby="compatibility"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
+<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.6.0-beta.1/Ceres-1.6.0-beta.1-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
 <a href="#preview"><span>Try<span class="long-label"> the</span> demo</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
-<div class="release">Android 1.5 beta 1 · 51.1 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.5.0-beta.1/SHA256SUMS.txt">SHA-256</a></div>
+<div class="release">Android 1.6 beta 1 · 51.1 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.6.0-beta.1/SHA256SUMS.txt">SHA-256</a></div>
+<section id="widgets" aria-labelledby="widgetTitle">
+<div class="widget-settings">
+<h2 id="widgetTitle">Try the widgets</h2>
+<label>Widget details<input type="checkbox" role="switch" id="widgetDetails" aria-controls="widgetToday widgetFocus" autocomplete="off"></label>
+</div>
+<button id="widgetCapture" aria-controls="capture"><svg aria-hidden="true"><use href="#plus"/></svg>Quick capture<svg aria-hidden="true"><use href="#next"/></svg></button>
+<button id="widgetToday" aria-controls="today"><svg aria-hidden="true"><use href="#calendar"/></svg>Today<span id="dueStatus"></span><svg aria-hidden="true"><use href="#next"/></svg></button>
+<button id="widgetFocus" aria-controls="focus"><svg aria-hidden="true"><use href="#timer"/></svg>Focus<span id="timerStatus"></span><svg aria-hidden="true"><use href="#next"/></svg></button>
+</section>
 </div>
 
 <section id="preview" aria-labelledby="preview-heading"><h2 id="preview-heading" class="sr-only">Interactive Ceres preview</h2>
@@ -235,7 +240,7 @@ Your data stays in 1.4. Nothing moves automatically. The new app starts empty an
 <div>
 <details open><summary>How do I install Ceres?</summary>
 <p>Download the APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This is a beta. Testing on physical phones is still pending.</p>
-<p>Already using <a href="https://github.com/assassinsher/ceres-site/releases/tag/v1.4.0-beta.1">Ceres 1.4 beta 1</a>? Keep it installed to access your existing work. Version 1.5 is a separate app with no automatic migration. Export what you need from 1.4 and check the files before removing it.</p>
+<p>Updating from Ceres 1.5? Back up each workspace in Settings → Local files. Leave Ceres installed, open the 1.6 APK and choose Update.</p>
 </details>
 <details><summary>How do I find my place in a long note?</summary>
 <p>In Notes, open Outline and type part of a heading to find a section. Tap the heading to jump there. Choose Last edit to return to the spot where you last wrote in that note.</p>
@@ -246,8 +251,10 @@ Your data stays in 1.4. Nothing moves automatically. The new app starts empty an
 <p>In Journal tools, open Habit history to see a month of check-ins. Completed days and skipped days have separate markers.</p>
 <p>Weekly review brings together habits, completed tasks, focus time and journal entries. <a href="#preview" id="tryReview">Try Weekly review</a> with the sample workspace.</p>
 </details>
-<details><summary>Can I open older files in 1.5?</summary>
-<p>Version 1.5 can’t restore older workspace backups or receive older .ceres transfers. Open them in the version that created them. You can still import ordinary Markdown, plain text and CSV files in 1.5.</p>
+<details><summary>How do I add home screen widgets?</summary>
+<p>Touch and hold an empty spot on your Android home screen. Choose Widgets, find Ceres and add Quick capture, Today or Focus. Tap a widget to open that screen in Ceres.</p>
+<p>Widget details are off by default. In Ceres, go to Settings → Widgets and turn on Widget details to show how many tasks and habits are due and whether the timer is running. Widgets never show your writing or the names of tasks and habits.</p>
+<p><a href="#widgets">Try the widgets</a> with the sample workspace. Turn on Widget details, then check off a task in Today to see the count change.</p>
 </details>
 <details><summary>How does Today work?</summary>
 <p>Home groups open tasks under Overdue, Due today and Starred. A starred task due today appears only under Due today. Quick capture shows which workspace will receive your note before you save.</p>
@@ -257,11 +264,11 @@ Your data stays in 1.4. Nothing moves automatically. The new app starts empty an
 </details>
 <details><summary>Where does my work live?</summary><p>Ceres saves your work on your device. You can write, search and plan offline without creating an account. The examples above run separately in this tab.</p></details>
 <details><summary>Can I undo a deleted note?</summary><p>Tap Undo just after deleting it, or open Notes, then the Pages menu and Recently Deleted. Restore brings the note back with its images and links. Deleted notes stay on your device until you restore them.</p></details>
-<details><summary>How do I back up my workspace?</summary><p>In 1.5, choose Settings → Local files → Back up workspace. Each workspace shows its own last successful backup. If you cancel or the save fails, that time stays the same. <button id="faqBackup" aria-haspopup="dialog" aria-controls="backupSheet">Try the backup demo</button> to switch between two workspaces.</p><p>Keep the ZIP somewhere private. It includes your journal, tasks, notes, Recently Deleted, habits, focus history and media, and it is unencrypted.</p><p>Choose Check backup to inspect a 1.5 backup. Choose Restore backup to open it in a separate workspace. The copy starts with timers paused and alerts off. Your current workspace stays intact.</p></details>
-<details><summary>Can I move notes between devices?</summary><p>Use Ceres 1.5 on both devices. Open Settings → Local files → Send notes. Select the notes and any linked pages you want to include. The .ceres file contains attached media and is unencrypted, so transfer it privately. On the other device, choose Receive notes and review the new .ceres transfer.</p></details>
+<details><summary>How do I back up my workspace?</summary><p>Choose Settings → Local files → Back up workspace. Each workspace shows its own last successful backup. If you cancel or the save fails, that time stays the same. <button id="faqBackup" aria-haspopup="dialog" aria-controls="backupSheet">Try the backup demo</button> to switch between two workspaces.</p><p>Keep the ZIP somewhere private. It includes your journal, tasks, notes, Recently Deleted, habits, focus history and media, and it is unencrypted.</p><p>Choose Check backup to inspect a backup from Ceres 1.5 or 1.6. Choose Restore backup to open it in a separate workspace. The copy starts with timers paused and alerts off. Your current workspace stays intact.</p></details>
+<details><summary>Can I move notes between devices?</summary><p>Use Ceres 1.5 or 1.6 on both devices. Open Settings → Local files → Send notes. Select the notes and any linked pages you want to include. The .ceres file contains attached media and is unencrypted, so transfer it privately. On the other device, choose Receive notes and review the .ceres transfer.</p><p>You can also import Markdown, plain text and CSV files.</p></details>
 </div>
 </section>
 </main>
-<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.5.0-beta.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.6.0-beta.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
 </body>
 </html>
