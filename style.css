@@ -11,7 +11,7 @@
 body,h1,h2,h3,p{margin:0}
 body{font:16px/1.55 Inter,sans-serif;background:var(--paper);color:var(--ink)}
 a,button{color:inherit;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px}
-button,input,textarea{font:inherit;color:inherit;background:transparent;border:0;padding:0;border-radius:5px}
+button,input,textarea,select{font:inherit;color:inherit;background:transparent;border:0;padding:0;border-radius:5px}
 a:hover,summary:hover,button:hover{text-decoration:underline;text-underline-offset:.24em}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 [hidden],.symbols{display:none!important}
@@ -83,7 +83,7 @@ textarea{display:block;width:100%;height:139px;line-height:1.6;resize:none;font-
 #week button b{font:500 16px Jet,monospace}
 #modes button{font-size:14px;flex:1}
 #modes button[aria-pressed=true],#week button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
-#entry{height:275px}
+#entry{height:108px;margin-bottom:12px}
 #todo label,#groups label,#tasks form{display:flex;align-items:center;min-height:52px;gap:14px;border-bottom:1px solid var(--line);cursor:pointer}
 #todo label,#groups label{padding:10px 0;overflow-wrap:anywhere}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink);flex-shrink:0;cursor:pointer}
@@ -120,12 +120,12 @@ form input{flex:1;min-width:0}
 #habitRows button,#closeHabits{min-width:44px;font-size:14px;font-weight:600}
 #habitRows .secondary{color:var(--muted);font-size:14px}
 #habitRows [data-state="Done"] span:first-child{text-decoration:line-through;color:var(--muted)}
-#habitSheet{background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(100%,430px);padding:20px 24px 24px}
-#habitSheet::backdrop{background:#0006}
-#habitSheet h3{font-size:22px}
-#habitSheet .today-title{margin-bottom:4px}
+dialog{background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(100%,430px);padding:20px 24px 24px}
+dialog::backdrop{background:#0006}
+.sheet dialog h3{font-size:22px}
+dialog .today-title{margin-bottom:4px}
 @media(max-width:540px){
-#habitSheet{margin:auto auto 0;max-width:100%;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+dialog{margin:auto auto 0;max-width:100%;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
 }
 @media(max-width:370px){
 #habitRows>div{gap:5px;font-size:14px}
@@ -203,6 +203,43 @@ nav{gap:10px}
 .long-label{display:none}
 footer,.hint{font-size:12px}
 #pages button{font-size:12px}
+}
+#tools h4{margin:0 0 4px;color:var(--muted);font-size:14px}
+#tools button{width:100%;font-size:15px;font-weight:550;gap:12px;border-bottom:1px solid var(--line);border-radius:0;min-height:48px}
+#tools button:last-child{border:0}
+#tools button svg:last-child{margin-left:auto;width:16px;color:var(--muted)}
+#journal dialog p{font-size:14px;color:var(--muted);margin-top:10px}
+#journal dialog button,#journal dialog select{font-weight:550;font-size:14px;min-width:44px}
+#weekStats{margin:12px 0}
+#weekStats div,#reminderList>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:10px;border-bottom:1px solid var(--line);font-size:15px}
+#weekStats dt{color:var(--muted)}
+#weekStats dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#weekExcerpts button{width:100%;justify-content:flex-start;text-align:left;gap:12px}
+#weekExcerpts strong{flex:none}
+#weekExcerpts span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400}
+#reminderList{margin-top:8px}
+#reminderList label{flex:1;display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+#reminderList>div:last-child{border:0}
+#reminderList input[type=time],#habitChoice{height:44px;border-radius:8px;border:1px solid var(--line);padding:0 8px;background:var(--sheet);color:var(--ink);font:inherit}
+#reminderList input:disabled,.month-nav button:disabled{opacity:.5;cursor:default}
+#habitChoice{width:100%;cursor:pointer;margin-top:10px}
+.month-nav,#legend{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+#previousMonth svg{transform:rotate(180deg)}
+.month-nav button:enabled:hover{background:var(--active)}
+#calendarDays{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;align-items:center;gap:7px 0;font-size:14px;font-variant-numeric:tabular-nums}
+#calendarDays b{font-size:13px;font-weight:500;color:var(--muted);padding-block:4px}
+#calendarDays>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%}
+#calendarDays [aria-current]{outline:2px solid var(--ink);outline-offset:2px}
+#calendarDays .future{color:var(--muted)}
+#legend{justify-content:center;gap:20px;font-size:14px;margin-top:18px}
+#legend span{display:flex;align-items:center;gap:8px}
+#legend span:before{content:'';width:13px;height:13px;border-radius:50%}
+#doneDays:before,[data-mark=Done]{background:var(--ink);color:var(--sheet)}
+#skippedDays:before,[data-mark=Skipped]{border:1px dashed var(--muted)}
+details p a{display:inline;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+@media(max-width:370px){
+#reminderList>div,#weekStats div{font-size:14px}
+#calendarDays>span{width:30px;height:30px}
 }
 @media(prefers-reduced-motion:no-preference){
 [role=tabpanel]{animation:show .17s ease-out}

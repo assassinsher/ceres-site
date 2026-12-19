@@ -142,7 +142,8 @@ $('finder').onkeydown=e=>{
   }
 };
 
-const monday = new Date();
+const today = new Date();
+const monday = new Date(today);
 monday.setDate(monday.getDate() - (monday.getDay()+6)%7);
 const dates = Array.from({length:7},(_,i)=>
   new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i));
@@ -174,7 +175,12 @@ function taskRow(parent,item) {
   box.onchange=()=>{
     item.done=box.checked;
     item.checkbox.checked=item.done;
+    const index=Array.from($('groups').querySelectorAll('input')).indexOf(box);
     renderGroups();
+    if(index>=0) {
+      const remaining=$('groups').querySelectorAll('input');
+      (remaining[index] || remaining[index-1] || $('draft')).focus();
+    }
     target();
   };
   label.append(box,title);
@@ -198,22 +204,156 @@ function task(name,done=false,due='',starred=false) {
   const item={name,done,due,starred};
   item.checkbox=taskRow($('todo'),item);
   tasks.push(item);
-  renderGroups();
-  target();
 }
 document.querySelector('#tasks form').onsubmit=e=>{
   e.preventDefault();
   const input=e.target.querySelector('input');
-  if(input.value.trim()) task(input.value.trim());
+  if(input.value.trim()) {task(input.value.trim());target()}
   input.value='';
   input.focus();
 };
 
 const habits=['Take a photo','Walk for 15 min','Write a few lines'];
+// All preview data lives in this tab. Use local dates so month boundaries
+// match the Journal, including weeks that cross a daylight-saving change.
+const key = date => date.toDateString();
+const todayKey = key(today);
+let monthOffset, focusSessions;
+const checkIns = new Map();
+function marks(date) {
+  return checkIns.get(key(date)) || [];
+}
+function resetTools() {
+  focusSessions=0;
+  checkIns.clear();
+  for(let i=1;i<=62;i++) {
+    const date=new Date(today.getFullYear(),today.getMonth(),today.getDate()-i);
+    checkIns.set(key(date),habits.map((_,j)=>{
+      const sample=(i*3+j)%8;
+      return sample===0?'Skipped':sample<6?'Done':'';
+    }));
+  }
+  checkIns.set(todayKey,habits.map(()=>''));
+  $('habitChoice').replaceChildren();
+  $('reminderList').replaceChildren();
+  habits.forEach((name,i)=>{
+    $('habitChoice').add(new Option(name,i));
+    const line=document.createElement('div');
+    const label=document.createElement('label');
+    const toggle=document.createElement('input');
+    toggle.type='checkbox';
+    const time=document.createElement('input');
+    time.type='time';
+    time.value=['17:30','08:00','20:30'][i];
+    time.setAttribute('aria-label','Reminder time for '+name);
+    time.disabled=true;
+    toggle.onchange=()=>{time.disabled=!toggle.checked};
+    time.onchange=()=>{if(!time.value){toggle.checked=false;time.disabled=true;time.value='09:00'}};
+    label.append(toggle,name);
+    line.append(label,time);
+    $('reminderList').append(line);
+  });
+}
+$('reminders').onclick=()=>$('reminderSheet').showModal();
+
+function countMarks(states,state) {
+  return states.filter(s=>s===state).length;
+}
+function renderMonth() {
+  const first=new Date(today.getFullYear(),today.getMonth()+monthOffset,1);
+  const year=first.getFullYear(), month=first.getMonth();
+  const length=new Date(year,month+1,0).getDate();
+  const grid=$('calendarDays');
+  const states=[];
+  const choice=$('habitChoice').selectedIndex;
+  $('monthLabel').textContent=first.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  $('previousMonth').disabled=monthOffset===-1;
+  $('nextMonth').disabled=monthOffset===0;
+  const cells=document.createDocumentFragment();
+  for(const name of ['Mo','Tu','We','Th','Fr','Sa','Su']){
+    const heading=document.createElement('b');
+    heading.textContent=name;
+    cells.append(heading);
+  }
+  for(let n=1;n<=length;n++) {
+    const date=new Date(year,month,n);
+    const state=marks(date)[choice];
+    const cell=document.createElement('span');
+    cell.textContent=n;
+    if(n===1)cell.style.gridColumnStart=1+(first.getDay()+6)%7;
+    if(date>today)cell.className='future';
+    if(key(date)===todayKey)cell.setAttribute('aria-current','date');
+    if(state) {
+      cell.dataset.mark=state;
+      const text=document.createElement('span');
+      text.className='sr-only';
+      text.textContent=' '+state;
+      cell.append(text);
+      states.push(state);
+    }
+    cells.append(cell);
+  }
+  grid.replaceChildren(cells);
+  $('doneDays').textContent=countMarks(states,'Done')+' done';
+  $('skippedDays').textContent=countMarks(states,'Skipped')+' skipped';
+}
+$('history').onclick=()=>{
+  monthOffset=dates[day]<new Date(today.getFullYear(),today.getMonth(),1)?-1:0;
+  renderMonth();
+  $('monthSheet').showModal();
+};
+function changeMonth(offset) {
+  const navigationFocused=document.activeElement===$('previousMonth') || document.activeElement===$('nextMonth');
+  monthOffset=offset;
+  renderMonth();
+  if(navigationFocused) $(offset===0?'previousMonth':'nextMonth').focus({preventScroll:true});
+}
+$('previousMonth').onclick=()=>changeMonth(-1);
+$('nextMonth').onclick=()=>changeMonth(0);
+$('habitChoice').onchange=renderMonth;
+
+const shortDate = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric'});
+function renderFocusTotal() {
+  $('weekFocus').textContent=focusSessions+' session'+(focusSessions===1?'':'s')+' · '+focusSessions*25+' min';
+}
+function openReview() {
+  const states=dates.flatMap(marks);
+  $('weekDates').textContent=shortDate.format(dates[0])+' – '+shortDate.format(dates[6]);
+  $('weekHabits').textContent=countMarks(states,'Done')+' done · '+countMarks(states,'Skipped')+' skipped';
+  $('weekTasks').textContent=tasks.filter(t=>t.done).length+' completed';
+  renderFocusTotal();
+  const written=entries.filter(text=>text.trim()).length;
+  $('weekEntries').textContent=written+(written===1?' entry':' entries');
+  const excerpts=$('weekExcerpts');
+  excerpts.replaceChildren();
+  entries.forEach((entry,i)=>{
+    if(!entry.trim())return;
+    const excerpt=button(excerpts,'',()=>{
+      $('weekSheet').close();
+      openDay(i);
+      $('entry').focus();
+    });
+    const date=document.createElement('strong');
+    date.textContent=shortDate.format(dates[i]);
+    const sample=document.createElement('span');
+    sample.textContent=entry;
+    excerpt.append(date,sample);
+  });
+  $('weekSheet').showModal();
+}
+$('review').onclick=openReview;
+$('tryReview').onclick=e=>{
+  e.preventDefault();
+  select($('tab-journal'));
+  $('preview').scrollIntoView({block:'center',behavior:'instant'});
+  $('review').focus({preventScroll:true});
+  openReview();
+};
+
 function resetHabits() {
   const rows=$('habitRows');
   rows.replaceChildren();
-  for(const name of habits) {
+  for(const [i,name] of habits.entries()) {
     const row=document.createElement('div');
     const title=document.createElement('span');
     title.textContent=name;
@@ -232,6 +372,7 @@ function resetHabits() {
       status.hidden=undo.hidden=!state;
       status.textContent=state;
       row.dataset.state=state;
+      checkIns.get(todayKey)[i]=state;
       undo.setAttribute('aria-label','Undo '+state+' for '+name);
       updateHabits();
       (state?undo:done).focus({preventScroll:true});
@@ -241,9 +382,8 @@ function resetHabits() {
   updateHabits();
 }
 function updateHabits() {
-  const rows=$('habitRows');
-  const done=rows.querySelectorAll('[data-state="Done"]').length;
-  const skipped=rows.querySelectorAll('[data-state="Skipped"]').length;
+  const done=countMarks(marks(today),'Done');
+  const skipped=countMarks(marks(today),'Skipped');
   const progress=done+' of '+habits.length+' done'+(skipped?' · '+skipped+' skipped':'');
   $('progress').textContent=progress;
   $('habitSummary').querySelector('span').textContent=progress;
@@ -299,7 +439,13 @@ function tick() {
   if(!deadline) return;
   const previous=Math.ceil(left/1000);
   left=Math.max(0,deadline-Date.now());
-  if(!left){deadline=0;syncTimer()}
+  if(!left){
+    if(mode===0) {
+      focusSessions++;
+      if($('weekSheet').open) renderFocusTotal();
+    }
+    deadline=0;
+  }
   if(previous!==Math.ceil(left/1000))paint();
 }
 $('start').onclick=()=>{
@@ -311,8 +457,11 @@ $('start').onclick=()=>{
 $('resetFocus').onclick=$('again').onclick=()=>phase(mode);
 let ticker;
 function syncTimer(){
-  clearInterval(ticker);
-  if (deadline && !document.hidden) ticker=setInterval(tick, 250);
+  clearTimeout(ticker);
+  if (deadline && !document.hidden) {
+    // Wake once per displayed second and resync to the deadline after a delay.
+    ticker=setTimeout(()=>{tick();syncTimer()},left%1000 || 1000);
+  }
 }
 document.addEventListener('visibilitychange',()=>{tick();syncTimer()});
 function reset() {
@@ -322,6 +471,7 @@ function reset() {
   $('results').replaceChildren();
   $('today').classList.remove('compact');
   $('compact').setAttribute('aria-pressed','false');
+  resetTools();
   resetHabits();
   $('capture').reset();
   $('draft').oninput();
@@ -345,6 +495,8 @@ function reset() {
   task('Pack the camera bag',false,'Overdue');
   task('Walk to the west jetty',false,'Due today',true);
   task('Choose three frames to print',false,'',true);
+  renderGroups();
+  target();
 }
 $('reset').onclick=reset;
 reset();
