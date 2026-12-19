@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Ceres — Offline notes, journal and tasks for Android</title>
-<meta name="description" content="Try the Ceres workspace in your browser, then download the Android release candidate. Write linked notes, keep a daily journal, plan tasks and start a focus timer offline.">
+<meta name="description" content="Try the Ceres workspace in your browser, then download the Android beta. Write linked notes, keep a daily journal, plan tasks and start a focus timer offline.">
 <link rel="icon" href="ceres.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=30">
-<script src="preview.js?v=30" defer></script>
+<link rel="stylesheet" href="style.css?v=33">
+<script src="preview.js?v=33" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -35,10 +35,10 @@
 <h1 id="title">A notebook<br>for your day.</h1>
 <p>Jot down a thought, plan a task or make time to focus. Ceres keeps your notes and journal on your Android device, even offline.</p>
 <div class="actions">
-<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.0.0-rc.2/Ceres-1.0.0-rc.2-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
+<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.1.0-beta.1/Ceres-1.1.0-beta.1-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
 <a href="#preview"><span>Try<span class="long-label"> the</span> demo</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
-<div class="release">Android 1.0 RC 2 · 50.7 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.0.0-rc.2/SHA256SUMS.txt">SHA-256</a></div>
+<div class="release">Android 1.1 beta 1 · 50.8 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.1.0-beta.1/SHA256SUMS.txt">SHA-256</a></div>
 </div>
 
 <section id="preview" aria-labelledby="preview-heading"><h2 id="preview-heading" class="sr-only">Interactive Ceres preview</h2>
@@ -53,12 +53,41 @@
 </section>
 <div role="tabpanel" id="home" aria-labelledby="tab-home" hidden>
 <div class="sheet">
+<div id="today">
+<div class="today-title"><h3>Today</h3><button id="compact" aria-pressed="false">Compact</button></div>
+<div class="mini">
+<button id="openFocus" aria-label="Open Focus"><span id="phase">Focus</span><strong id="digits">25:00</strong></button>
+<button id="play" aria-label="Start timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l12-8z"/></svg></button>
+</div>
+<div id="groups" aria-live="polite"></div>
+</div>
+<div id="focus" hidden>
+<button id="backHome"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Today</button>
+<div><div id="modes"><button>Focus</button><button>Short break</button><button>Long break</button></div>
+<div class="dial">
+<svg class="dial-art" viewBox="0 0 600 440" aria-hidden="true">
+<g transform="rotate(-27 300 220)">
+  <ellipse cx="300" cy="220" rx="310" ry="86" class="ring"/>
+  <circle cx="300" cy="220" r="179" class="face"/>
+  <path d="M-10 220a310 86 0 0 0 620 0" class="ring"/>
+  <circle cx="540" cy="166" r="21" class="bead"/>
+</g>
+<circle cx="300" cy="220" r="158" class="elapsed" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 300 220)"/>
+</svg>
+<span id="clock" role="timer">25:00</span>
+</div>
+<div class="timer-actions">
+<button id="start" aria-label="Start focus timer">Start focus</button>
+<button id="again" aria-label="Reset timer" title="Reset timer"><svg><use href="#restart"/></svg></button>
+</div>
+<p id="target"></p></div>
+
+</div>
 <form id="capture">
 <h3>Quick capture</h3>
 <textarea id="draft" aria-label="Capture a note in Personal" required placeholder="First line for the title&#10;Then write your note"></textarea>
 <button disabled>Save to Personal</button>
 </form>
-<div id="groups" aria-live="polite"></div>
 </div>
 </div>
 <div role="tabpanel" id="notes" aria-labelledby="tab-notes">
@@ -108,53 +137,31 @@
 <div class="sheet"><h3>Photo walk</h3><div id="todo"></div>
 <form><input aria-label="Add an example task" required maxlength="90" placeholder="Add a task"><button aria-label="Add task"><svg><use href="#plus"/></svg></button></form></div>
 </div>
-<div role="tabpanel" id="focus" aria-labelledby="tab-focus" hidden>
-<div class="sheet"><div id="modes"><button>Focus</button><button>Short break</button><button>Long break</button></div>
-<div class="dial">
-<svg class="dial-art" viewBox="0 0 600 440" aria-hidden="true">
-<g transform="rotate(-27 300 220)">
-  <ellipse cx="300" cy="220" rx="310" ry="86" class="ring"/>
-  <circle cx="300" cy="220" r="179" class="face"/>
-  <path d="M-10 220a310 86 0 0 0 620 0" class="ring"/>
-  <circle cx="540" cy="166" r="21" class="bead"/>
-</g>
-<circle cx="300" cy="220" r="158" class="elapsed" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 300 220)"/>
-</svg>
-<span id="clock" role="timer">25:00</span>
-</div>
-<div class="timer-actions">
-<button id="start" aria-label="Start focus timer">Start focus</button>
-<button id="again" aria-label="Reset timer" title="Reset timer"><svg><use href="#restart"/></svg></button>
-</div>
-<p id="target"></p></div>
-</div>
 </div>
 <div class="tabs" role="tablist" aria-label="Try Ceres">
 <button id="tab-home" role="tab" aria-controls="home" aria-selected="false" tabindex="-1"><svg><use href="#house"/></svg>Home</button>
-<button id="tab-notes" role="tab" aria-controls="notes" aria-selected="true"><svg><use href="#paper"/></svg>Notes</button>
 <button id="tab-journal" role="tab" aria-controls="journal" aria-selected="false" tabindex="-1"><svg><use href="#book"/></svg>Journal</button>
 <button id="tab-tasks" role="tab" aria-controls="tasks" aria-selected="false" tabindex="-1"><svg><use href="#check"/></svg>Tasks</button>
-<button id="tab-focus" role="tab" aria-controls="focus" aria-selected="false" tabindex="-1"><svg><use href="#timer"/></svg>Focus</button>
+<button id="tab-notes" role="tab" aria-controls="notes" aria-selected="true"><svg><use href="#paper"/></svg>Notes</button>
 </div>
 </div>
-<p class="hint">Try Home or search for “ferry”. Edits clear on reload.</p>
+<p class="hint">Open Home to try the timer, or search for “ferry”. Edits clear on reload.</p>
 </section>
 </section>
 <section id="about">
 <h2>Getting started</h2>
 <div>
 <details open><summary>How do I install Ceres?</summary>
-<p>Download the 50.7 MB APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This is a release candidate. Testing on physical phones is still pending.</p>
-<p>Updating from 0.26 or RC 1? Back up each workspace under Settings → Local files. Keep the ZIP private. Install the APK over Ceres without uninstalling it.</p>
+<p>Download the 50.8 MB APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This is a beta. Testing on physical phones is still pending.</p>
+<p>Updating from 0.26 or a 1.0 candidate? Back up each workspace under Settings → Local files. Keep the ZIP private. Install the APK over Ceres without uninstalling it.</p>
 </details>
-<details><summary>What’s new in 1.0 RC 2?</summary>
-<p>Tap a reminder to open its task or timer. If Android has blocked alerts, go to Settings → Focus and alerts to turn them back on.</p>
-<p>Journal follows the date when you return after midnight. An entry you’re still writing stays on its original day.</p>
-<p>Moving the cursor in a long note reuses images already on screen. Search keeps the matching passage in view as text wraps.</p>
-<p>Notes display restored images even when their labels have changed. Ceres checks file writes before opening the new copy. Its timers and alerts start off.</p>
+<details><summary>What’s new in 1.1 beta 1?</summary>
+<p>Tap the timer to open Focus. Use the play button to start a session from Home.</p>
+<p>Choose Settings beside Today, then Home layout. Drag sections into place or tap a handle to move them. Compact view reduces spacing. Hide empty sections keeps unused rows out of the way.</p>
+<p>Image previews now load at a size that fits the screen. Search handles longer pasted text and opens tag results at the top.</p>
 </details>
-<details><summary>Where can I find the previous beta?</summary>
-<p><a href="https://github.com/assassinsher/ceres-site/releases/tag/v0.26.0">Ceres 0.26.0</a> is still available. Back up before updating. Android may block installing an older build over a newer one.</p>
+<details><summary>Where can I find the previous build?</summary>
+<p><a href="https://github.com/assassinsher/ceres-site/releases/tag/v1.0.0-rc.2">Ceres 1.0 RC 2</a> is still available. Android may block installing an older build over a newer one.</p>
 </details>
 <details><summary>How does Today work?</summary>
 <p>Home groups open tasks under Overdue, Due today and Starred. A starred task due today appears only under Due today. Quick capture shows which workspace will receive your note before you save.</p>
@@ -168,6 +175,6 @@
 </div>
 </section>
 </main>
-<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.0.0-rc.2/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.1.0-beta.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
 </body>
 </html>

@@ -62,8 +62,6 @@ h1{font-size:clamp(54px,6.45vw,92px);line-height:1.05;font-weight:750;letter-spa
 #draft{height:66px;padding:7px 10px;line-height:1.5;border:1px solid var(--line)}
 #capture button{font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 #capture button:disabled{color:var(--muted);text-decoration:none;cursor:default}
-#groups h4{margin-top:10px}
-#groups label{min-height:45px}
 #pages{display:flex;overflow-x:auto;scrollbar-width:thin;justify-content:space-between;gap:2px;margin:-12px -7px 11px}
 #pages button{flex-shrink:0;max-width:75%;overflow-wrap:anywhere;font-size:14px;min-height:42px;padding:0 9px;color:var(--muted)}
 #pages button[aria-pressed=true]{color:var(--ink);font-weight:620}
@@ -90,7 +88,27 @@ textarea{display:block;width:100%;height:139px;line-height:1.6;resize:none;font-
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink);flex-shrink:0;cursor:pointer}
 input:checked+span{text-decoration:line-through;color:var(--muted)}
 form input{flex:1;min-width:0}
-#focus .sheet{text-align:center}
+#focus{text-align:center}
+#backHome{display:flex;margin-bottom:6px;font-size:14px;gap:3px}
+.today-title,.mini{display:flex;align-items:center;justify-content:space-between}
+.today-title{margin-bottom:14px}
+.today-title h3{margin:0}
+#compact{font-size:14px;color:var(--muted);padding:0 12px;border-radius:10px}
+#compact[aria-pressed=true]{color:var(--ink);background:var(--active)}
+.mini{background:var(--ink);color:var(--sheet);border-radius:16px;padding:0 14px 0 0}
+#openFocus{flex:1;align-items:flex-start;flex-direction:column;gap:2px;padding:13px 16px;font-size:14px;font-weight:600}
+#digits{font:600 32px/1.25 Jet,monospace;letter-spacing:-.04em}
+#play{background:var(--sheet);color:var(--ink);width:46px;height:46px;border-radius:50%}
+#play svg{fill:currentColor;stroke:none;width:24px;height:24px}
+#openFocus:focus-visible,#play:focus-visible{outline-color:var(--sheet);outline-offset:-3px}
+#groups{margin:20px 0}
+#groups h4{margin:16px 0 0}
+#capture h3{font-size:19px}
+.compact #groups h4{margin:8px 0 0}
+.compact #groups label{min-height:44px;font-size:14px}
+.compact #openFocus{padding-block:7px}
+.compact #digits{font-size:24px}
+.compact #groups{margin:10px 0}
 #target{margin-top:8px;color:var(--muted);overflow-wrap:anywhere;font-size:14px}
 .dial{position:relative;container-type:inline-size;user-select:none;max-width:320px;margin:auto}
 .dial-art{width:100%;height:auto;display:block;overflow:visible}

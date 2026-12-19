@@ -4,6 +4,7 @@ const tabs = Array.from(document.querySelectorAll('[role=tab]'));
 let selected, showReturn;
 function select(tab, fromSearch=false) {
   selected = tab;
+  showFocus(false);
   showReturn = fromSearch;
   $('finder').hidden = true;
   $('search').querySelector('span').textContent = fromSearch ? 'Back to results' : 'Search';
@@ -205,6 +206,17 @@ document.querySelector('#tasks form').onsubmit=e=>{
   input.focus();
 };
 
+function showFocus(open) {
+  $('focus').hidden=!open;
+  $('today').hidden=open;
+  $('capture').hidden=open;
+  document.querySelector('.screens').scrollTop=0;
+}
+$('openFocus').onclick=()=>{showFocus(true);$('backHome').focus({preventScroll:true})};
+$('backHome').onclick=()=>{showFocus(false);$('openFocus').focus({preventScroll:true})};
+$('compact').onclick=()=>$('compact').setAttribute('aria-pressed', $('today').classList.toggle('compact'));
+$('play').onclick=()=>$('start').click();
+
 const modes=Array.from($('modes').children);
 const durations=[1500,300,900];
 let mode, left, deadline;
@@ -212,6 +224,10 @@ function paint() {
   const seconds=Math.ceil(left/1000);
   $('clock').textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
   const label=deadline?'Pause':left===0?'Restart':left<durations[mode]*1000?'Resume':'Start';
+  $('phase').textContent=modes[mode].textContent;
+  $('digits').textContent=$('clock').textContent;
+  $('play').setAttribute('aria-label',label+' timer');
+  $('play').querySelector('path').setAttribute('d',deadline?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l12-8z');
   $('start').textContent=label+' '+(mode?'break':'focus');
   $('start').setAttribute('aria-label', $('start').textContent+' timer');
   $('start').classList.toggle('running',!!deadline);
@@ -252,6 +268,8 @@ function reset() {
   select($('tab-notes'));
   $('query').value='';
   $('results').replaceChildren();
+  $('today').classList.remove('compact');
+  $('compact').setAttribute('aria-pressed','false');
   $('capture').reset();
   $('draft').oninput();
   $('pages').replaceChildren();
