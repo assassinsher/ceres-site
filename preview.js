@@ -26,6 +26,9 @@ tabs.forEach((tab, i) => {
     select(tabs[dest]);
   };
 });
+document.querySelectorAll('a[href="#preview"]').forEach(link=>{
+  link.onclick=()=>select($('tab-home'));
+});
 function theme(dark) {
   document.documentElement.classList.toggle('dark', dark);
   $('theme').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
@@ -206,6 +209,54 @@ document.querySelector('#tasks form').onsubmit=e=>{
   input.focus();
 };
 
+const habits=['Take a photo','Walk for 15 min','Write a few lines'];
+function resetHabits() {
+  const rows=$('habitRows');
+  rows.replaceChildren();
+  for(const name of habits) {
+    const row=document.createElement('div');
+    const title=document.createElement('span');
+    title.textContent=name;
+    row.append(title);
+    const done=button(row,'Done',()=>checkIn('Done'));
+    const skip=button(row,'Skip',()=>checkIn('Skipped'));
+    const status=document.createElement('span');
+    row.append(status);
+    const undo=button(row,'Undo',()=>checkIn(''));
+    status.hidden=undo.hidden=true;
+    skip.className=status.className='secondary';
+    done.setAttribute('aria-label','Mark '+name+' done');
+    skip.setAttribute('aria-label','Skip '+name);
+    function checkIn(state) {
+      done.hidden=skip.hidden=!!state;
+      status.hidden=undo.hidden=!state;
+      status.textContent=state;
+      row.dataset.state=state;
+      undo.setAttribute('aria-label','Undo '+state+' for '+name);
+      updateHabits();
+      (state?undo:done).focus({preventScroll:true});
+    }
+    rows.append(row);
+  }
+  updateHabits();
+}
+function updateHabits() {
+  const rows=$('habitRows');
+  const done=rows.querySelectorAll('[data-state="Done"]').length;
+  const skipped=rows.querySelectorAll('[data-state="Skipped"]').length;
+  const progress=done+' of '+habits.length+' done'+(skipped?' · '+skipped+' skipped':'');
+  $('progress').textContent=progress;
+  $('habitSummary').querySelector('span').textContent=progress;
+}
+$('habitSummary').onclick=()=>{
+  $('habitSheet').append($('habitRows'));
+  $('habitSheet').showModal();
+};
+$('closeHabits').onclick=()=>$('habitSheet').close();
+$('habitSheet').onclose=()=>{
+  if(!$('habitSheet').open)$('habits').append($('habitRows'));
+};
+
 function showFocus(open) {
   $('focus').hidden=!open;
   $('today').hidden=open;
@@ -246,9 +297,10 @@ function phase(i) {
 modes.forEach((b,i)=>b.onclick=()=>{if(mode!==i)phase(i)});
 function tick() {
   if(!deadline) return;
+  const previous=Math.ceil(left/1000);
   left=Math.max(0,deadline-Date.now());
   if(!left){deadline=0;syncTimer()}
-  paint();
+  if(previous!==Math.ceil(left/1000))paint();
 }
 $('start').onclick=()=>{
   if(deadline){tick();deadline=0}
@@ -256,7 +308,7 @@ $('start').onclick=()=>{
   syncTimer();
   paint();
 };
-$('again').onclick=()=>phase(mode);
+$('resetFocus').onclick=$('again').onclick=()=>phase(mode);
 let ticker;
 function syncTimer(){
   clearInterval(ticker);
@@ -270,13 +322,14 @@ function reset() {
   $('results').replaceChildren();
   $('today').classList.remove('compact');
   $('compact').setAttribute('aria-pressed','false');
+  resetHabits();
   $('capture').reset();
   $('draft').oninput();
   $('pages').replaceChildren();
   pages=[];
   notes=[];
   const samples=[
-    'Walk down to the harbor just after sunset. There’s a moment when the sky and the water turn the same shade of blue.\n\nTry one frame with the ferry lights in the distance.',
+    'After sunset, the harbor turns the same blue as the sky.\n\nTry one frame with the ferry lights in the distance.',
     'The wooden jetty faces west. There’s a clear view of the lighthouse from the last bench.\n\nBring the small tripod and a warm jacket.',
     'Print the harbor series on matte paper.\n\nStart with a small proof of the ferry and compare it in daylight.'
   ];
@@ -295,3 +348,4 @@ function reset() {
 }
 $('reset').onclick=reset;
 reset();
+if(location.hash==='#preview') select($('tab-home'));
