@@ -8,8 +8,8 @@
 <meta name="description" content="Try the Ceres workspace in your browser, then download the Android beta. Write linked notes, keep a daily journal, plan tasks, track habits and start a focus timer offline.">
 <link rel="icon" href="ceres.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=35">
-<script src="preview.js?v=35" defer></script>
+<link rel="stylesheet" href="style.css?v=36">
+<script src="preview.js?v=36" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -37,12 +37,12 @@
 <section class="intro" aria-labelledby="title">
 <div class="copy">
 <h1 id="title">A notebook<br>for your day.</h1>
-<p>Write a journal entry, check off a habit or set aside time to focus. Ceres keeps your notes and tasks on your Android device, even offline.</p>
+<p>Jump to a heading in a long note or pick up where you last wrote. Ceres keeps your notes, journal, habits and tasks together on Android, even offline.</p>
 <div class="actions">
-<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.3.0-beta.1/Ceres-1.3.0-beta.1-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
+<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.4.0-beta.1/Ceres-1.4.0-beta.1-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
 <a href="#preview"><span>Try<span class="long-label"> the</span> demo</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
-<div class="release">Android 1.3 beta 1 · 51.1 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.3.0-beta.1/SHA256SUMS.txt">SHA-256</a></div>
+<div class="release">Android 1.4 beta 1 · 51.1 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.4.0-beta.1/SHA256SUMS.txt">SHA-256</a></div>
 </div>
 
 <section id="preview" aria-labelledby="preview-heading"><h2 id="preview-heading" class="sr-only">Interactive Ceres preview</h2>
@@ -136,7 +136,20 @@
 <path fill="#191919" d="M360 96l-62 9-83 35h145zm-64 14V92h4v18zm42 0V84h6v26zm-72 15v-24h5v24z"/>
 </svg>
 </div>
+<div class="note-heading">
 <h3 id="noteTitle"></h3>
+<button id="outline" aria-haspopup="dialog" aria-controls="outlineSheet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h9M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>Outline</button>
+</div>
+<dialog id="outlineSheet" aria-labelledby="outlineTitle">
+<form method="dialog" class="today-title"><h3 id="outlineTitle">Outline</h3><button>Close</button></form>
+<input id="filterHeadings" type="search" placeholder="Filter headings" aria-label="Filter headings" autocomplete="off">
+<div class="jumps">
+<button id="noteTop"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to top</button>
+<button id="lastEdit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1zM13 6l5 5"/></svg>Last edit</button>
+</div>
+<p id="headingStatus" role="status"></p>
+<div id="headings"></div>
+</dialog>
 <textarea id="body" aria-label="Edit the sample note" spellcheck="false"></textarea>
 <button id="related"></button>
 </div>
@@ -193,7 +206,7 @@
 <button id="tab-notes" role="tab" aria-controls="notes" aria-selected="true"><svg><use href="#paper"/></svg>Notes</button>
 </div>
 </div>
-<p class="hint">Try Weekly review in Journal. Edits clear on reload.</p>
+<p class="hint">Try Outline in Notes. Edits clear on reload.</p>
 </section>
 </section>
 <section id="about">
@@ -203,13 +216,17 @@
 <p>Download the APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This is a beta. Testing on physical phones is still pending.</p>
 <p>Updating Ceres? Back up each workspace under Settings → Local files. Keep the ZIP private. Install the APK over Ceres without uninstalling it.</p>
 </details>
-<details><summary>What’s new in 1.3 beta 1?</summary>
+<details><summary>What’s new in 1.4 beta 1?</summary>
+<p>In Notes, open Outline and type part of a heading to find a section. Tap the heading to jump there. Choose Last edit to return to the spot where you last wrote in that note.</p>
+<p><a href="#preview" id="tryOutline">Try the outline</a> in Blue hour. Search for “jetty”, jump to the section and edit a line. Then open Outline again to try Last edit.</p>
+</details>
+<details><summary>How do I review my week?</summary>
 <p>Set an optional reminder when you edit a habit. Ceres sends the notification on your Android device.</p>
 <p>In Journal tools, open Habit history to see a month of check-ins. Completed days and skipped days have separate markers.</p>
 <p>Weekly review brings together habits, completed tasks, focus time and journal entries. <a href="#preview" id="tryReview">Try Weekly review</a> with the sample workspace.</p>
 </details>
 <details><summary>Where can I find the previous build?</summary>
-<p><a href="https://github.com/assassinsher/ceres-site/releases/tag/v1.2.0-beta.1">Ceres 1.2 beta 1</a> is still available. Android may block installing an older build over a newer one.</p>
+<p><a href="https://github.com/assassinsher/ceres-site/releases/tag/v1.3.0-beta.1">Ceres 1.3 beta 1</a> is still available. Android may block installing an older build over a newer one.</p>
 </details>
 <details><summary>How does Today work?</summary>
 <p>Home groups open tasks under Overdue, Due today and Starred. A starred task due today appears only under Due today. Quick capture shows which workspace will receive your note before you save.</p>
@@ -224,6 +241,6 @@
 </div>
 </section>
 </main>
-<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.3.0-beta.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.4.0-beta.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
 </body>
 </html>

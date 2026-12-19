@@ -27,7 +27,7 @@ tabs.forEach((tab, i) => {
   };
 });
 document.querySelectorAll('a[href="#preview"]').forEach(link=>{
-  link.onclick=()=>select($('tab-home'));
+  link.onclick=()=>select($('tab-notes'));
 });
 function theme(dark) {
   document.documentElement.classList.toggle('dark', dark);
@@ -45,12 +45,14 @@ function button(parent, label, handler) {
   return b;
 }
 let pages;
+const lastEdits = new Map();
 let notes, tasks, entries, current, day;
 function openPage(i) {
   current = i;
   $('noteTitle').textContent = pages[i];
   document.querySelector('.harbor').hidden = i >= 3;
   $('body').value = notes[i];
+  $('body').setSelectionRange(0,0);
   $('body').scrollTop = 0;
   $('related').textContent = 'Linked note · '+pages[(i+1)%pages.length];
   Array.from($('pages').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
@@ -65,7 +67,75 @@ function addPage(name,body) {
   button($('pages'),name,()=>openPage(i));
 }
 $('related').onclick=()=>openPage((current+1)%pages.length);
-$('body').oninput=e=>notes[current]=e.target.value;
+$('body').oninput=e=>{
+  notes[current]=e.target.value;
+  lastEdits.set(current,e.target.selectionEnd);
+};
+
+// Measure wrapped lines without changing the editable text or its undo stack.
+function reveal(start,end=start) {
+  const editor=$('body');
+  const measure=editor.cloneNode();
+  measure.removeAttribute('id');
+  measure.setAttribute('aria-hidden','true');
+  measure.style.cssText='position:absolute;visibility:hidden;height:0;overflow:hidden';
+  measure.style.width=editor.clientWidth+'px';
+  measure.value=editor.value.slice(0,start);
+  editor.after(measure);
+  const offset=measure.scrollHeight-editor.clientHeight/2;
+  measure.remove();
+  editor.focus({preventScroll:true});
+  editor.setSelectionRange(start,end);
+  editor.scrollTop=offset;
+}
+function jumpTo(offset) {
+  $('outlineSheet').close();
+  reveal(offset);
+}
+function openOutline() {
+  const filter=$('filterHeadings');
+  const list=$('headings');
+  const headings=Array.from(notes[current].matchAll(/^(#{1,6})[ \t]+(.+)$/gm),
+    m=>({offset:m.index,level:m[1].length,title:m[2].trim()})).filter(h=>h.title);
+  const active=headings.findLast(h=>h.offset<=$('body').selectionStart);
+  function render() {
+    const query=filter.value.trim().toLowerCase();
+    list.replaceChildren();
+    for(const heading of headings) {
+      if(!heading.title.toLowerCase().includes(query))continue;
+      const row=button(list,heading.title,()=>jumpTo(heading.offset));
+      const level=document.createElement('span');
+      level.textContent='H'+heading.level;
+      row.prepend(level);
+      row.style.paddingInlineStart=(8+(heading.level-1)*12)+'px';
+      if(heading===active)row.setAttribute('aria-current','location');
+    }
+    const count=list.childElementCount;
+    $('headingStatus').textContent=!headings.length?'Start a line with # and a space to add a heading.':
+      count===0?'No matching headings.':count+(count===1?' heading':' headings');
+  }
+  filter.value='';
+  filter.hidden=!headings.length;
+  filter.oninput=render;
+  filter.onkeydown=e=>{
+    if(e.key==='Enter' && !e.isComposing)list.firstElementChild?.click();
+  };
+  $('lastEdit').hidden=!lastEdits.has(current);
+  render();
+  $('outlineSheet').showModal();
+  if(!filter.hidden && matchMedia('(pointer:fine)').matches)filter.focus();
+}
+$('outline').onclick=openOutline;
+$('noteTop').onclick=()=>jumpTo(0);
+$('lastEdit').onclick=()=>jumpTo(lastEdits.get(current));
+$('tryOutline').onclick=e=>{
+  e.preventDefault();
+  select($('tab-notes'));
+  openPage(0);
+  $('preview').scrollIntoView({block:'center',behavior:'instant'});
+  $('outline').focus({preventScroll:true});
+  openOutline();
+};
 $('draft').oninput=()=>{ $('capture').querySelector('button').disabled=!$('draft').value.trim() };
 $('capture').onsubmit=e=>{
   e.preventDefault();
@@ -95,21 +165,8 @@ function findNotes() {
     const result=button(results,pages[i],()=>{
       select($('tab-notes'),true);
       openPage(i);
-      const editor=$('body');
       if(match) {
-        // Measure wrapped lines before the match without changing the editable text.
-        const measure=editor.cloneNode();
-        measure.removeAttribute('id');
-        measure.setAttribute('aria-hidden','true');
-        measure.style.cssText='position:absolute;visibility:hidden;height:0;overflow:hidden';
-        measure.style.width=editor.clientWidth+'px';
-        measure.value=body.slice(0,match.index+1);
-        editor.after(measure);
-        const offset=measure.scrollHeight-editor.clientHeight/2;
-        measure.remove();
-        editor.focus({preventScroll:true});
-        editor.scrollTop=offset;
-        editor.setSelectionRange(match.index,match.index+match[0].length);
+        reveal(match.index,match.index+match[0].length);
       } else {
         $('pages').children[i].focus({preventScroll:true});
       }
@@ -476,12 +533,13 @@ function reset() {
   $('capture').reset();
   $('draft').oninput();
   $('pages').replaceChildren();
+  lastEdits.clear();
   pages=[];
   notes=[];
   const samples=[
-    'After sunset, the harbor turns the same blue as the sky.\n\nTry one frame with the ferry lights in the distance.',
-    'The wooden jetty faces west. There’s a clear view of the lighthouse from the last bench.\n\nBring the small tripod and a warm jacket.',
-    'Print the harbor series on matte paper.\n\nStart with a small proof of the ferry and compare it in daylight.'
+    'After sunset, the harbor turns the same blue as the sky.\n\n# Before dusk\nCatch the sun on the roofs.\n\n## West jetty\nFrame the ferry between the last two posts. Wait for the lights to come on.\n\n## Lighthouse\nTry a longer exposure when the beam sweeps across the water.\n\n# On the walk home\nLook for reflections in the shop windows. Leave room for the last bus in the frame.',
+    'The wooden jetty faces west. There’s a clear view of the lighthouse from the last bench.\n\n# What to pack\nBring the small tripod and a warm jacket.',
+    'Print the harbor series on matte paper.\n\n# Proofs\nStart with a small proof of the ferry and compare it in daylight.'
   ];
   ['Blue hour','Field notes','Print list'].forEach((name,i)=>addPage(name,samples[i]));
   entries=['The ferry came in just as I packed up. Tomorrow I’ll stay five minutes longer.','The best frame was the last one. A single light reflected in the harbor.','','','','',''];
@@ -500,4 +558,3 @@ function reset() {
 }
 $('reset').onclick=reset;
 reset();
-if(location.hash==='#preview') select($('tab-home'));
