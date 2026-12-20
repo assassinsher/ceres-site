@@ -34,8 +34,18 @@ function theme(dark) {
   $('theme').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
   $('theme').querySelector('use').setAttribute('href',dark?'#sun':'#moon');
 }
-theme(matchMedia('(prefers-color-scheme: dark)').matches);
-$('theme').onclick=()=>theme(!document.documentElement.classList.contains('dark'));
+function syncTheme() {
+  let dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  try { dark=JSON.parse(localStorage.getItem('ceres-dark')) ?? dark; } catch {}
+  theme(dark);
+}
+syncTheme();
+window.addEventListener('pageshow',syncTheme);
+$('theme').onclick=()=>{
+  const dark=!document.documentElement.classList.contains('dark');
+  theme(dark);
+  try { localStorage.setItem('ceres-dark',JSON.stringify(dark)); } catch {}
+};
 
 function button(parent, label, handler) {
   const b = document.createElement('button');

@@ -1,0 +1,99 @@
+const releases = {
+ "Upcoming": [
+  {
+   "v": "1.6.1",
+   "icon": "shield",
+   "title": "Reliability on Android",
+   "desc": "Keep widgets private, reminders on time and backups safe.",
+   "body": [
+    "Test the 1.5 upgrade on an ARM64 phone with a pinned Quick capture widget. Save a draft, switch workspaces and check that Today and Focus show only the selected workspace’s permitted details. Repeat on another launcher with a screen lock and battery saver. Check a large backup on a second phone. Add a regression test for each confirmed defect."
+   ],
+   "ready": "A phone upgrade keeps notes and pinned widgets. Turning details off hides counts and timer data."
+  },
+  {
+   "v": "1.7",
+   "icon": "edit",
+   "title": "Editing & accessibility",
+   "desc": "Make long notes smoother to edit with large text and a keyboard.",
+   "body": [
+    "Measure typing and scrolling in a 10,000-word note with images. Keep the caret visible when the keyboard opens or the phone rotates. Reduce unnecessary image reloads and menu redraws where measurements show delays. Keep formatting controls reachable at 200% text size and respect reduced motion.",
+    "Proposed speed targets on the same 60 Hz phone are under 50 ms for 95% of keystrokes to appear and under 150 ms for a repeat search. Record the starting measurements first."
+   ],
+   "ready": "Long notes stay responsive with the keyboard open. Large text and TalkBack work across all four tabs."
+  },
+  {
+   "v": "1.8",
+   "icon": "search",
+   "title": "Filtered search",
+   "desc": "Narrow results by type or folder and save the filters with your search.",
+   "body": [
+    "Add one filter button in workspace search. Choose Notes, Tasks or Journal. For Notes, narrow results to a folder and optionally include its subfolders. Save those choices with the query. If the folder is deleted, ask the user to choose another folder before widening the search.",
+    "Example — Save “budget” inside Projects. Open a matching paragraph, edit it and go back. The filtered results should keep their scroll position. Switching workspaces should hide the saved query."
+   ],
+   "ready": "A saved search reopens with its filters and jumps to the right match offline."
+  },
+  {
+   "v": "1.9",
+   "icon": "check",
+   "title": "Tasks & Focus",
+   "desc": "Reschedule a task in fewer taps and choose what to focus on.",
+   "body": [
+    "Offer Today, Tomorrow and Pick a date in the task date picker. Show what will happen to an existing reminder before confirming. For repeating cards, make the change apply to this occurrence only. Undo should restore the original date and alert without creating another card.",
+    "Try a starred task picker inside Focus if phone tests show that people struggle to find the existing Focus on task action. Keep the vertical board unchanged. The user still chooses when to start the timer."
+   ],
+   "ready": "Moving a deadline keeps one reminder. Picking a task leaves a running timer alone."
+  },
+  {
+   "v": "1.10",
+   "icon": "calendar",
+   "title": "Journal & habits",
+   "desc": "Choose the first day of the week across calendars, habits and reviews.",
+   "body": [
+    "Let each workspace choose Monday or Sunday as the first day of the week. Apply the choice to the inline calendar, habit history and Weekly review. Keep Monday as the default for existing reviews. A change should regroup entries without moving a check-in to another date or changing a reminder."
+   ],
+   "ready": "The calendar, habit history and Weekly review agree on dates around a month or year change."
+  },
+  {
+   "v": "1.11",
+   "icon": "archive",
+   "title": "Backup & storage",
+   "desc": "Preview backup size and find large attachments before exporting.",
+   "body": [
+    "Show estimated workspace size, attachment totals and the largest files before export. Flag any file or total above the supported limits and provide a link to its note. Keep cleanup manual. A cancelled or failed export must leave the previous backup date and all attachments intact."
+   ],
+   "ready": "Before saving, users can see what fits and which files need attention."
+  }
+ ],
+ "Finished": [
+  {
+   "v": "1.6",
+   "icon": "grid",
+   "title": "Android home screen widgets",
+   "desc": "Quick capture, Today and Focus widgets. Widget details are private by default.",
+   "body": [
+    "Add a widget. Touch and hold a blank spot on the Android home screen, then choose Widgets → Ceres. Quick capture opens a draft in the selected workspace. Today opens Home. Focus opens the timer directly, even from nested Settings. If an editor or dialog needs attention, Ceres waits until you finish.",
+    "Choose what to show. Settings → Widgets starts with details off for each workspace. Enable details to see counts of unfinished tasks due today or earlier and scheduled habits still to do. Focus shows the duration or the session end and elapsed time. Anyone looking at the home screen can see enabled details. Note contents, task titles and habit names stay off the widgets.",
+    "Performance. The app skips unchanged widget updates and avoids refreshing the launcher on ordinary keystrokes. Android draws elapsed time without waking Flutter every second. Sleep and battery restrictions can delay a deadline or midnight refresh.",
+    "Verified on Android 15 emulator. Upgraded from 1.5 offline with a pinned Quick capture widget and kept the existing notes. Tested saving a capture, opening Today and Focus, changing widget privacy and returning from the lock screen. Retested the nested Settings fix and stored notes on the final signed APK. Static analysis found no issues. All 437 Flutter tests passed.",
+    "Still to verify. Try a physical ARM64 phone with a secure lock, a second launcher, TalkBack, larger text and battery saver. Check refresh timing after midnight and a time zone change. Measure typing, memory and scrolling before making device performance claims."
+   ],
+   "ready": "437 Flutter tests passed. Android 15 emulator upgrade from 1.5 passed.",
+   "build": "1.6 beta 1 · Build 38"
+  },
+  {
+   "v": "1.5",
+   "icon": "archive",
+   "title": "Workspace backups",
+   "desc": "Per-workspace backup dates, file checks, restore as a copy and optional reminders.",
+   "body": [
+    "Settings → Local files shows the workspace name and last successful backup date and time. The date changes after Android saves the ZIP. Cancelling, failed writes, document exports and checks leave it unchanged. If saving the date fails after the ZIP is written, Ceres reports that separately.",
+    "Check backup validates the workspace and media against the ZIP’s checksums without installing files. This catches corruption. It cannot establish who made the file. Restore backup previews counts and opens a separate copy with timers paused and alerts off. The copy starts with no local backup date or reminder.",
+    "Backup reminder is off by default. Choose 7, 14 or 30 days to see a reminder on Today. The reminder appears immediately if the workspace has never been backed up. Saving stays manual.",
+    "Android 15 emulator, airplane mode. Build 37 opened empty beside 1.4. The old ZIP was rejected and both earlier notes stayed in 1.4. Cancelling the system picker left the date blank. A saved note and the successful backup date survived a force-stop. Checking the ZIP found one note. Restoring opened a new workspace with that note, and enabling the weekly reminder showed Backup due. Reinstalling 1.5 kept the restored workspace, note and reminder. Static analysis was clean and all 433 Flutter tests passed.",
+    "Next check on ARM64 phones. Try a large backup with images under storage pressure. Compare peak memory and time to check versus restore. Verification now skips local file collision checks and keeps attachment bytes off the UI thread. Today also stops looking for more task previews once each group has enough rows."
+   ],
+   "ready": "433 Flutter tests passed. Backup, restore and restart passed on the emulator.",
+   "build": "1.5 beta 1 · Build 37"
+  }
+ ]
+};

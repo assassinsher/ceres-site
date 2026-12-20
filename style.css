@@ -306,3 +306,7 @@ details p a{display:inline;text-decoration:underline;text-underline-offset:3px;c
 @keyframes show{from{opacity:.35;transform:translateY(3px)}}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+/* Keep all three destinations reachable at phone widths. */
+@media(max-width:400px){header nav{gap:10px}.logo{width:94px}}
+@media(max-width:345px){header nav{font-size:13px;gap:8px}.logo{width:80px}}
