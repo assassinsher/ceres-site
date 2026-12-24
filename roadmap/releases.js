@@ -1,17 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.9",
-   "icon": "check",
-   "title": "Tasks & Focus",
-   "desc": "Reschedule a task in fewer taps and choose what to focus on.",
-   "body": [
-    "Offer Today, Tomorrow and Pick a date in the task date picker. Show what will happen to an existing reminder before confirming. For repeating cards, make the change apply to this occurrence only. Undo should restore the original date and alert without creating another card.",
-    "Try a starred task picker inside Focus if phone tests show that people struggle to find the existing Focus on task action. Keep the vertical board unchanged. The user still chooses when to start the timer."
-   ],
-   "ready": "Moving a deadline keeps one reminder. Picking a task leaves a running timer alone."
-  },
-  {
    "v": "1.10",
    "icon": "calendar",
    "title": "Journal & habits",
@@ -33,6 +22,19 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+   "v": "1.9",
+   "icon": "check",
+   "title": "Tasks & Focus",
+   "desc": "Move one occurrence, preview its reminder and find starred tasks faster in Focus.",
+   "body": [
+    "Open a task and tap its date. Choose Today, Tomorrow or Pick a date. If the task has a reminder, check the new time before you apply the change. Undo restores the previous date and reminder while the card is open.",
+    "Moving a repeating card changes only that occurrence. Future cards keep their original weekday or day of the month. If you move a card past another scheduled date, Ceres skips the dates the move covers. Clearing the date silences this occurrence while keeping reminders for future ones.",
+    "In Focus, tap Choose a task or the current task name. Starred open tasks appear first. Choosing one keeps the timer running or paused and leaves the board order alone."
+   ],
+   "ready": "464 Flutter tests, two Kotlin checks and static analysis passed. An offline Android 15 emulator upgrade from 1.8 kept a weekly task. Undo, a cold restart and selecting a starred task in Focus passed. Physical phone and reminder delivery checks remain open.",
+   "build": "1.9 beta 1 · Build 42"
+  },
   {
    "v": "1.8",
    "icon": "search",
