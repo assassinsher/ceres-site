@@ -1,17 +1,31 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.11",
-   "icon": "archive",
-   "title": "Backup & storage",
-   "desc": "Preview backup size and find large attachments before exporting.",
+   "v": "1.11.x",
+   "icon": "shield",
+   "title": "Android device checks",
+   "desc": "Test backup, restore and reminders on a physical Android phone before the next release.",
    "body": [
-    "Show estimated workspace size, attachment totals and the largest files before export. Flag any file or total above the supported limits and provide a link to its note. Keep cleanup manual. A cancelled or failed export must leave the previous backup date and all attachments intact."
+    "Use a test workspace on an ARM64 phone. Upgrade in airplane mode, open a shared file from the preview, cancel once, then save and verify the ZIP. Restore into a separate workspace and compare the notes and media.",
+    "Check the preview with TalkBack and large text. Lock the phone during Focus and check that reminders arrive once after waking it."
    ],
-   "ready": "Before saving, users can see what fits and which files need attention."
+   "ready": "Record the phone model, Android version and results. Fix and retest any issues before deciding on a stable release."
   }
  ],
  "Finished": [
+  {
+   "v": "1.11",
+   "icon": "archive",
+   "title": "Backup & storage",
+   "desc": "See the backup size, find large files and open their notes before saving.",
+   "body": [
+    "Open Settings → Local files → Back up workspace to see the estimated size before compression. The total includes workspace data, checksums, covers and attachments, including files in Recently Deleted. Shared files count once.",
+    "Tap a large file to open its note. If several notes use it, choose one from the list. Ceres flags broken image links, missing files and items over the limit. You decide what to remove.",
+    "The limits are 50 MiB total, 10 MiB of workspace data, 25 MiB per attachment and 5,000 entries including two internal records. Cancelling or failing to save leaves your files and previous backup date intact."
+   ],
+   "ready": "484 Flutter tests, two Kotlin checks and static analysis passed. After an offline upgrade from 1.10 on the Android 15 emulator, the preview showed 21 files. Opening a file led to its note. The saved ZIP passed integrity checks for the workspace and all 21 files. Physical phone testing remains open.",
+   "build": "1.11 beta 1 · Build 44"
+  },
   {
    "v": "1.10",
    "icon": "calendar",
