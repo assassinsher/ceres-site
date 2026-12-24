@@ -1,16 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.6.1",
-   "icon": "shield",
-   "title": "Reliability on Android",
-   "desc": "Keep widgets private, reminders on time and backups safe.",
-   "body": [
-    "Test the 1.5 upgrade on an ARM64 phone with a pinned Quick capture widget. Save a draft, switch workspaces and check that Today and Focus show only the selected workspace’s permitted details. Repeat on another launcher with a screen lock and battery saver. Check a large backup on a second phone. Add a regression test for each confirmed defect."
-   ],
-   "ready": "A phone upgrade keeps notes and pinned widgets. Turning details off hides counts and timer data."
-  },
-  {
    "v": "1.7",
    "icon": "edit",
    "title": "Editing & accessibility",
@@ -65,6 +55,20 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+   "v": "1.6.1",
+   "icon": "shield",
+   "title": "Reminders and Quick capture",
+   "desc": "Rescheduled reminders respect their new time. Quick capture follows your latest tap.",
+   "body": [
+    "When Android delays an alert, moving the reminder to a later time now cancels the old alert. Completing a task or clearing its reminder also stops a delayed alert from appearing after Ceres saves the change.",
+    "If you tap a reminder and a widget while Quick capture is open, finish your draft first. Ceres then opens the last destination you chose.",
+    "Upgrades from 1.5 and 1.6 kept saved notes and pinned Quick capture on Android 15 emulators. Today and Focus hid details when switching to a private workspace. A 12 MiB attachment test verified the restored files and kept widget details off.",
+    "Still to check on physical phones: ARM64 upgrades, a second launcher, lock screen and battery saver behavior, and a large backup transferred to another phone."
+   ],
+   "ready": "441 Flutter tests, both Kotlin test programs and static analysis passed.",
+   "build": "1.6.1 beta 1 · Build 39"
+  },
   {
    "v": "1.6",
    "icon": "grid",

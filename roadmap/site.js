@@ -47,7 +47,7 @@ function render(){
  function add(tag,txt,parent=body){let node=document.createElement(tag);node.textContent=txt;parent.append(node);return node}
  add('h3',x.build||'Proposed changes');x.body.forEach(p=>add('p',p));
  if(x.ready){let ready=add('div','');ready.className='ready';add('h3',x.build?'Verified':'Ready when',ready);add('p',x.ready,ready)}
- if(active==='Finished'){let a=add('a','Release files and checksums');a.href='https://github.com/assassinsher/ceres-site/releases/tag/v'+x.v+'.0-beta.1'}
+ if(active==='Finished'){let a=add('a','Release files and checksums');a.href='https://github.com/assassinsher/ceres-site/releases/tag/v'+(x.v.split('.').length===2?x.v+'.0':x.v)+'-beta.1'}
  el.open=expanded.has(key);
  el.ontoggle=()=>{if(!el.isConnected)return;if(el.open)expanded.add(key);else expanded.delete(key);update()};
  results.append(el)
@@ -64,8 +64,8 @@ $('#check').onclick=()=>dialog.showModal();
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&e.target!==search&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search.focus()}});
-let checked=new Set(read('done38')||[]);
+let checked=new Set(read('done39')||[]);
 let total=0;
 for(let [section,items] of checks){let h=document.createElement('h3');h.textContent=section;$('#checklist').append(h);for(let s of items){const id=total++,label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=checked.has(id);box.onchange=()=>{if(box.checked)checked.add(id);else checked.delete(id);score()};label.append(box,s);$('#checklist').append(label)}}
-function score(){$('progress').max=total;$('progress').value=checked.size;$('#score').textContent=checked.size+' of '+total+' checked';save('done38',[...checked]);$('#reset').disabled=!checked.size}
+function score(){$('progress').max=total;$('progress').value=checked.size;$('#score').textContent=checked.size+' of '+total+' checked';save('done39',[...checked]);$('#reset').disabled=!checked.size}
 $('#reset').onclick=()=>{checked.clear();document.querySelectorAll('#checklist input').forEach(b=>b.checked=false);score()};score()
