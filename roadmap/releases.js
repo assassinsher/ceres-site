@@ -1,16 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.10",
-   "icon": "calendar",
-   "title": "Journal & habits",
-   "desc": "Choose the first day of the week across calendars, habits and reviews.",
-   "body": [
-    "Let each workspace choose Monday or Sunday as the first day of the week. Apply the choice to the inline calendar, habit history and Weekly review. Keep Monday as the default for existing reviews. A change should regroup entries without moving a check-in to another date or changing a reminder."
-   ],
-   "ready": "The calendar, habit history and Weekly review agree on dates around a month or year change."
-  },
-  {
    "v": "1.11",
    "icon": "archive",
    "title": "Backup & storage",
@@ -22,6 +12,19 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+   "v": "1.10",
+   "icon": "calendar",
+   "title": "Journal & habits",
+   "desc": "Choose Monday or Sunday for Journal, habit history and Weekly review in each workspace.",
+   "body": [
+    "Open Settings → Week starts on and choose Monday or Sunday for this workspace. Monday stays the default. Journal, habit history and Weekly review use the same first day.",
+    "A Sunday-first week that includes Thursday, January 1, 2026 runs from December 28 to January 3. Changing the setting regroups the week without moving journal entries, changing habit schedules or rescheduling reminders.",
+    "Habit history now stops at today when you advance to the current week. Switching to Month keeps you in the current month, even when the week crosses into the next one."
+   ],
+   "ready": "473 Flutter tests, two Kotlin checks and static analysis passed. An offline Android 15 emulator upgrade from 1.9 kept a journal entry on the same day. After a cold restart, Journal and Weekly review both started on Sunday. Physical phone testing remains open.",
+   "build": "1.10 beta 1 · Build 43"
+  },
   {
    "v": "1.9",
    "icon": "check",

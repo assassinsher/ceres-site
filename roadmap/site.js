@@ -64,8 +64,8 @@ $('#check').onclick=()=>dialog.showModal();
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&e.target!==search&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search.focus()}});
-let checked=new Set(read('done42')||[]);
+let checked=new Set(read('done43')||[]);
 let total=0;
 for(let [section,items] of checks){let h=document.createElement('h3');h.textContent=section;$('#checklist').append(h);for(let s of items){const id=total++,label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=checked.has(id);box.onchange=()=>{if(box.checked)checked.add(id);else checked.delete(id);score()};label.append(box,s);$('#checklist').append(label)}}
-function score(){$('progress').max=total;$('progress').value=checked.size;$('#score').textContent=checked.size+' of '+total+' checked';save('done42',[...checked]);$('#reset').disabled=!checked.size}
+function score(){$('progress').max=total;$('progress').value=checked.size;$('#score').textContent=checked.size+' of '+total+' checked';save('done43',[...checked]);$('#reset').disabled=!checked.size}
 $('#reset').onclick=()=>{checked.clear();document.querySelectorAll('#checklist input').forEach(b=>b.checked=false);score()};score()
