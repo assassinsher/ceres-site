@@ -4,12 +4,108 @@ const releases = {
    "v": "1.11.x",
    "icon": "shield",
    "title": "Android device checks",
-   "desc": "Test backup, restore and reminders on a physical Android phone before the next release.",
+   "desc": "Verify offline upgrades, restores and alerts on a physical phone. Set a speed baseline for 1.11.",
    "body": [
     "Use a test workspace on an ARM64 phone. Upgrade in airplane mode, open a shared file from the preview, cancel once, then save and verify the ZIP. Restore into a separate workspace and compare the notes and media.",
-    "Check the preview with TalkBack and large text. Lock the phone during Focus and check that reminders arrive once after waking it."
+    "Check the preview with TalkBack and large text. Lock the phone during Focus and check that reminders arrive once after waking it.",
+    "Record cold launch to first editable note, first and repeat searches, typing latency and dropped frames. Repeat on the same device with battery saver on. Keep the original workspace untouched."
    ],
-   "ready": "Record the phone model, Android version and results. Fix and retest any issues before deciding on a stable release."
+   "ready": "Record the model, Android version and results. Fix and retest any lost edits, broken upgrades, incorrect restores or duplicate alerts before moving on."
+  },
+  {
+   "v": "1.12",
+   "icon": "edit",
+   "title": "Smoother writing and scrolling",
+   "desc": "Keep the caret steady in long notes and folders responsive while Focus runs.",
+   "body": [
+    "Profile a 10,000-word note with 20 images, a deep folder tree and a board with 500 cards. Compare with 1.11 on the same phone. Check typing, list scrolling and switching tabs separately.",
+    "Where traces show delays, reuse unchanged paragraphs and image layouts. Rebuild only the folder branch that changed. Keep the running countdown from refreshing unrelated rows.",
+    "Keep selections, checklists and undo history intact after formatting, rotating or switching keyboards. Respect reduced motion when expanding folders and the Journal calendar."
+   ],
+   "ready": "At 60 Hz, target 95% of frames within 16.7 ms and 95% of keystrokes visible within 50 ms. Reopen offline and compare the text, links and image positions."
+  },
+  {
+   "v": "1.13",
+   "icon": "grid",
+   "title": "Four consistent tabs",
+   "desc": "Keep the same header, spacing and Back behavior across Home, Journal, Tasks and Notes.",
+   "body": [
+    "Use the same title position and at most two header actions. Keep the four tabs in their current order. Returning to a tab should bring back the same date, filter or folder and scroll position.",
+    "Home keeps the workspace switcher, Quick capture and Search. Hide empty summaries by default for new workspaces, keep the first action visible and respect existing layouts. Keep Focus and habits optional.",
+    "Journal keeps the calendar in place. Show the date once, keep writing tools near the keyboard and leave activity summaries in Weekly review. Tasks keeps one filter and a vertical board with inline Add. Collapse Done by default and respect saved choices.",
+    "Notes keeps Search and +. A tap starts a page in the current folder. Put New folder in a labeled menu as well as the long press. Keep drag and drop optional."
+   ],
+   "ready": "At 320 dp and 200% text, visit all four tabs with TalkBack, open and close a sheet, then resume the same page, date and board filter. No clipped controls, lost drafts or extra tabs."
+  },
+  {
+   "v": "1.14",
+   "icon": "list",
+   "title": "Shorter menus and clearer actions",
+   "desc": "Give each note tool a clear home and keep the four main tabs easy to use one-handed.",
+   "body": [
+    "Keep Templates under Insert. Remove its duplicate in Note settings. Use “Attach file” for adding a file and “Manage files” for reviewing existing ones. Put Markdown source and Records under Advanced.",
+    "Keep Preview for reading and Writing mode for uninterrupted editing. Keep Markdown easy to export and group less common formats under More formats. Hide empty groups, while keeping creation actions visible.",
+    "Use the same selected row, close button and action order on every sheet. Back dismisses the keyboard before the sheet and returns focus to the opener. Keep transitions brief and skip movement with reduced motion."
+   ],
+   "ready": "At 320 dp and 200% text, insert a template, attach a file, export and return to the same cursor with TalkBack. Interactive targets measure at least 48 dp in both themes."
+  },
+  {
+   "v": "1.15",
+   "icon": "search",
+   "title": "Faster search and saved views",
+   "desc": "Open a saved search from Notes and return to the same result after reading.",
+   "body": [
+    "Offer one optional shortcut to a saved search such as “#ideas in Design” in the existing Favorites group. Reuse the saved filters. Add no new section, and keep the shortcut local to this workspace.",
+    "When you return from reading, skip the workspace refresh if nothing changed. After an edit, refresh affected results and snippets. Fall back to a full refresh if the index is uncertain.",
+    "Keep the scroll position, keyboard state and folder filter. If a folder disappears, ask for a replacement before showing results."
+   ],
+   "ready": "With 5,000 notes, target visible warm results within 150 ms for 95% of queries. Measure cold searches separately. Rename, move and delete a match, then check for stale or cross-workspace results."
+  },
+  {
+   "v": "1.16",
+   "icon": "edit",
+   "title": "Quick capture to an existing note",
+   "desc": "Add a thought to a running list without creating another untitled page.",
+   "body": [
+    "Keep New note as the default. Offer “Append to note” in Quick capture, including text shared from Android. Show recent notes and search within the active workspace.",
+    "Show the destination title, folder and a short preview. Append a separate paragraph only on confirmation. If the note changes, moves away or is deleted, keep the draft and ask again.",
+    "Offer Undo for the appended paragraph. Never overwrite later edits. Keep capture text out of widgets and lock-screen notifications."
+   ],
+   "ready": "Send two snippets offline, cancel one and save the other. After a restart the right note contains one addition. A failed save leaves the draft available."
+  },
+  {
+   "v": "1.17",
+   "icon": "check",
+   "title": "Reschedule several tasks",
+   "desc": "Move selected deadlines in one review, with no extra controls on everyday task cards.",
+   "body": [
+    "Try a Select action in the board menu. Show selection controls only while choosing cards. Offer Today, Tomorrow or a chosen date, using the existing scheduling controls.",
+    "Show the affected dates and reminders before applying. Start with ordinary open tasks. Leave recurring and completed cards untouched and explain why. No new Today list, priority scale or extra board."
+   ],
+   "ready": "Move three deadlines, undo once and restart offline. Original dates and reminders must return exactly once. Keep this feature only if it saves steps over changing three cards individually."
+  },
+  {
+   "v": "1.18",
+   "icon": "calendar",
+   "title": "Weekly review you can act on",
+   "desc": "Turn one reflection into a next step without filling the daily journal with activity.",
+   "body": [
+    "Add an optional “Next week” prompt inside Weekly review. Write one line, then choose whether to add it to a journal entry or turn it into a task. Show the destination before saving.",
+    "Reuse the existing habit and Focus summaries. Keep daily writing free of automatic recaps. Skip streak pressure, scores, new dashboards and extra reminders."
+   ],
+   "ready": "Check Monday and Sunday week starts across New Year. Closing the review creates nothing. Saving twice by accident creates only one item."
+  },
+  {
+   "v": "1.19",
+   "icon": "archive",
+   "title": "Storage you can safely review",
+   "desc": "Explain why on-device storage can exceed the backup estimate and find unused files.",
+   "body": [
+    "Extend Local files with an on-demand breakdown of active files, Recently Deleted and possible leftovers. Count shared files once and make the difference between device usage and a workspace ZIP clear.",
+    "Start with a read-only report. Check all workspaces and unsaved changes before classifying anything as unused. Hide other workspaces’ titles and filenames. Leave uncertain files alone.",
+    "Defer deletion until there is a separate, tested recovery path. Avoid automatic cleanup and background scans."
+   ],
+   "ready": "Test shared covers, deleted notes, interrupted imports and unsaved attachments. A scan changes no files and never labels a referenced file as unused."
   }
  ],
  "Finished": [
