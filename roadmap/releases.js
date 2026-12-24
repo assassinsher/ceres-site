@@ -1,17 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.8",
-   "icon": "search",
-   "title": "Filtered search",
-   "desc": "Narrow results by type or folder and save the filters with your search.",
-   "body": [
-    "Add one filter button in workspace search. Choose Notes, Tasks or Journal. For Notes, narrow results to a folder and optionally include its subfolders. Save those choices with the query. If the folder is deleted, ask the user to choose another folder before widening the search.",
-    "Example — Save “budget” inside Projects. Open a matching paragraph, edit it and go back. The filtered results should keep their scroll position. Switching workspaces should hide the saved query."
-   ],
-   "ready": "A saved search reopens with its filters and jumps to the right match offline."
-  },
-  {
    "v": "1.9",
    "icon": "check",
    "title": "Tasks & Focus",
@@ -44,6 +33,19 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+   "v": "1.8",
+   "icon": "search",
+   "title": "Filtered search",
+   "desc": "Find notes in a folder or limit results to tasks or journal entries. Save the filters with the search.",
+   "body": [
+    "Open Search on Home or Notes, then tap the filter icon. Choose Notes, Tasks or Journal. For notes, select a folder and turn on Include subfolders to search its entire tree.",
+    "Tap the bookmark to save the query and filters together. You can keep separate searches for the same words in different folders. If a saved folder is deleted, Ceres asks you to choose another folder before searching.",
+    "Open a matching passage and go back to the filtered list at the same scroll position. Ceres now waits until a saved search comes into view to look up its folder path."
+   ],
+   "ready": "454 Flutter tests, two native Kotlin test programs and static analysis passed. The Android 15 emulator kept a saved search through an offline upgrade from 1.7. Physical phone testing remains open.",
+   "build": "1.8 beta 1 · Build 41"
+  },
   {
    "v": "1.7",
    "icon": "edit",
