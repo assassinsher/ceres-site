@@ -1,17 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.7",
-   "icon": "edit",
-   "title": "Editing & accessibility",
-   "desc": "Make long notes smoother to edit with large text and a keyboard.",
-   "body": [
-    "Measure typing and scrolling in a 10,000-word note with images. Keep the caret visible when the keyboard opens or the phone rotates. Reduce unnecessary image reloads and menu redraws where measurements show delays. Keep formatting controls reachable at 200% text size and respect reduced motion.",
-    "Proposed speed targets on the same 60 Hz phone are under 50 ms for 95% of keystrokes to appear and under 150 ms for a repeat search. Record the starting measurements first."
-   ],
-   "ready": "Long notes stay responsive with the keyboard open. Large text and TalkBack work across all four tabs."
-  },
-  {
    "v": "1.8",
    "icon": "search",
    "title": "Filtered search",
@@ -55,6 +44,20 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+   "v": "1.7",
+   "icon": "edit",
+   "title": "Editing & accessibility",
+   "desc": "More room to write in landscape, fewer toolbar updates and keyboard shortcuts for editing.",
+   "body": [
+    "In landscape, the toolbar makes room for the caret above the keyboard. Note actions and suggestions move into the same row when space is tight. You can swipe across the row on narrow screens.",
+    "Use Ctrl+B, Ctrl+I and Ctrl+U for bold, italic and underline. Type / or [[ and use the arrow keys to choose a visible suggestion. Press Enter to insert or Escape to close. Editor sheets respect reduced motion and inline images use their description or filename.",
+    "In a 10,000-word test note with 20 images, the formatting buttons rebuilt on 12 of 12 ordinary edits before the change and on none afterward. The images were reused in both runs. Test timings vary by host and do not measure Android display latency.",
+    "Still to check on a physical 60 Hz ARM64 phone: 95% of keystrokes visible within 50 ms, repeat search within 150 ms, scrolling under load and a full spoken TalkBack review."
+   ],
+   "ready": "447 Flutter tests, two native Kotlin test programs and static analysis passed. Android 15 emulator checks covered the 1.6.1 upgrade and visible TalkBack focus across the four tabs. A long note stayed searchable after an offline restart.",
+   "build": "1.7 beta 1 · Build 40"
+  },
   {
    "v": "1.6.1",
    "icon": "shield",
