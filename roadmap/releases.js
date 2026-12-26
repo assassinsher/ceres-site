@@ -1,18 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.13",
-   "icon": "grid",
-   "title": "Home, Focus and the four tabs",
-   "desc": "See the day in one scroll. Tap the date to unfold the week or tap the Focus bar to open the full timer.",
-   "body": [
-    "Keep Home, Journal, Tasks and Notes in that order. Use one header per tab. Keep Search and Back in predictable places and put secondary actions in short menus. Make Settings reachable through the workspace menu from every tab. Restore each tab’s date, filter, folder, draft and scroll position.",
-    "On Home, show Tasks, Habits, the compact Focus bar, a short Journal excerpt and up to five recent notes. Tap the date to reveal a week above the tasks. Keep Search and Quick capture within reach. Respect saved section order, compact mode and hidden sections. Start empty workspaces with one clear action.",
-    "Give Play or Pause and Reset their own tap targets. Tapping the rest of the bar opens Focus without changing the clock. Center the digits in the orbital dial with Start below. Include short and long breaks, Skip, adjustable durations, task choice, rounds and history."
-   ],
-   "ready": "Open a running timer, go back and switch tabs without resetting it. At 320 dp and 200% text, use all four tabs in both themes with TalkBack and reduced motion. Back closes the keyboard before the sheet and returns focus to the original control."
-  },
-  {
    "v": "1.14",
    "icon": "edit",
    "title": "Notes, pages and the writing canvas",
@@ -102,6 +90,20 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+   "v": "1.13",
+   "icon": "grid",
+   "title": "Home, Focus and the four tabs",
+   "desc": "Tap the date on Home to compare days. Open Focus without interrupting a running timer.",
+   "body": [
+    "Tasks and habits come first, followed by the timer, a Journal excerpt and up to five recent notes. Saved layouts, compact mode and hidden sections still apply. New workspaces have one action to get started.",
+    "Pick a day in the week to see its tasks, habits and entry. Back to today returns to the current day. A check-in for yesterday stays on yesterday. Future habits are read-only.",
+    "Start, pause or reset on Home. Tap the clock for the full dial, choose a task or habit and adjust breaks. Check the session history after a round. Habit check-ins stay manual.",
+    "Search and the workspace menu are in the header of every tab. Open Settings from the workspace menu. Switch tabs without losing the Journal date, task draft, filter or place in a list."
+   ],
+   "ready": "535 Flutter tests, two native Kotlin checks and static analysis passed. The offline Android 15 emulator upgrade from 1.12 kept the test notes. The timer kept running across all four tabs. Physical phone testing follows 1.20.",
+   "build": "1.13 beta 1 · Build 46"
+  },
   {
    "v": "1.12",
    "icon": "edit",

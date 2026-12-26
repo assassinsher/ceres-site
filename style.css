@@ -156,15 +156,30 @@ form input{flex:1;min-width:0}
 .today-title h3{margin:0}
 #compact{font-size:14px;color:var(--muted);padding:0 12px;border-radius:10px}
 #compact[aria-pressed=true]{color:var(--ink);background:var(--active)}
-.mini{background:var(--ink);color:var(--sheet);border-radius:16px;padding:0 14px 0 0}
-#openFocus{flex:1;align-items:flex-start;align-self:stretch;flex-direction:column;gap:2px;padding:13px 16px;font-size:14px;font-weight:600}
-#digits{font:600 32px/1.25 Jet,monospace;letter-spacing:-.04em}
+.mini{background:var(--active);color:var(--ink);border-radius:16px;padding:8px;margin:16px 0}
+#homeDate{font-size:14px;color:var(--muted);gap:4px}
+#homeDate svg{width:16px;transform:rotate(90deg)}
+#homeDate[aria-expanded=true] svg{transform:rotate(-90deg)}
+#homeWeek{display:flex;justify-content:space-around;flex-wrap:wrap;margin:0 0 12px;gap:2px}
+#homeWeek button{flex:1 0 36px;flex-direction:column;font-size:12px;min-height:53px;gap:2px;border-radius:9px}
+#homeWeek b{font-size:16px}
+#homeWeek [aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+#homeEntry,#homeNotes button{width:100%;display:block;text-align:left;overflow-wrap:anywhere}
+#homeEntry{border-bottom:1px solid var(--line);padding-bottom:12px;border-radius:0}
+#homeEntry span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;margin-top:4px}
+#homeNotes h4{margin:14px 0 4px}
+#homeNotes button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homeNotes button svg{margin:0 10px 0 2px;vertical-align:middle}
+#homeNotes{margin-bottom:10px}
+#homeWeek button[aria-current=date]:not([aria-pressed=true]){box-shadow:inset 0 0 0 1px var(--muted)}
+#openFocus{flex:1;justify-content:flex-start;align-self:stretch;flex-wrap:wrap;gap:3px 10px;padding:3px 8px;font-size:14px;font-weight:600}
+#digits{font:600 22px/1.25 Jet,monospace;letter-spacing:-.04em}
 #resetFocus{width:44px;height:44px;border-radius:50%;margin-right:6px}
 #resetFocus:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
-#play{background:var(--sheet);color:var(--ink);width:46px;height:46px;border-radius:50%}
+#play{background:var(--ink);color:var(--sheet);width:46px;height:46px;border-radius:50%}
 #play svg{fill:currentColor;stroke:none;width:24px;height:24px}
 #openFocus:focus-visible,#resetFocus:focus-visible,#play:focus-visible{outline-color:var(--sheet);outline-offset:-3px}
-#play:focus-visible{outline-offset:2px}
+#openFocus:focus-visible,#resetFocus:focus-visible,#play:focus-visible{outline-color:var(--ink);outline-offset:2px}
 #habits{margin-top:18px}
 #habitHeading,#habitSummary,#habitRows>div{display:flex;align-items:center;gap:10px}
 #habitHeading,#habitSummary{justify-content:space-between;color:var(--muted);font-size:14px}
@@ -197,7 +212,7 @@ dialog{margin:auto auto 0;max-width:100%;border-radius:20px 20px 0 0;padding:16p
 .compact #groups h4{margin:8px 0 0}
 .compact #groups label{min-height:44px;font-size:14px}
 .compact #openFocus{padding-block:7px}
-.compact #digits{font-size:24px}
+.compact #digits{font-size:20px}
 .compact #groups{margin:10px 0}
 #target{margin-top:8px;color:var(--muted);overflow-wrap:anywhere;font-size:14px}
 .dial{position:relative;container-type:inline-size;user-select:none;max-width:320px;margin:auto}

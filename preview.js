@@ -27,7 +27,7 @@ tabs.forEach((tab, i) => {
   };
 });
 document.querySelectorAll('a[href="#preview"]').forEach(link=>{
-  link.onclick=()=>select($('tab-notes'));
+  link.onclick=()=>select($('tab-home'));
 });
 function theme(dark) {
   document.documentElement.classList.toggle('dark', dark);
@@ -57,7 +57,17 @@ function button(parent, label, handler) {
 let pages;
 const lastEdits = new Map();
 let notes, tasks, entries, current, day;
+const recentPages=[];
 function openPage(i) {
+  const at=recentPages.indexOf(i);
+  if(at!==-1) recentPages.splice(at,1);
+  recentPages.unshift(i);
+  recentPages.length=Math.min(5,recentPages.length);
+  const recent=$('homeNotes').querySelector('div');
+  recent.replaceChildren();
+  for(const id of recentPages) {
+    button(recent,pages[id],()=>{ select($('tab-notes')); openPage(id) });
+  }
   current = i;
   $('noteTitle').textContent = pages[i];
   document.querySelector('.harbor').hidden = i >= 3;
@@ -226,7 +236,34 @@ dates.forEach((d,i)=>{
   num.textContent=d.getDate();
   b.append(num);
 });
-$('entry').oninput=e=>entries[day]=e.target.value;
+const currentDay=(today.getDay()+6)%7;
+let homeIndex=currentDay;
+function renderHomeDate() {
+  const date=dates[homeIndex];
+  $('homeTitle').textContent=homeIndex===currentDay?'Today':date.toLocaleDateString('en-US',{weekday:'short'});
+  $('homeDate').querySelector('span').textContent=date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  $('homeEntry').querySelector('span').textContent=entries[homeIndex].trim()||'Write entry';
+  $('habitTitle').textContent=homeIndex===currentDay?'Today’s habits':date.toLocaleDateString('en-US',{weekday:'long'})+'’s habits';
+  Array.from($('homeWeek').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===homeIndex));
+}
+$('homeDate').onclick=()=>{
+  $('homeWeek').hidden=!$('homeWeek').hidden;
+  $('homeDate').setAttribute('aria-expanded',!$('homeWeek').hidden);
+};
+dates.forEach((date,i)=>{
+  const b=button($('homeWeek'),date.toLocaleDateString('en-US',{weekday:'short'}),()=>{
+    homeIndex=i;
+    renderHomeDate();
+    renderGroups();
+    resetHabits();
+  });
+  const n=document.createElement('b');
+  n.textContent=date.getDate();
+  b.append(n);
+  if(i===currentDay)b.setAttribute('aria-current','date');
+});
+$('homeEntry').onclick=()=>{ select($('tab-journal')); openDay(homeIndex); $('entry').focus() };
+$('entry').oninput=e=>{entries[day]=e.target.value;renderHomeDate()};
 
 function target() {
   const next = tasks.find(t=>!t.done);
@@ -258,6 +295,12 @@ function renderGroups() {
   renderWidgetCounts();
   const groups=$('groups');
   groups.replaceChildren();
+  if(homeIndex!==currentDay){
+    const due=homeIndex===currentDay-1?tasks.filter(t=>!t.done && t.due==='Overdue'):[];
+    groups.textContent=due.length?'Due this day':'Nothing due';
+    due.forEach(t=>taskRow(groups,t));
+    return;
+  }
   for(const group of ['Overdue','Due today','Starred']) {
     const items=tasks.filter(t=>!t.done && (t.due || (t.starred && 'Starred'))===group);
     if(!items.length) continue;
@@ -440,19 +483,27 @@ function resetHabits() {
       status.hidden=undo.hidden=!state;
       status.textContent=state;
       row.dataset.state=state;
-      checkIns.get(todayKey)[i]=state;
+      checkIns.get(key(dates[homeIndex]))[i]=state;
       undo.setAttribute('aria-label','Undo '+state+' for '+name);
       updateHabits();
       (state?undo:done).focus({preventScroll:true});
     }
+    const state=marks(dates[homeIndex])[i];
+    const future=homeIndex>currentDay;
+    done.hidden=skip.hidden=future || !!state;
+    status.hidden=!state && !future;
+    undo.hidden=!state;
+    status.textContent=future?'Upcoming':state||'';
+    row.dataset.state=state||'';
+    if(state) undo.setAttribute('aria-label','Undo '+state+' for '+name);
     rows.append(row);
   }
   updateHabits();
 }
 function updateHabits() {
   renderWidgetCounts();
-  const done=countMarks(marks(today),'Done');
-  const skipped=countMarks(marks(today),'Skipped');
+  const done=countMarks(marks(dates[homeIndex]),'Done');
+  const skipped=countMarks(marks(dates[homeIndex]),'Skipped');
   const progress=done+' of '+habits.length+' done'+(skipped?' · '+skipped+' skipped':'');
   $('progress').textContent=progress;
   $('habitSummary').querySelector('span').textContent=progress;
@@ -466,11 +517,13 @@ $('habitSheet').onclose=()=>{
   if(!$('habitSheet').open)$('habits').append($('habitRows'));
 };
 
+let homeScroll=0;
 function showFocus(open) {
+  if(open)homeScroll=document.querySelector('.screens').scrollTop;
   $('focus').hidden=!open;
   $('today').hidden=open;
   $('capture').hidden=open;
-  document.querySelector('.screens').scrollTop=0;
+  document.querySelector('.screens').scrollTop=open?0:homeScroll;
 }
 $('openFocus').onclick=()=>{showFocus(true);$('backHome').focus({preventScroll:true})};
 $('backHome').onclick=()=>{showFocus(false);$('openFocus').focus({preventScroll:true})};
@@ -608,7 +661,11 @@ function launchWidget(destination) {
     screens.scrollTop=screens.scrollHeight;
     $('draft').focus({preventScroll:true});
   } else {
-    $('compact').focus({preventScroll:true});
+    homeIndex=currentDay;
+    renderHomeDate();
+    resetHabits();
+    renderGroups();
+    $('homeDate').focus({preventScroll:true});
   }
 }
 $('widgetCapture').onclick=()=>launchWidget('capture');
@@ -616,12 +673,16 @@ $('widgetToday').onclick=()=>launchWidget('today');
 $('widgetFocus').onclick=()=>launchWidget('focus');
 
 function reset() {
+  recentPages.length=0;
+  homeIndex=currentDay;
+  $('homeWeek').hidden=true;
+  $('homeDate').setAttribute('aria-expanded','false');
   $('widgetDetails').checked=false;
   workspace = workspaceButtons[0];
   backupTimes.clear();
   backupTimes.set(workspace, 'Yesterday at 18:30:00');
   document.querySelector('.screens').scrollTop = 0;
-  select($('tab-notes'));
+  select($('tab-home'));
   $('query').value='';
   $('results').replaceChildren();
   $('today').classList.remove('compact');
@@ -645,7 +706,8 @@ function reset() {
   $('todo').replaceChildren();
   document.querySelector('#tasks form').reset();
   openPage(0);
-  openDay(1);
+  openDay(currentDay);
+  renderHomeDate();
   phase(0);
   task('Check the ferry schedule',true);
   task('Pack the camera bag',false,'Overdue');
