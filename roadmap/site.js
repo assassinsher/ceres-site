@@ -35,7 +35,7 @@ function render(){
  const lists=Object.fromEntries(sections.map(t=>[t,releases[t].filter(match)]));
  let items=lists[active];
  $('nav').innerHTML=sections.map(t=>'<a href="#'+t.toLowerCase()+'" '+(t===active?'class="selected" aria-current="page"':'')+'>'+t+'<b>'+lists[t].length+'</b></a>').join('');
- $('#summary').textContent=q?items.length+' '+(items.length===1?'match':'matches')+' in '+active:({Upcoming:'Proposed releases in priority order',Finished:'Public Android betas',Legacy:'Retired through 1.4 · History only'})[active];
+ $('#summary').textContent=q?items.length+' '+(items.length===1?'match':'matches')+' in '+active:({Upcoming:'Proposed order of work',Finished:'Public Android betas',Legacy:'Retired through 1.4 · History only'})[active];
  results.replaceChildren();expand.hidden=!items.length;expand.style.display=items.length?'':'none';
  if(!items.length){let empty=document.createElement('div');empty.className='empty';empty.innerHTML='<h2>No matches in '+active+'</h2><button>Clear search</button>';empty.lastChild.onclick=()=>{search.value='';render();search.focus()};results.append(empty)}
  for(let x of items){
@@ -45,7 +45,7 @@ function render(){
  el.innerHTML='<summary><span class="ver">v'+x.v+'</span><i class="icon">'+svg(x.icon)+'</i><span class="copy"><span class="title">'+x.title+(medal?'<span class="tag">'+medal+'</span>':'')+'</span><span class="desc">'+x.desc+'</span></span><i class="toggle">'+svg('chev')+'</i></summary><div class="body"></div>';
  const body=el.lastChild;
  function add(tag,txt,parent=body){let node=document.createElement(tag);node.textContent=txt;parent.append(node);return node}
- add('h3',x.build||'Proposed changes');x.body.forEach(p=>add('p',p));
+ add('h3',x.build||'Planned changes');x.body.forEach(p=>add('p',p));
  if(x.ready){let ready=add('div','');ready.className='ready';add('h3',x.build?'Verified':'Ready when',ready);add('p',x.ready,ready)}
  if(active==='Finished'){let a=add('a','Release files and checksums');a.href='https://github.com/assassinsher/ceres-site/releases/tag/v'+(x.v.split('.').length===2?x.v+'.0':x.v)+'-beta.1'}
  el.open=expanded.has(key);
