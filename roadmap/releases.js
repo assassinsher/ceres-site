@@ -1,95 +1,107 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.14",
-   "icon": "edit",
-   "title": "Notes, pages and the writing canvas",
-   "desc": "Start on a blank page. Organize a library, fold sections or work on a single chapter of a long manuscript.",
+   "v": "1.20.x",
+   "icon": "shield",
+   "title": "Check the app on a physical phone",
+   "desc": "Test on ARM64 with a long manuscript, a photo-heavy workspace and a running Focus timer.",
    "body": [
-    "Use collapsible Favorites, Recent and Pages. Switch between the nested folder tree, recent notes and an open folder. Tap a folder name to enter it or its arrow to fold it. Drag a page into a folder or use Move. Create pages in the open folder and offer New folder in the menu.",
-    "Keep a continuous page with optional title, cover and icon. Fold headings or individual text sections. Check items without opening the keyboard. Preserve reading position, Last edit, backlinks and searchable Outline. Open one chapter to write, then return to the same place in the complete page.",
-    "Keep text styles and inserts in one keyboard row. Include headings, quotes, lists, checklists, dividers, links, images, tables, files and templates. Selected text gets a floating Bold, Italic, Underline, Link and More menu. Keep slash commands optional and let two opening brackets start a page link.",
-    "Keep reading mode and distraction-free writing. Put Templates in Insert once. Separate Attach file from Manage files. Keep Info, Find and replace and Markdown export easy to find. Move source and Records to Advanced and less common exports to More formats."
+    "Measure typing, scrolling and search on the same phone with battery saver on and off. Repeat the offline upgrade and backup checks in a separate test workspace.",
+    "Check every tab with TalkBack and larger text. Confirm that reminders arrive once after unlocking the phone."
    ],
-   "ready": "Try the same edit in a short page and a novel-length manuscript. Check section order, hidden text, link destinations and image positions after folding, moving, editing a chapter, exporting and reopening offline. Test all tools at 200% text."
-  },
-  {
-   "v": "1.15",
-   "icon": "search",
-   "title": "Search and saved views",
-   "desc": "Start with recent items, saved searches and tags. Narrow a search and return to the same highlighted passage.",
-   "body": [
-    "Search the current workspace from Home, or start in the current section. Show the last three opened items, saved searches and tags in collapsible groups. Offer All, Notes, Tasks and Journal. Show highlighted snippets and paths for duplicate titles.",
-    "Filter by date, folder with optional subfolders, or task status. Remove one filter or reset them all. Save the query and filters together. Allow one optional saved search in Favorites.",
-    "Restore the query, filters, keyboard state and scroll position on return. Refresh changed matches only, with a full refresh if the index is uncertain. Ask for a replacement if a saved folder disappears. Include Moments in Journal search when that content is available."
-   ],
-   "ready": "With 5,000 notes, target visible results within 150 ms for 95% of repeat searches. Measure cold searches separately. Rename, move and delete a match. Check that previous workspaces never appear in results."
-  },
-  {
-   "v": "1.16",
-   "icon": "list",
-   "title": "Quick capture and append",
-   "desc": "Write once, then choose a new note, task, journal moment or an existing note without losing the draft.",
-   "body": [
-    "Open the same composer from the Home pencil, Android widget or Share. Default to New note, use the first line as its title and show the folder. Let the writer switch to Task and choose a status, or switch to Moment and confirm the date and time.",
-    "Give each text moment a date and time. Make it searchable and reopen it from Journal. Reuse the same saved moment in the 1.18 photo timeline.",
-    "For Append to note, pick a recent page or search this workspace. Preview its title, path and last paragraph. Confirm before appending one new paragraph. If the page changed or disappeared, keep the draft and ask again. Offer Open and a brief Undo that preserves later edits."
-   ],
-   "ready": "Share two snippets offline. Switch destinations, cancel one, interrupt the other and retry. Verify one correct addition after restart. Keep drafts in their original workspace and off widgets and lock screens."
-  },
-  {
-   "v": "1.17",
-   "icon": "check",
-   "title": "Vertical tasks and task details",
-   "desc": "Expand a checklist on the board, edit a card in a sheet or take the next step into Focus.",
-   "body": [
-    "Stack In progress, To do and Done vertically. Start with Done folded. Add inline and tap progress to reveal steps. Keep filters separate from grouping. Use Status by default or group by Due date, including overdue and undated tasks.",
-    "Long-press to drag in the status board. Show the insertion point, scroll at the edges and cancel drops outside. Offer Move without dragging. Keep manual order when switching back from dates.",
-    "Tap a card for quick details without raising the keyboard. Swipe up or tap Open full details for the description, dates, reminders, repeats, checklist and linked note. Give both views a Close button. More → Focus on task shows the next unchecked step and waits for Play.",
-    "Try Select for moving several deadlines. Preview reminders before applying Today, Tomorrow or a chosen date to open, non-repeating cards. Explain exclusions. Keep this shortcut only if it saves steps."
-   ],
-   "ready": "Expand a checklist, move its card, close full details and return to the same board position. Checking a step leaves its parent open. Undo three date changes and verify reminders after restart. A repeat creates at most one successor."
-  },
-  {
-   "v": "1.18",
-   "icon": "calendar",
-   "title": "Journal, photo moments and Weekly review",
-   "desc": "Keep writing and a timestamped timeline on the same day. Fold either independently and browse moments across dates.",
-   "body": [
-    "Put the entry chevron beside the date itself. Give Moments its own count and chevron. A separate Calendar button expands the week into a month in place. Filter by All, Journal or Moments. Select a day to return to the week and reveal the matching content.",
-    "Keep the Add moment button and save status at the bottom. Capture text or a photo from the camera or gallery, with an optional caption and editable date and time. Search all dates, jump to a day and edit an earlier moment. Keep drafts safe when leaving the composer.",
-    "Keep Undo, Redo, preview-and-append templates, timestamps, linked notes, Habit history and optional Mood and energy in Journal tools. Leave daily writing free of note lists and automatic summaries.",
-    "Weekly review shows entries, moments, check-ins, habit progress and Focus. Offer a Next week prompt. Preview the date and destination before appending a reflection or creating one task."
-   ],
-   "ready": "Test every combination of folded sections, a photo-only day, missing camera permission, a midnight draft and a restored photo. Check both week starts across New Year. Closing a review creates nothing and a repeated confirmation saves only once."
-  },
-  {
-   "v": "1.19",
-   "icon": "archive",
-   "title": "Settings, workspaces and storage",
-   "desc": "Find settings by name, switch between recent workspaces and see exactly what a deletion would remove.",
-   "body": [
-    "Open Settings from the workspace menu on any tab. Separate workspace preferences from device settings and show current values. Preview Light, Dark or System, change the first weekday inline and expand Focus durations, automatic breaks, sound and notifications independently.",
-    "Show the current workspace, pinned spaces and up to three other recent spaces without duplicates. Manage opens the searchable full list. Create an empty workspace, pin, rename or change its icon.",
-    "Keep deletion inside Manage. Protect the active and last workspace. Show the exact name, content counts and permanent effect, with Cancel and Delete forever. Leave shared files used elsewhere, other spaces and exported backups intact.",
-    "Under Backups & files, explain local storage versus the ZIP estimate. Show active files, Recently Deleted and possible leftovers on demand. Count shared files once. Check every workspace and unsaved edit privately. Keep the report read-only."
-   ],
-   "ready": "Switch with a draft open, then cancel and test a confirmed deletion using disposable workspaces. Verify isolation, shared media, reminders, widget privacy and exported backups. Scanning never changes files or flags referenced media as unused."
-  },
-  {
-   "v": "1.20",
-   "icon": "calendar",
-   "title": "Flexible habits and Focus goals",
-   "desc": "Check in from Home, compare the week or open a habit’s month. Track partial amounts and optionally count Focus minutes.",
-   "body": [
-    "Open the daily sheet from Habits on Home. Count only scheduled habits in today’s total. Keep flexible goals under Any day this week. Show all habits together by week and a selected habit by month. Correct past dates and keep Skip, Undo, optional reminders, pause, resume, archive and restore.",
-    "Choose Daily, Set days or Flexible for any 1–7 distinct days each week. Choose a simple check-in or a daily target in pages, glasses, repetitions, kilometers or minutes. Log part of the target, adjust the total or fill it in one tap.",
-    "Link to Focus is off by default and is available only for minutes. Count completed linked Focus rounds once. Manual entries still work. Breaks, resets and skipped rounds add nothing. Several rounds on the same date still count as one qualifying day."
-   ],
-   "ready": "Log 5 minutes of guitar and finish a linked 25-minute round. The target reaches 30 minutes and the week moves from 2 of 3 to 3 of 3 days. Log another round on that date, undo it, restart and restore offline. The weekly count must stay at three. Check both week starts, an unlinked round and a skipped break."
+   "ready": "Aim for 95% of frames within 16.7 ms at 60 Hz and 95% of keystrokes visible in 50 ms. Record any exceptions before planning the next release."
   }
  ],
  "Finished": [
+  {
+   "v": "1.20.2",
+   "icon": "edit",
+   "title": "Long notes, photos and accessibility",
+   "desc": "Edit a passage in a long note, keep more photos on a page and turn on High contrast in Settings → Appearance.",
+   "body": [
+    "Tap a paragraph to edit a smaller section of a large manuscript. Full page takes you back to the whole note. Open Outline to work on a chapter instead. Undo keeps the last 100 edits without storing a complete pair of text copies at each step.",
+    "Ceres sizes image previews to fit the page and trims its cache when Android reports low memory. The originals stay intact. In Tasks, screen readers can distinguish opening a card from changing its checkbox. Settings keeps expanded headings in view at large text sizes."
+   ],
+   "build": "1.20.2 beta 1 · Build 55",
+   "ready": "Checked on the Android 15 emulator. Physical phone testing is next."
+  },
+  {
+   "v": "1.20",
+   "title": "Flexible habits and Focus goals",
+   "icon": "calendar",
+   "desc": "Check in from Home, compare the week or open a habit’s month. Track partial amounts and optionally count Focus minutes.",
+   "body": [
+    "Open the daily sheet from Habits on Home. Count only scheduled habits in today’s total. Keep flexible goals under Any day this week. Show all habits together by week and a selected habit by month. Correct past dates and keep Skip, Undo, optional reminders, pause, resume, archive and restore."
+   ],
+   "build": "Included in 1.20.2 beta 1",
+   "bundled": true
+  },
+  {
+   "v": "1.19",
+   "title": "Settings, workspaces and storage",
+   "icon": "archive",
+   "desc": "Find settings by name, switch between recent workspaces and see exactly what a deletion would remove.",
+   "body": [
+    "Open Settings from the workspace menu on any tab. Separate workspace preferences from device settings and show current values. Preview Light, Dark or System, change the first weekday inline and expand Focus durations, automatic breaks, sound and notifications independently."
+   ],
+   "build": "Included in 1.20.2 beta 1",
+   "bundled": true
+  },
+  {
+   "v": "1.18",
+   "title": "Journal, photo moments and Weekly review",
+   "icon": "calendar",
+   "desc": "Keep writing and a timestamped timeline on the same day. Fold either independently and browse moments across dates.",
+   "body": [
+    "Put the entry chevron beside the date itself. Give Moments its own count and chevron. A separate Calendar button expands the week into a month in place. Filter by All, Journal or Moments. Select a day to return to the week and reveal the matching content."
+   ],
+   "build": "Included in 1.20.2 beta 1",
+   "bundled": true
+  },
+  {
+   "v": "1.17",
+   "title": "Vertical tasks and task details",
+   "icon": "check",
+   "desc": "Expand a checklist on the board, edit a card in a sheet or take the next step into Focus.",
+   "body": [
+    "Stack In progress, To do and Done vertically. Start with Done folded. Add inline and tap progress to reveal steps. Keep filters separate from grouping. Use Status by default or group by Due date, including overdue and undated tasks."
+   ],
+   "build": "Included in 1.20.2 beta 1",
+   "bundled": true
+  },
+  {
+   "v": "1.16",
+   "title": "Quick capture and append",
+   "icon": "list",
+   "desc": "Write once, then choose a new note, task, journal moment or an existing note without losing the draft.",
+   "body": [
+    "Open the same composer from the Home pencil, Android widget or Share. Default to New note, use the first line as its title and show the folder. Let the writer switch to Task and choose a status, or switch to Moment and confirm the date and time."
+   ],
+   "build": "Included in 1.20.2 beta 1",
+   "bundled": true
+  },
+  {
+   "v": "1.15",
+   "title": "Search and saved views",
+   "icon": "search",
+   "desc": "Start with recent items, saved searches and tags. Narrow a search and return to the same highlighted passage.",
+   "body": [
+    "Search the current workspace from Home, or start in the current section. Show the last three opened items, saved searches and tags in collapsible groups. Offer All, Notes, Tasks and Journal. Show highlighted snippets and paths for duplicate titles."
+   ],
+   "build": "Included in 1.20.2 beta 1",
+   "bundled": true
+  },
+  {
+   "v": "1.14",
+   "title": "Notes, pages and the writing canvas",
+   "icon": "edit",
+   "desc": "Start on a blank page. Organize a library, fold sections or work on a single chapter of a long manuscript.",
+   "body": [
+    "Use collapsible Favorites, Recent and Pages. Switch between the nested folder tree, recent notes and an open folder. Tap a folder name to enter it or its arrow to fold it. Drag a page into a folder or use Move. Create pages in the open folder and offer New folder in the menu."
+   ],
+   "build": "Included in 1.20.2 beta 1",
+   "bundled": true
+  },
   {
    "v": "1.13",
    "icon": "grid",

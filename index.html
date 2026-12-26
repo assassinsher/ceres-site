@@ -39,10 +39,10 @@
 <h1 id="title">A notebook<br>for your day.</h1>
 <p>Write notes, keep a journal and track tasks and habits offline on Android.</p>
 <div class="actions">
-<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.13.0-beta.1/Ceres-1.13.0-beta.1-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
+<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.20.2-beta.1/Ceres-1.20.2-beta.1-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
 <a href="#preview"><span>Try<span class="long-label"> the</span> demo</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
-<div class="release">Android 1.13 beta 1 · 51.5 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.13.0-beta.1/SHA256SUMS.txt">SHA-256</a></div>
+<div class="release">Android 1.20.2 beta 1 · 53.1 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.20.2-beta.1/SHA256SUMS.txt">SHA-256</a></div>
 <section id="widgets" aria-labelledby="widgetTitle">
 <div class="widget-settings">
 <h2 id="widgetTitle">Try the widgets</h2>
@@ -221,7 +221,7 @@
 </div>
 <div class="hint"><button id="tryBackup" aria-haspopup="dialog" aria-controls="backupSheet">Try a backup</button>Edits clear on reload.</div>
 <dialog id="backupSheet" aria-labelledby="backupTitle" aria-describedby="demoScope">
-<form method="dialog" class="today-title"><h3 id="backupTitle">Local files</h3><button>Close</button></form>
+<form method="dialog" class="today-title"><h3 id="backupTitle">Backups &amp; files</h3><button>Close</button></form>
 <p id="demoScope">Backup demo · No files are written.</p>
 <div id="workspaces" role="group" aria-label="Choose a workspace">
 <button aria-pressed="true">Personal</button>
@@ -242,12 +242,13 @@
 <section id="about">
 <h2>Getting started</h2>
 <div>
+<details><summary>What’s new in 1.20.2?</summary><p>Tap a paragraph in a long manuscript to work on just that section. Return to the full page when you’re done. Photo previews use less memory, and you can turn on High contrast in Settings → Appearance in either theme.</p><p>Since 1.13, Ceres has also added photo moments, flexible habit targets and quick capture into existing notes. <a href="roadmap/#finished">See the release history</a>.</p></details>
 <details open><summary>How do I install Ceres?</summary>
-<p>Download the APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. Tap the date on Home to see the week. Open Focus from the timer and return to your work without pausing. This beta was tested on Android 15 emulators. Physical phone checks are scheduled after 1.20.</p>
-<p>Updating from Ceres 1.5 through 1.12? Back up each workspace in Settings → Local files. Leave Ceres installed, open the 1.13 APK and choose Update.</p>
+<p>Download the APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This beta was tested on the Android 15 emulator. Physical device testing is still pending.</p>
+<p>Already using Ceres? Back up each workspace first. In older versions, look for Local files in Settings. Leave Ceres installed, open the 1.20.2 APK and choose Update.</p>
 </details>
 <details><summary>What takes up space in a backup?</summary>
-<p>Open Settings → Local files → Back up workspace. The preview counts your workspace data, checksums and files, including items in Recently Deleted. Tap a file to see which notes use it. You can leave without saving or deleting anything.</p></details>
+<p>Open Settings → Backups &amp; files → Back up workspace. The preview counts your workspace data, checksums and files, including items in Recently Deleted. Tap a file to see which notes use it. You can leave without saving or deleting anything.</p></details>
 <details><summary>Can my week start on Sunday?</summary>
 <p>Open Settings → Week starts on and choose Sunday. Home, Journal, habit history and Weekly review change together. Your entries, check-ins and reminders stay on their original dates.</p>
 </details>
@@ -286,11 +287,11 @@
 </details>
 <details><summary>Where does my work live?</summary><p>Ceres saves your work on your device. You can write, search and plan offline without creating an account. The examples above run separately in this tab.</p></details>
 <details><summary>Can I undo a deleted note?</summary><p>Tap Undo just after deleting it, or open Notes, then the Pages menu and Recently Deleted. Restore brings the note back with its images and links. Deleted notes stay on your device until you restore them.</p></details>
-<details><summary>How do I back up my workspace?</summary><p>Choose Settings → Local files → Back up workspace. Each workspace shows its own last successful backup. If you cancel or the save fails, that time stays the same. <button id="faqBackup" aria-haspopup="dialog" aria-controls="backupSheet">Try the backup demo</button> to switch between two workspaces.</p><p>Keep the ZIP somewhere private. It includes your journal, tasks, notes, Recently Deleted, habits, focus history and media, and it is unencrypted.</p><p>Choose Check backup to inspect a backup from Ceres 1.5 or later. Choose Restore backup to open it in a separate workspace. The copy starts with timers paused and alerts off. Your current workspace stays intact.</p></details>
-<details><summary>Can I move notes between devices?</summary><p>Use Ceres 1.5 or later on both devices. Open Settings → Local files → Send notes. Select the notes and any linked pages you want to include. The .ceres file contains attached media and is unencrypted, so transfer it privately. On the other device, choose Receive notes and review the .ceres transfer.</p><p>You can also import Markdown, plain text and CSV files.</p></details>
+<details><summary>How do I back up my workspace?</summary><p>Choose Settings → Backups &amp; files → Back up workspace. Each workspace shows its own last successful backup. If you cancel or the save fails, that time stays the same. <button id="faqBackup" aria-haspopup="dialog" aria-controls="backupSheet">Try the backup demo</button> to switch between two workspaces.</p><p>Keep the ZIP somewhere private. It includes your journal, tasks, notes, Recently Deleted, habits, focus history and media, and it is unencrypted.</p><p>Choose Check backup to inspect a backup from Ceres 1.5 or later. Choose Restore backup to open it in a separate workspace. The copy starts with timers paused and alerts off. Your current workspace stays intact.</p></details>
+<details><summary>Can I move notes between devices?</summary><p>Use Ceres 1.5 or later on both devices. Open Settings → Backups &amp; files → Send notes. Select the notes and any linked pages you want to include. The .ceres file contains attached media and is unencrypted, so transfer it privately. On the other device, choose Receive notes and review the .ceres transfer.</p><p>You can also import Markdown, plain text and CSV files.</p></details>
 </div>
 </section>
 </main>
-<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.13.0-beta.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.20.2-beta.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
 </body>
 </html>
