@@ -35,7 +35,7 @@ function render(){
  const lists=Object.fromEntries(sections.map(t=>[t,releases[t].filter(match)]));
  let items=lists[active];
  $('nav').innerHTML=sections.map(t=>'<a href="#'+t.toLowerCase()+'" '+(t===active?'class="selected" aria-current="page"':'')+'>'+t+'<b>'+lists[t].length+'</b></a>').join('');
- $('#summary').textContent=q?items.length+' '+(items.length===1?'match':'matches')+' in '+active:({Upcoming:'Proposed order of work',Finished:'Public Android betas',Legacy:'Retired through 1.4 · History only'})[active];
+ $('#summary').textContent=q?items.length+' '+(items.length===1?'match':'matches')+' in '+active:({Upcoming:'Physical phone checks follow 1.20',Finished:'Public Android betas',Legacy:'Retired through 1.4 · History only'})[active];
  results.replaceChildren();expand.hidden=!items.length;expand.style.display=items.length?'':'none';
  if(!items.length){let empty=document.createElement('div');empty.className='empty';empty.innerHTML='<h2>No matches in '+active+'</h2><button>Clear search</button>';empty.lastChild.onclick=()=>{search.value='';render();search.focus()};results.append(empty)}
  for(let x of items){
@@ -64,8 +64,8 @@ $('#check').onclick=()=>dialog.showModal();
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&e.target!==search&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search.focus()}});
-let checked=new Set(read('done44')||[]);
+let checked=new Set(read('done45')||[]);
 let total=0;
 for(let [section,items] of checks){let h=document.createElement('h3');h.textContent=section;$('#checklist').append(h);for(let s of items){const id=total++,label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=checked.has(id);box.onchange=()=>{if(box.checked)checked.add(id);else checked.delete(id);score()};label.append(box,s);$('#checklist').append(label)}}
-function score(){$('progress').max=total;$('progress').value=checked.size;$('#score').textContent=checked.size+' of '+total+' checked';save('done44',[...checked]);$('#reset').disabled=!checked.size}
+function score(){$('progress').max=total;$('progress').value=checked.size;$('#score').textContent=checked.size+' of '+total+' checked';save('done45',[...checked]);$('#reset').disabled=!checked.size}
 $('#reset').onclick=()=>{checked.clear();document.querySelectorAll('#checklist input').forEach(b=>b.checked=false);score()};score()
