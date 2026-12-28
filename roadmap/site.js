@@ -47,7 +47,7 @@ function render(){
  function add(tag,txt,parent=body){let node=document.createElement(tag);node.textContent=txt;parent.append(node);return node}
  add('h3',x.build||'Planned changes');x.body.forEach(p=>add('p',p));
  if(x.ready){let ready=add('div','');ready.className='ready';add('h3',x.build?'Verified':'Ready when',ready);add('p',x.ready,ready)}
- if(active==='Finished' && !x.bundled){let a=add('a','Release files and checksums');a.href='https://github.com/assassinsher/ceres-site/releases/tag/v'+(x.v.split('.').length===2?x.v+'.0':x.v)+'-beta.1'}
+ if(active==='Finished' && !x.bundled){let a=add('a','Release files and checksums');a.href='https://github.com/assassinsher/ceres-site/releases/tag/'+(x.tag || 'v'+(x.v.split('.').length===2?x.v+'.0':x.v)+'-beta.1')}
  el.open=expanded.has(key);
  el.ontoggle=()=>{if(!el.isConnected)return;if(el.open)expanded.add(key);else expanded.delete(key);update()};
  results.append(el)

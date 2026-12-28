@@ -1,7 +1,7 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.20.x",
+   "v": "1.28.x",
    "icon": "shield",
    "title": "Check the app on a physical phone",
    "desc": "Test on ARM64 with a long manuscript, a photo-heavy workspace and a running Focus timer.",
@@ -13,6 +13,107 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.28",
+    "icon": "shield",
+    "title": "Tables, task photos and larger text",
+    "desc": "Write across several lines in a table cell. Share a photo straight to a task and see more of the board in landscape.",
+    "body": [
+      "Cells keep the surrounding emphasis and links when you edit. Use Previous and Next to move between cells. A line break stays inside the cell when exported to Markdown.",
+      "Photo tasks no longer create an extra note. Open full details to see the image. Back up the workspace to keep task photos. Existing links to notes stay intact."
+    ],
+    "build": "1.28.0 beta 2 · Build 65",
+    "tag": "v1.28.0-beta.2",
+    "ready": "Tested on the Android 15 emulator. Physical phone checks are still open."
+  },
+  {
+    "v": "1.27",
+    "icon": "shield",
+    "title": "Backups, transfers and storage",
+    "desc": "See when you last exported a backup and when you last checked a ZIP.",
+    "body": [
+      "Open Backups & files to verify a ZIP without restoring it. Inspect attachments and the items that use them in Storage."
+    ],
+    "bundled": true,
+    "build": "Included in 1.28.0 beta 2"
+  },
+  {
+    "v": "1.26",
+    "icon": "calendar",
+    "title": "Focus and Android sharing",
+    "desc": "Tap the clock to edit durations or share text and photos into Quick capture.",
+    "body": [
+      "Choose a note, a task, a moment or an existing page before saving. Resume a saved draft after closing Ceres."
+    ],
+    "bundled": true,
+    "build": "Included in 1.28.0 beta 2"
+  },
+  {
+    "v": "1.25",
+    "icon": "calendar",
+    "title": "Vertical tasks and flexible habits",
+    "desc": "Select several tasks without checking them off. Track amounts in your own units.",
+    "body": [
+      "Use Status or Due date. Move, reschedule or complete selected tasks together. Set up habits from the Home layout controls."
+    ],
+    "bundled": true,
+    "build": "Included in 1.28.0 beta 2"
+  },
+  {
+    "v": "1.24",
+    "icon": "calendar",
+    "title": "Home and Journal",
+    "desc": "Review recent notes and browse earlier moments by day.",
+    "body": [
+      "Open the agenda when the full week is too narrow. Journal keeps writing, browsing and review tools together."
+    ],
+    "bundled": true,
+    "build": "Included in 1.28.0 beta 2"
+  },
+  {
+    "v": "1.23",
+    "icon": "edit",
+    "title": "Your Notes layout",
+    "desc": "Keep collapsible sections or choose tabs per workspace.",
+    "body": [
+      "Pin folders, sort pages and jump between chapters in Find. Long searches run in the background and stop when the query changes."
+    ],
+    "bundled": true,
+    "build": "Included in 1.28.0 beta 2"
+  },
+  {
+    "v": "1.22",
+    "icon": "edit",
+    "title": "Table editing and note actions",
+    "desc": "Edit a grid without writing Markdown delimiters.",
+    "body": [
+      "Add rows and columns, change widths and preview templates. Undo and Redo stay within reach while the other tools scroll."
+    ],
+    "bundled": true,
+    "build": "Included in 1.28.0 beta 2"
+  },
+  {
+    "v": "1.21",
+    "icon": "edit",
+    "title": "Navigation and search",
+    "desc": "Switch workspaces from any tab. Search within one section or across the workspace.",
+    "body": [
+      "Search respects the active section and keeps filters reachable at large text sizes. Settings separates workspace options from device preferences."
+    ],
+    "bundled": true,
+    "build": "Included in 1.28.0 beta 2"
+  },
+  {
+    "v": "1.20.3",
+    "icon": "edit",
+    "title": "Editing and capture fixes",
+    "desc": "Find matches in folded text and review replacements before applying them.",
+    "body": [
+      "Long task titles scroll with the form. Quick capture keeps the writing field in reach above the keyboard."
+    ],
+    "bundled": true,
+    "build": "Included in 1.28.0 beta 2"
+  },
   {
    "v": "1.20.2",
    "icon": "edit",
