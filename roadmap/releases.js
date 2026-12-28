@@ -1,26 +1,11 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.28.0",
-   "icon": "shield",
-   "title": "Beta 3 · Make changes reversible",
-   "desc": "In local testing with 1.29. Recover moments, check the exact backup and keep long captions.",
-   "body": [
-    "Journal. Add Delete moment in the moment menu, distinct from Discard draft. Offer Undo and a Recently Deleted view with Restore and Delete forever. Explain what happens to the photo. Keep shared images until their last reference is gone.",
-    "Backups. Match the latest ZIP and up to ten previous exports by file fingerprint on this device. Distinguish a verified backup, an older copy and another ZIP. Keep the last export time separate.",
-    "Quick capture. Keep shared captions beyond 65,536 characters. If the photo fails, offer the original text for review."
-   ],
-   "ready": "Delete a saved photo moment, close the app, restore it and check its date and image. While in workspace A, check a ZIP from B and an older A file. Neither should mark the latest A export as checked. Test long captions with emoji."
-  },
-  {
-   "v": "1.29",
+   "v": "1.29.x",
    "icon": "list",
-   "title": "Keep large libraries responsive",
-   "desc": "In local testing. Reuse search data and reminder schedules, skip repeat saves and limit undo memory.",
+   "title": "Check performance on physical phones",
+   "desc": "Compare build 66 with build 65 on two ARM64 phones, including a slower device.",
    "body": [
-    "Saving. Measure the time and bytes used to copy the workspace library, check the disk revision and write it back. Skip unnecessary writes for unchanged reading state. Reuse reminder plans for text-only edits, with invalidation on date, clock or schedule changes.",
-    "Documents. Keep chapter editing, selection tools and source Markdown. Profile long passages with no headings as well as chaptered manuscripts. Rebuild only the affected text and visible media where traces justify it. Limit Undo by retained memory as well as entry count.",
-    "Search. Keep the existing worker and local index. Measure the cost of recreating a full snapshot on opening or refreshing search. Send changed IDs and rows when beneficial. Keep workspace isolation and stale-result protection.",
     "Write and scroll. At 60 Hz, target at least 95% of frames within 16.7 ms and p95 key-to-visible-text within 50 ms. Include 100,000 words with and without headings, 20 photos, undo and a table with formatted cells.",
     "Find and reopen. Target p95 warm search under 150 ms including visible results. Track cold startup to editable text separately. Compare 5,000 notes, 500 tasks, a running Focus session and multiple workspaces.",
     "Memory and power. After ten open, edit and close cycles, compare retained memory after equal idle periods. Check for sustained growth and repeated photo decodes. Count disk writes while typing and leaving the timer alone. Run with battery saver on and off.",
@@ -123,6 +108,21 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.29",
+    "icon": "shield",
+    "title": "Recover moments and check backups",
+    "desc": "Restore deleted photos and text, keep shared captions and reopen large searches faster.",
+    "body": [
+      "Journal tools → Recently Deleted lets you restore a moment to its original day or delete it forever. Deleted moments and drafts stay on this device and are excluded from backup ZIPs.",
+      "Backups & files compares a ZIP with your latest export and up to ten previous exports. Checking a different ZIP leaves the latest verification date unchanged.",
+      "If a photo fails to attach, Quick capture keeps the caption. Search reuses unchanged entries. Typing avoids repeated reminder calculations, and Undo and Redo limit memory use.",
+      "This release includes the fixes planned for 1.28 beta 3."
+    ],
+    "build": "1.29.0 beta 1 · Build 66",
+    "tag": "v1.29.0-beta.1",
+    "ready": "Upgraded offline from build 65 on an Android 15 emulator. 788 Flutter tests, 68 UI scenarios and six header checks passed. Physical phone and TalkBack checks remain open."
+  },
   {
     "v": "1.28",
     "icon": "shield",
