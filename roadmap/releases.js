@@ -1,15 +1,125 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.28.x",
+   "v": "1.28.0",
    "icon": "shield",
-   "title": "Check the app on a physical phone",
-   "desc": "Test on ARM64 with a long manuscript, a photo-heavy workspace and a running Focus timer.",
+   "title": "Beta 3 · Make changes reversible",
+   "desc": "In local testing with 1.29. Recover moments, check the exact backup and keep long captions.",
    "body": [
-    "Measure typing, scrolling and search on the same phone with battery saver on and off. Repeat the offline upgrade and backup checks in a separate test workspace.",
-    "Check every tab with TalkBack and larger text. Confirm that reminders arrive once after unlocking the phone."
+    "Journal. Add Delete moment in the moment menu, distinct from Discard draft. Offer Undo and a Recently Deleted view with Restore and Delete forever. Explain what happens to the photo. Keep shared images until their last reference is gone.",
+    "Backups. Match the latest ZIP and up to ten previous exports by file fingerprint on this device. Distinguish a verified backup, an older copy and another ZIP. Keep the last export time separate.",
+    "Quick capture. Keep shared captions beyond 65,536 characters. If the photo fails, offer the original text for review."
    ],
-   "ready": "Aim for 95% of frames within 16.7 ms at 60 Hz and 95% of keystrokes visible in 50 ms. Record any exceptions before planning the next release."
+   "ready": "Delete a saved photo moment, close the app, restore it and check its date and image. While in workspace A, check a ZIP from B and an older A file. Neither should mark the latest A export as checked. Test long captions with emoji."
+  },
+  {
+   "v": "1.29",
+   "icon": "list",
+   "title": "Keep large libraries responsive",
+   "desc": "In local testing. Reuse search data and reminder schedules, skip repeat saves and limit undo memory.",
+   "body": [
+    "Saving. Measure the time and bytes used to copy the workspace library, check the disk revision and write it back. Skip unnecessary writes for unchanged reading state. Reuse reminder plans for text-only edits, with invalidation on date, clock or schedule changes.",
+    "Documents. Keep chapter editing, selection tools and source Markdown. Profile long passages with no headings as well as chaptered manuscripts. Rebuild only the affected text and visible media where traces justify it. Limit Undo by retained memory as well as entry count.",
+    "Search. Keep the existing worker and local index. Measure the cost of recreating a full snapshot on opening or refreshing search. Send changed IDs and rows when beneficial. Keep workspace isolation and stale-result protection.",
+    "Write and scroll. At 60 Hz, target at least 95% of frames within 16.7 ms and p95 key-to-visible-text within 50 ms. Include 100,000 words with and without headings, 20 photos, undo and a table with formatted cells.",
+    "Find and reopen. Target p95 warm search under 150 ms including visible results. Track cold startup to editable text separately. Compare 5,000 notes, 500 tasks, a running Focus session and multiple workspaces.",
+    "Memory and power. After ten open, edit and close cycles, compare retained memory after equal idle periods. Check for sustained growth and repeated photo decodes. Count disk writes while typing and leaving the timer alone. Run with battery saver on and off.",
+    "Integrity. Test interrupted saves, low storage, same-name workspaces, deleted sources, stale results, screen rotation and restoration on a second device. A faster build that loses work fails."
+   ],
+   "ready": "Run the same workloads on two ARM64 phones and compare with build 65. Preserve offline edits after a forced close following a confirmed save, backgrounding, low storage and rapid workspace switches. Fix regressions before moving on."
+  },
+  {
+   "v": "1.30",
+   "icon": "archive",
+   "title": "Protect photo-heavy workspaces",
+   "desc": "Make a complete backup realistic for a growing journal or manuscript.",
+   "body": [
+    "Capacity. Keep the current estimate and file browser. Add a warning at 80% of any limit with the specific constraint and links to the largest items. Use MiB consistently. Show pending draft counts with a Review action, leaving draft contents private.",
+    "Writing files. Build a bounded-memory export and restore path. Write files sequentially, validate checksums, show progress and support cancellation. Use a temporary location until the final write succeeds. Keep existing 1.28 backups readable. Retain explicit size and extraction limits.",
+    "Optional scheduling. After successful manual restore tests, offer scheduled local copies to a folder the user chooses. Show the last successful run and failures. Agree retention before deleting anything. Keep this off by default."
+   ],
+   "ready": "Restore a 100 MiB test workspace on the slower phone without missing photos, duplicated reminders or damage to the original. Test an interrupted export, full storage, missing media and a revoked folder permission. Keep the prior good copy."
+  },
+  {
+   "v": "1.31",
+   "icon": "search",
+   "title": "Finish the photo workflow",
+   "desc": "Make a shared photo equally easy to see, change and find in every tab.",
+   "body": [
+    "Tasks. Show a small attachment indicator on the board and a thumbnail in Quick view when present. Open directly to the photo from a capture confirmation. Add Attach, Replace, Save a copy and Remove. Ask whether a change affects this occurrence or future repeats.",
+    "Search. Add Has photo across Tasks, Journal moments and Notes. Keep With attachments for all note files. Show the owning item and date in results. Allow saving a filtered search using the existing Favorites mechanism.",
+    "Capture. Keep the four destinations. Offer a draft count only when there are unfinished items. Let the person pick a draft without cycling through the queue. Show the destination above the keyboard."
+   ],
+   "ready": "Share the same photo to a task, note and moment. Find each offline, replace one, remove another, duplicate a recurring task, then back up and restore. Check that the untouched original survives and no other workspace appears."
+  },
+  {
+   "v": "1.32",
+   "icon": "calendar",
+   "title": "Make Today easier to scan",
+   "desc": "Answer “What needs me today?” before asking anyone to configure Home.",
+   "body": [
+    "Home. Try three task previews total, with overdue and due items represented first and a count for the rest. Keep all groups one tap away. Show a single Continue row for the last useful page, with Recent expandable. Preserve existing layout preferences.",
+    "Tasks. Keep the vertical board. Collapse empty groups to a short heading with a plus button. During a move, reveal valid destinations. Keep group order stable while completing cards. Reuse the existing bulk date action for rescheduling.",
+    "Journal and review. Keep the date chevron, separate calendar and collapsible Moments. Offer unfinished tasks from the reviewed week inside Weekly review. Let the person choose what to reschedule, preserving recurrence. Optional On this day belongs inside Journal and starts off.",
+    "Put writing actions first in Journal tools and move infrequent review tools into one section.",
+    "Keep quick and full details, drag and drop and vertical groups. Replace “Open source” with “Open journal entry” for tasks linked to a day. Use the same star label on Home, cards and filters."
+   ],
+   "ready": "Check empty, light and busy days on a narrow device. Every group stays discoverable with large text. A selected date still shows its own agenda. Skip a recurring occurrence without duplicating the next one. Preserve the four tabs."
+  },
+  {
+   "v": "1.33",
+   "icon": "edit",
+   "title": "Return to the exact passage",
+   "desc": "Turn a passage into a task, then get back to the sentence that prompted it.",
+   "body": [
+    "Linked tasks. Store a short passage anchor and nearby context when creating a task from selected text. Reuse the existing search highlight. On an ambiguous or edited passage, open the source and offer matches. Keep user edits to the task title independent.",
+    "Reading. Add named bookmarks and a quiet position indicator inside Outline. Keep Last edit separate from last read. Offer saved personal templates for recurring notes and journal entries, scoped to the workspace.",
+    "Editor. Retain the single keyboard-only strip, selection overlay, slash commands and fixed Undo/Redo. Offer pinning or reordering of common tools, with Reset. Keep the rest accessible from Format and Insert. Keep legacy Records data editable and exportable under Advanced.",
+    "Keep sections as the default and Tabs optional. Preserve the blank canvas, inline checklists, information tab and selection overlay. Let writers put their six favorite tools first. Avoid a second toolbar."
+   ],
+   "ready": "Create a task in chapter 12, rename the note, insert paragraphs above the selection and follow the link back. Repeat with duplicate text, missing text, a deleted source and 200% type. Back returns to the originating task without changing saved folds."
+  },
+  {
+   "v": "1.34",
+   "icon": "check",
+   "title": "Fit Focus and Habits to real routines",
+   "desc": "Make the existing tools easier to use without adding another destination.",
+   "body": [
+    "Habits. Let a water habit add 250 ml, reading add 10 pages and exercise add 15 minutes. Preserve the current default step if no custom value is chosen. Offer exact entry and Undo.",
+    "Focus. Add named durations under the clock. Offer count-up only if there is demand. Keep the Home bar, play button, reset and full-screen dial. Allow a task and its related habit to share a session without double counting.",
+    "Weekly review. Offer a short text summary of completed sessions, habit totals and outstanding tasks. Keep it private and optional. Avoid scores, streak pressure and notifications for missed days."
+   ],
+   "ready": "Pause, restart, cross midnight and switch workspaces mid-session. Count completed work once, preserve partial habit totals and keep widget details private. Test reminder delivery under battery saver."
+  },
+  {
+   "v": "1.35",
+   "icon": "shield",
+   "title": "Decide on a stable release",
+   "desc": "Use the measured results to decide whether to ship stable or continue the beta.",
+   "body": [
+    "Accessibility. Walk every tab, menu, popup, file picker and editor with TalkBack and a hardware keyboard. Check return focus, selected states, 200% type, landscape, reduced motion, dark mode and high contrast.",
+    "Reliability. Upgrade in place from build 65. Compare with historical build 55 where available. Verify notifications, widgets, forced stops, date changes, cross-device restore and offline transfer. Use disposable workspaces only. Check delayed reminders, cross-device transfers and large documents on a slower ARM64 phone with battery saver enabled.",
+    "Release. Keep code signing and Android identity unchanged. Publish the APK, checksum, third-party notices and verified limitations. Keep remaining ideas in the backlog until the core workflows pass.",
+    "Keep searchable settings, widget privacy and empty workspaces. Show clearly which changes apply to every workspace. Keep the last saved file and the last verified file distinct.",
+    "Use short menus for choices, bottom sheets for grouped actions and a full screen for long edits. Preserve Back, focus and scroll position. Animate only the changed section, respect reduced motion and never delay typing for an animation."
+   ],
+   "ready": "No unresolved data loss, unrecoverable save failures, blocked core interactions or repeatable crashes. Publish the two phone reports, measured budgets and any exceptions. A version number alone does not determine stability."
+  },
+  {
+   "v": "Later",
+   "icon": "grid",
+   "title": "Ideas after 1.35",
+   "desc": "Options to evaluate once the core Android experience is stable.",
+   "body": [
+    "1.36 · Privacy. Optional device credential or biometric lock, hidden recent-app previews and clear access recovery. Keep widget details private by default. Device locking and backup encryption require separate decisions.",
+    "1.37 · History. Bounded local snapshots, version comparison and selective restoration with a visible storage budget.",
+    "1.38 · Android shortcuts. Explore Quick Settings capture, a habit widget, improved launcher actions and shortcuts.",
+    "1.39 · Portability. Evaluate encrypted exports and scheduled local copies after verifying manual restore, permissions and retention.",
+    "1.40 · Desktop evaluation. Revisit Windows only after the Android experience is dependable. Reuse tested Flutter components.",
+    "Keep secondary. Keep Records editable, CSV import and export, Markdown source, commands and advanced formatting under their existing menus. Keep mood, energy, timestamps and statistics optional. Reduce repeated creation actions and lengthy empty states.",
+    "Defer. Task dependencies, Gantt charts, separate boards, extra priority levels, database builders, AI summaries, accounts, competitive streaks, social features and extra tabs. Protect empty workspaces, offline operation and free, open-source dependencies."
+   ],
+   "ready": "Prioritize reliability, a small interface and fast offline use before adding more tools."
   }
  ],
  "Finished": [
