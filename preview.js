@@ -239,30 +239,37 @@ dates.forEach((d,i)=>{
 const currentDay=(today.getDay()+6)%7;
 let homeIndex=currentDay;
 function renderHomeDate() {
-  const date=dates[homeIndex];
-  $('homeTitle').textContent=homeIndex===currentDay?'Today':date.toLocaleDateString('en-US',{weekday:'short'});
-  $('homeDate').querySelector('span').textContent=date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-  $('homeEntry').querySelector('span').textContent=entries[homeIndex].trim()||'Write entry';
-  $('habitTitle').textContent=homeIndex===currentDay?'Today’s habits':date.toLocaleDateString('en-US',{weekday:'long'})+'’s habits';
+  $('homeDate').textContent=today.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  $('backToday').hidden=homeIndex===currentDay;
   Array.from($('homeWeek').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===homeIndex));
 }
-$('homeDate').onclick=()=>{
-  $('homeWeek').hidden=!$('homeWeek').hidden;
-  $('homeDate').setAttribute('aria-expanded',!$('homeWeek').hidden);
+$('taskToggle').onclick=()=>{
+  $('agenda').hidden=!$('agenda').hidden;
+  $('taskToggle').setAttribute('aria-expanded',!$('agenda').hidden);
+};
+$('backToday').onclick=()=>{
+  homeIndex=currentDay;
+  renderHomeDate();
+  renderGroups();
+  $('homeWeek').children[currentDay].focus();
+};
+let pendingTaskDay=null;
+$('newTask').onclick=()=>{
+  pendingTaskDay=homeIndex;
+  select($('tab-tasks'));
+  document.querySelector('#tasks form input').focus();
 };
 dates.forEach((date,i)=>{
   const b=button($('homeWeek'),date.toLocaleDateString('en-US',{weekday:'short'}),()=>{
     homeIndex=i;
     renderHomeDate();
     renderGroups();
-    resetHabits();
   });
   const n=document.createElement('b');
   n.textContent=date.getDate();
   b.append(n);
   if(i===currentDay)b.setAttribute('aria-current','date');
 });
-$('homeEntry').onclick=()=>{ select($('tab-journal')); openDay(homeIndex); $('entry').focus() };
 $('entry').oninput=e=>{entries[day]=e.target.value;renderHomeDate()};
 
 function target() {
@@ -283,7 +290,7 @@ function taskRow(parent,item) {
     renderGroups();
     if(index>=0) {
       const remaining=$('groups').querySelectorAll('input');
-      (remaining[index] || remaining[index-1] || $('draft')).focus();
+      (remaining[index] || remaining[index-1] || $('taskToggle')).focus();
     }
     target();
   };
@@ -295,8 +302,16 @@ function renderGroups() {
   renderWidgetCounts();
   const groups=$('groups');
   groups.replaceChildren();
+  const active=tasks.filter(t=>!t.done && (t.due || t.starred));
+  const countFor=i=>tasks.filter(t=>!t.done && t.index===i).length;
+  $('taskCount').textContent=homeIndex===currentDay?active.length:countFor(homeIndex);
+  Array.from($('homeWeek').children).forEach((el,i)=>{
+    const count=countFor(i);
+    el.classList.toggle('hasTask',count>0);
+    el.setAttribute('aria-label',dates[i].toDateString()+(count?', tasks due':''));
+  });
   if(homeIndex!==currentDay){
-    const due=homeIndex===currentDay-1?tasks.filter(t=>!t.done && t.due==='Overdue'):[];
+    const due=tasks.filter(t=>!t.done && t.index===homeIndex);
     groups.textContent=due.length?'Due this day':'Nothing due';
     due.forEach(t=>taskRow(groups,t));
     return;
@@ -311,15 +326,21 @@ function renderGroups() {
   }
   if(!groups.childElementCount) groups.textContent='No overdue, due today or starred tasks.';
 }
-function task(name,done=false,due='',starred=false) {
-  const item={name,done,due,starred};
+function task(name,done=false,due='',starred=false,index=due==='Due today'?currentDay:due==='Overdue'?currentDay-1:null) {
+  const item={name,done,due,starred,index};
   item.checkbox=taskRow($('todo'),item);
   tasks.push(item);
 }
 document.querySelector('#tasks form').onsubmit=e=>{
   e.preventDefault();
   const input=e.target.querySelector('input');
-  if(input.value.trim()) {task(input.value.trim());target()}
+  if(input.value.trim()) {
+    const index=pendingTaskDay ?? currentDay;
+    task(input.value.trim(),false,index===currentDay?'Due today':index<currentDay?'Overdue':'',false,index);
+    pendingTaskDay=null;
+    renderGroups();
+    target();
+  }
   input.value='';
   input.focus();
 };
@@ -483,17 +504,15 @@ function resetHabits() {
       status.hidden=undo.hidden=!state;
       status.textContent=state;
       row.dataset.state=state;
-      checkIns.get(key(dates[homeIndex]))[i]=state;
+      checkIns.get(todayKey)[i]=state;
       undo.setAttribute('aria-label','Undo '+state+' for '+name);
       updateHabits();
       (state?undo:done).focus({preventScroll:true});
     }
-    const state=marks(dates[homeIndex])[i];
-    const future=homeIndex>currentDay;
-    done.hidden=skip.hidden=future || !!state;
-    status.hidden=!state && !future;
-    undo.hidden=!state;
-    status.textContent=future?'Upcoming':state||'';
+    const state=marks(today)[i];
+    done.hidden=skip.hidden=!!state;
+    status.hidden=undo.hidden=!state;
+    status.textContent=state||'';
     row.dataset.state=state||'';
     if(state) undo.setAttribute('aria-label','Undo '+state+' for '+name);
     rows.append(row);
@@ -502,8 +521,8 @@ function resetHabits() {
 }
 function updateHabits() {
   renderWidgetCounts();
-  const done=countMarks(marks(dates[homeIndex]),'Done');
-  const skipped=countMarks(marks(dates[homeIndex]),'Skipped');
+  const done=countMarks(marks(today),'Done');
+  const skipped=countMarks(marks(today),'Skipped');
   const progress=done+' of '+habits.length+' done'+(skipped?' · '+skipped+' skipped':'');
   $('progress').textContent=progress;
   $('habitSummary').querySelector('span').textContent=progress;
@@ -665,7 +684,9 @@ function launchWidget(destination) {
     renderHomeDate();
     resetHabits();
     renderGroups();
-    $('homeDate').focus({preventScroll:true});
+    $('agenda').hidden=false;
+    $('taskToggle').setAttribute('aria-expanded','true');
+    $('taskToggle').focus({preventScroll:true});
   }
 }
 $('widgetCapture').onclick=()=>launchWidget('capture');
@@ -673,10 +694,11 @@ $('widgetToday').onclick=()=>launchWidget('today');
 $('widgetFocus').onclick=()=>launchWidget('focus');
 
 function reset() {
+  pendingTaskDay=null;
   recentPages.length=0;
   homeIndex=currentDay;
-  $('homeWeek').hidden=true;
-  $('homeDate').setAttribute('aria-expanded','false');
+  $('agenda').hidden=false;
+  $('taskToggle').setAttribute('aria-expanded','true');
   $('widgetDetails').checked=false;
   workspace = workspaceButtons[0];
   backupTimes.clear();

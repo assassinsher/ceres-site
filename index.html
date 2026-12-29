@@ -8,8 +8,8 @@
 <meta name="description" content="Try the Ceres workspace in your browser, then download the Android beta. Write linked notes, keep a daily journal, plan tasks, track habits and start a focus timer offline. Try the Android home screen widgets.">
 <link rel="icon" href="ceres.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=46-home">
-<script src="preview.js?v=46-home" defer></script>
+<link rel="stylesheet" href="style.css?v=68-home">
+<script src="preview.js?v=68-home" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -39,10 +39,10 @@
 <h1 id="title">A notebook<br>for your day.</h1>
 <p>Write notes, keep a journal and track tasks and habits offline on Android.</p>
 <div class="actions">
-<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.29.0-beta.1/Ceres-1.29.0-beta.1-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
+<a href="https://github.com/assassinsher/ceres-site/releases/download/v1.30.0-beta.2/Ceres-1.30.0-beta.2-Android.apk" download class="cta"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
 <a href="#preview"><span>Try<span class="long-label"> the</span> demo</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
-<div class="release">Android 1.29.0 beta 1 · 53.4 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.29.0-beta.1/SHA256SUMS.txt">SHA-256</a></div>
+<div class="release">Android 1.30.0 beta 2 · 53.4 MB <a href="https://github.com/assassinsher/ceres-site/releases/download/v1.30.0-beta.2/SHA256SUMS.txt">SHA-256</a></div>
 <section id="widgets" aria-labelledby="widgetTitle">
 <div class="widget-settings">
 <h2 id="widgetTitle">Try the widgets</h2>
@@ -67,9 +67,17 @@
 <div role="tabpanel" id="home" aria-labelledby="tab-home" hidden>
 <div class="sheet">
 <div id="today">
-<div class="today-title"><h3 id="homeTitle">Today</h3><button id="homeDate" aria-controls="homeWeek" aria-expanded="false"><span></span><svg aria-hidden="true"><use href="#next"/></svg></button></div>
-<div id="homeWeek" aria-label="Week" hidden></div>
-<div id="groups" aria-live="polite"></div>
+<div class="today-title"><h3 id="homeTitle">Today</h3><span id="homeDate"></span></div>
+<div class="mini">
+<button id="openFocus" aria-label="Open Focus"><img src="ceres.svg" alt=""><span id="phase">Focus</span><strong id="digits">25:00</strong></button>
+<button id="resetFocus" aria-label="Reset timer" title="Reset timer"><svg aria-hidden="true"><use href="#restart"/></svg></button>
+<button id="play" aria-label="Start timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l12-8z"/></svg></button>
+</div>
+<div class="taskHeading"><button id="taskToggle" aria-controls="agenda" aria-expanded="true">Tasks <span id="taskCount"></span><svg aria-hidden="true"><use href="#next"/></svg></button><button id="newTask" aria-label="Add a task"><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+<div id="agenda">
+<div id="homeWeek" aria-label="Task dates"></div>
+<button id="backToday" hidden>Back to today</button>
+<div id="groups" aria-live="polite"></div></div>
 <div id="habits">
 <div id="habitHeading"><h4>Habits</h4><span id="progress" role="status"></span></div>
 <button id="habitSummary" aria-haspopup="dialog" aria-controls="habitSheet"><strong>Habits</strong><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -78,12 +86,6 @@
 <dialog id="habitSheet" aria-labelledby="habitTitle">
 <div class="today-title"><h3 id="habitTitle">Today’s habits</h3><button id="closeHabits">Close</button></div>
 </dialog>
-<div class="mini">
-<button id="openFocus" aria-label="Open Focus"><span id="phase">Focus</span><strong id="digits">25:00</strong></button>
-<button id="resetFocus" aria-label="Reset timer" title="Reset timer"><svg aria-hidden="true"><use href="#restart"/></svg></button>
-<button id="play" aria-label="Start timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l12-8z"/></svg></button>
-</div>
-<button id="homeEntry"><strong>Journal</strong><span></span></button>
 <div id="homeNotes"><h4>Recent notes</h4><div></div></div>
 <button id="compact" aria-pressed="false" aria-controls="habits">Compact view</button>
 </div>
@@ -242,13 +244,13 @@
 <section id="about">
 <h2>Getting started</h2>
 <div>
-<details><summary>What’s new in 1.29?</summary><p>Accidentally deleted a moment? Open Journal tools → Recently Deleted to put the photo and caption back on their original day. If a shared photo fails to attach, Quick capture keeps the text.</p><p>Search reuses unchanged entries in large workspaces. You can also check whether a ZIP matches your latest backup. <a href="roadmap/#finished">See release notes</a>.</p></details>
+<details><summary>What’s new in 1.30?</summary><p>Start Focus from Home, check the week’s tasks and log today’s habits. Busy days show up to three tasks, with room for overdue, due today and starred items.</p><p>Open a task to preview its photo. Journal keeps the writing area clear after a save. If filters hide a result, search the whole workspace with one tap. <a href="roadmap/#finished">See release notes</a>.</p></details>
 <details open><summary>How do I install Ceres?</summary>
 <p>Download the APK on an ARM64 or x86_64 device with Android 7.0 or later. Open the file and follow the installation prompts. This beta was tested on the Android 15 emulator. Physical device testing is still pending.</p>
-<p>Already using Ceres? Back up each workspace first. In older versions, look for Local files in Settings. Leave Ceres installed, open the 1.29.0 beta 1 APK and choose Update.</p>
+<p>Already using Ceres? Back up each workspace first. In older versions, look for Local files in Settings. Leave Ceres installed, open the 1.30.0 beta 2 APK and choose Update.</p>
 </details>
 <details><summary>What takes up space in a backup?</summary>
-<p>Open Settings → Backups &amp; files → Back up workspace. The preview counts your workspace data, checksums and files, including deleted notes. Drafts and deleted journal moments stay on this device. Restore any moments you want to keep before exporting. Tap a file to see which notes, tasks or moments use it. You can leave without saving or deleting anything.</p></details>
+<p>Open Settings → Backups &amp; files → Back up workspace. At 80% of a backup limit, the preview tells you which limit is close. It counts your workspace data, checksums and files, including deleted notes. Drafts and deleted journal moments stay on this device. Restore any moments you want to keep before exporting. Tap a file to see which notes, tasks or moments use it. You can leave without saving or deleting anything.</p></details>
 <details><summary>Can my week start on Sunday?</summary>
 <p>Open Settings → Week starts on and choose Sunday. Home, Journal, habit history and Weekly review change together. Your entries, check-ins and reminders stay on their original dates.</p>
 </details>
@@ -281,7 +283,7 @@
 <p>Tap the time on Home to open Focus. Play, pause and reset work directly on the bar. Choose a task or habit, then start a round. You can switch tabs while the timer runs. Mark habit progress separately.</p></details>
 <details><summary>How does Today work?</summary>
 <p>Home groups open tasks under Overdue, Due today and Starred. A starred task due today appears only under Due today. Quick capture shows which workspace will receive your note before you save.</p>
-<p>Tap the date to expand the week. Choose a day to see its tasks, habits and Journal entry. Tap the workspace menu at the top of any tab, then choose Settings → Home layout. Drag sections into place or tap a handle to move them. Turn on Compact view to save space, or hide empty sections.</p>
+<p>Pick a day in the seven-day strip to see its tasks. Habits stay on today. Open Journal to read or edit an entry. Tap the workspace menu at the top of any tab, then choose Settings → Home layout. Drag sections into place or tap a handle to move them. Turn on Compact view to save space, or hide empty sections.</p>
 <p>Open a search result to jump to the matching text. Go back to your results to try another match.</p>
 <p>You can also drag a note onto a folder in Pages and open a note’s Info menu to see word count, attachments and total size. Long notes are faster to edit, and temporary messages disappear sooner.</p>
 </details>
@@ -292,6 +294,6 @@
 </div>
 </section>
 </main>
-<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.29.0-beta.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><a href="https://github.com/assassinsher/ceres-site/releases/download/v1.30.0-beta.2/THIRD-PARTY-NOTICES.txt">Third-party notices</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></footer>
 </body>
 </html>

@@ -1,25 +1,25 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.29.x",
+   "v": "1.30 beta 3",
    "icon": "list",
    "title": "Check performance on physical phones",
-   "desc": "Compare build 66 with build 65 on two ARM64 phones, including a slower device.",
+   "desc": "Compare build 68 with the previous public build 66 on two ARM64 phones, including a slower device.",
    "body": [
     "Write and scroll. At 60 Hz, target at least 95% of frames within 16.7 ms and p95 key-to-visible-text within 50 ms. Include 100,000 words with and without headings, 20 photos, undo and a table with formatted cells.",
     "Find and reopen. Target p95 warm search under 150 ms including visible results. Track cold startup to editable text separately. Compare 5,000 notes, 500 tasks, a running Focus session and multiple workspaces.",
     "Memory and power. After ten open, edit and close cycles, compare retained memory after equal idle periods. Check for sustained growth and repeated photo decodes. Count disk writes while typing and leaving the timer alone. Run with battery saver on and off.",
     "Integrity. Test interrupted saves, low storage, same-name workspaces, deleted sources, stale results, screen rotation and restoration on a second device. A faster build that loses work fails."
    ],
-   "ready": "Run the same workloads on two ARM64 phones and compare with build 65. Preserve offline edits after a forced close following a confirmed save, backgrounding, low storage and rapid workspace switches. Fix regressions before moving on."
+   "ready": "Run the same workloads on two ARM64 phones and compare with build 66. Preserve offline edits after a forced close following a confirmed save, backgrounding, low storage and rapid workspace switches. Fix regressions before moving on."
   },
   {
-   "v": "1.30",
+   "v": "1.30.1",
    "icon": "archive",
    "title": "Protect photo-heavy workspaces",
    "desc": "Make a complete backup realistic for a growing journal or manuscript.",
    "body": [
-    "Capacity. Keep the current estimate and file browser. Add a warning at 80% of any limit with the specific constraint and links to the largest items. Use MiB consistently. Show pending draft counts with a Review action, leaving draft contents private.",
+    "Capacity. Add a private count of unfinished drafts and a Review action. Keep the 80% warnings in the backup preview, and let people jump straight to the largest files.",
     "Writing files. Build a bounded-memory export and restore path. Write files sequentially, validate checksums, show progress and support cancellation. Use a temporary location until the final write succeeds. Keep existing 1.28 backups readable. Retain explicit size and extraction limits.",
     "Optional scheduling. After successful manual restore tests, offer scheduled local copies to a folder the user chooses. Show the last successful run and failures. Agree retention before deleting anything. Keep this off by default."
    ],
@@ -31,7 +31,7 @@ const releases = {
    "title": "Finish the photo workflow",
    "desc": "Make a shared photo equally easy to see, change and find in every tab.",
    "body": [
-    "Tasks. Show a small attachment indicator on the board and a thumbnail in Quick view when present. Open directly to the photo from a capture confirmation. Add Attach, Replace, Save a copy and Remove. Ask whether a change affects this occurrence or future repeats.",
+    "Tasks. Open directly to the photo from a capture confirmation. Add Attach, Replace, Save a copy and Remove. Ask whether a change affects this occurrence or future repeats.",
     "Search. Add Has photo across Tasks, Journal moments and Notes. Keep With attachments for all note files. Show the owning item and date in results. Allow saving a filtered search using the existing Favorites mechanism.",
     "Capture. Keep the four destinations. Offer a draft count only when there are unfinished items. Let the person pick a draft without cycling through the queue. Show the destination above the keyboard."
    ],
@@ -43,11 +43,10 @@ const releases = {
    "title": "Make Today easier to scan",
    "desc": "Answer “What needs me today?” before asking anyone to configure Home.",
    "body": [
-    "Home. Try three task previews total, with overdue and due items represented first and a count for the rest. Keep all groups one tap away. Show a single Continue row for the last useful page, with Recent expandable. Preserve existing layout preferences.",
+    "Home. Check how the three-task preview works on busy days. Test a single Continue row for the last useful page, with Recent expandable. Preserve existing layout preferences.",
     "Tasks. Keep the vertical board. Collapse empty groups to a short heading with a plus button. During a move, reveal valid destinations. Keep group order stable while completing cards. Reuse the existing bulk date action for rescheduling.",
     "Journal and review. Keep the date chevron, separate calendar and collapsible Moments. Offer unfinished tasks from the reviewed week inside Weekly review. Let the person choose what to reschedule, preserving recurrence. Optional On this day belongs inside Journal and starts off.",
-    "Put writing actions first in Journal tools and move infrequent review tools into one section.",
-    "Keep quick and full details, drag and drop and vertical groups. Replace “Open source” with “Open journal entry” for tasks linked to a day. Use the same star label on Home, cards and filters."
+    "Keep quick and full details, drag and drop and vertical groups. Use the same star label on Home, cards and filters."
    ],
    "ready": "Check empty, light and busy days on a narrow device. Every group stays discoverable with large text. A selected date still shows its own agenda. Skip a recurring occurrence without duplicating the next one. Preserve the four tabs."
   },
@@ -108,6 +107,21 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.30",
+    "icon": "calendar",
+    "title": "A quieter Home and Journal",
+    "desc": "See your week, start Focus and check today’s habits without leaving Home.",
+    "body": [
+      "Home shows up to three task previews across overdue, due today and starred groups. Selecting another day changes the task list while habits stay on today. Recent notes and the larger Focus timer keep their own space.",
+      "Journal removes routine save messages. Unsaved edits still show a warning. Clear a search without losing the selected date. Linked tasks now say Open journal entry.",
+      "Task cards indicate photos. Tap the thumbnail in quick view to see the full photo. Notes avoids repeating pinned pages in Recent, and filtered searches can widen to the whole workspace.",
+      "Quick capture stays on Home. Commands moved to Settings → Help. Valid backup previews show advice at 80% of the size or file count limits."
+    ],
+    "build": "1.30.0 beta 2 · Build 68",
+    "tag": "v1.30.0-beta.2",
+    "ready": "794 Flutter tests and 166 screen checks passed. Upgraded from build 66 on the Android 15 emulator and reopened the workspace. Physical ARM64, TalkBack and cross-device restore checks remain open."
+  },
   {
     "v": "1.29",
     "icon": "shield",
