@@ -1,29 +1,16 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.30 beta 3",
-   "icon": "list",
-   "title": "Check performance on physical phones",
-   "desc": "Compare build 68 with the previous public build 66 on two ARM64 phones, including a slower device.",
-   "body": [
-    "Write and scroll. At 60 Hz, target at least 95% of frames within 16.7 ms and p95 key-to-visible-text within 50 ms. Include 100,000 words with and without headings, 20 photos, undo and a table with formatted cells.",
-    "Find and reopen. Target p95 warm search under 150 ms including visible results. Track cold startup to editable text separately. Compare 5,000 notes, 500 tasks, a running Focus session and multiple workspaces.",
-    "Memory and power. After ten open, edit and close cycles, compare retained memory after equal idle periods. Check for sustained growth and repeated photo decodes. Count disk writes while typing and leaving the timer alone. Run with battery saver on and off.",
-    "Integrity. Test interrupted saves, low storage, same-name workspaces, deleted sources, stale results, screen rotation and restoration on a second device. A faster build that loses work fails."
-   ],
-   "ready": "Run the same workloads on two ARM64 phones and compare with build 66. Preserve offline edits after a forced close following a confirmed save, backgrounding, low storage and rapid workspace switches. Fix regressions before moving on."
-  },
-  {
    "v": "1.30.1",
    "icon": "archive",
    "title": "Protect photo-heavy workspaces",
    "desc": "Make a complete backup realistic for a growing journal or manuscript.",
    "body": [
-    "Capacity. Add a private count of unfinished drafts and a Review action. Keep the 80% warnings in the backup preview, and let people jump straight to the largest files.",
-    "Writing files. Build a bounded-memory export and restore path. Write files sequentially, validate checksums, show progress and support cancellation. Use a temporary location until the final write succeeds. Keep existing 1.28 backups readable. Retain explicit size and extraction limits.",
+    "Capacity. The current limit is 50 MiB. Keep the warning at 80% and the draft review. Increase capacity only after a full save, check and restore round trip succeeds.",
+    "Large ZIPs. Write to a temporary file and restore one attachment at a time. Keep the existing checksums and extraction limits. Extend progress and cancellation through the final write and restore. Read existing 1.28 backups.",
     "Optional scheduling. After successful manual restore tests, offer scheduled local copies to a folder the user chooses. Show the last successful run and failures. Agree retention before deleting anything. Keep this off by default."
    ],
-   "ready": "Restore a 100 MiB test workspace on the slower phone without missing photos, duplicated reminders or damage to the original. Test an interrupted export, full storage, missing media and a revoked folder permission. Keep the prior good copy."
+   "ready": "Restore a 100 MiB test workspace on the emulator first without missing photos, duplicated reminders or damage to the original. Test an interrupted export, full storage, missing media and a revoked folder permission. Keep the prior good copy."
   },
   {
    "v": "1.31",
@@ -33,7 +20,7 @@ const releases = {
    "body": [
     "Tasks. Open directly to the photo from a capture confirmation. Add Attach, Replace, Save a copy and Remove. Ask whether a change affects this occurrence or future repeats.",
     "Search. Add Has photo across Tasks, Journal moments and Notes. Keep With attachments for all note files. Show the owning item and date in results. Allow saving a filtered search using the existing Favorites mechanism.",
-    "Capture. Keep the four destinations. Offer a draft count only when there are unfinished items. Let the person pick a draft without cycling through the queue. Show the destination above the keyboard."
+    "Capture. Keep the four destinations and draft picker. Show the pending count on Home only when there are drafts. Keep the destination above the keyboard."
    ],
    "ready": "Share the same photo to a task, note and moment. Find each offline, replace one, remove another, duplicate a recurring task, then back up and restore. Check that the untouched original survives and no other workspace appears."
   },
@@ -76,6 +63,20 @@ const releases = {
    "ready": "Pause, restart, cross midnight and switch workspaces mid-session. Count completed work once, preserve partial habit totals and keep widget details private. Test reminder delivery under battery saver."
   },
   {
+   "v": "1.35 RC",
+   "icon": "list",
+   "title": "Final checks on phones and photo-heavy pages",
+   "desc": "Run this last, after the feature work. Compare the release candidate with build 69 on two ARM64 phones, including a slower device.",
+   "body": [
+    "Write and scroll. At 60 Hz, target at least 95% of frames within 16.7 ms and p95 key-to-visible-text within 50 ms. Include 100,000 words with and without headings, 20 photos, undo and a table with formatted cells.",
+    "Find and reopen. Target p95 warm search under 150 ms including visible results. Track cold startup to editable text separately. Compare 5,000 notes, 500 tasks, a running Focus session and multiple workspaces.",
+    "Memory and power. After ten open, edit and close cycles, compare retained memory after equal idle periods. Check for sustained growth and repeated photo decodes. Count disk writes while typing and leaving the timer alone. Run with battery saver on and off.",
+    "Photos. Compare cold opens, scrolling and reopening after ten cycles with 20 photos and with no photos. Record peak and retained memory, dropped frames, repeated decodes and thumbnail delays on each phone.",
+    "Integrity. Test interrupted saves, low storage, same-name workspaces, deleted sources, stale results, screen rotation and restoration on a second device. A faster build that loses work fails."
+   ],
+   "ready": "Run the same workloads on two ARM64 phones and compare with build 69. Preserve offline edits after a forced close following a confirmed save, backgrounding, low storage and rapid workspace switches. Fix regressions before moving on."
+  },
+  {
    "v": "1.35",
    "icon": "shield",
    "title": "Decide on a stable release",
@@ -110,17 +111,19 @@ const releases = {
   {
     "v": "1.30",
     "icon": "calendar",
-    "title": "A quieter Home and Journal",
-    "desc": "See your week, start Focus and check today’s habits without leaving Home.",
+    "title": "Draft review and a quieter Home",
+    "desc": "Choose a draft to finish before exporting, or jump straight to the largest files.",
     "body": [
+      "Beta 3. Review unfinished captures and moment edits by type and date. Only saved work goes into the ZIP. With several captures waiting, choose one from Home and leave the rest for later.",
+      "Backups. Jump to the largest files from the size preview. Watch attachment progress and cancel before choosing a destination. Ceres adds files one at a time and checks the ZIP without retaining every unpacked attachment.",
       "Home shows up to three task previews across overdue, due today and starred groups. Selecting another day changes the task list while habits stay on today. Recent notes and the larger Focus timer keep their own space.",
       "Journal removes routine save messages. Unsaved edits still show a warning. Clear a search without losing the selected date. Linked tasks now say Open journal entry.",
       "Task cards indicate photos. Tap the thumbnail in quick view to see the full photo. Notes avoids repeating pinned pages in Recent, and filtered searches can widen to the whole workspace.",
       "Quick capture stays on Home. Commands moved to Settings → Help. Valid backup previews show advice at 80% of the size or file count limits."
     ],
-    "build": "1.30.0 beta 2 · Build 68",
-    "tag": "v1.30.0-beta.2",
-    "ready": "794 Flutter tests and 166 screen checks passed. Upgraded from build 66 on the Android 15 emulator and reopened the workspace. Physical ARM64, TalkBack and cross-device restore checks remain open."
+    "build": "1.30.0 beta 3 · Build 69",
+    "tag": "v1.30.0-beta.3",
+    "ready": "800 Flutter tests and 166 screen checks passed. An unfinished draft survived an in-place upgrade from build 68 on the Android 15 emulator. Physical phone and photo performance checks are scheduled last, before the stable release decision."
   },
   {
     "v": "1.29",
