@@ -1,19 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.32",
-   "icon": "calendar",
-   "title": "Make Today easier to scan",
-   "desc": "Answer “What needs me today?” before asking anyone to configure Home.",
-   "body": [
-    "Home. Check how the three-task preview works on busy days. Test a single Continue row for the last useful page, with Recent expandable. Preserve existing layout preferences.",
-    "Tasks. Keep the vertical board. Collapse empty groups to a short heading with a plus button. During a move, reveal valid destinations. Keep group order stable while completing cards. Reuse the existing bulk date action for rescheduling.",
-    "Journal and review. Keep the date chevron, separate calendar and collapsible Moments. Offer unfinished tasks from the reviewed week inside Weekly review. Let the person choose what to reschedule, preserving recurrence. Optional On this day belongs inside Journal and starts off.",
-    "Keep quick and full details, drag and drop and vertical groups. Use the same star label on Home, cards and filters."
-   ],
-   "ready": "Check empty, light and busy days on a narrow device. Every group stays discoverable with large text. A selected date still shows its own agenda. Skip a recurring occurrence without duplicating the next one. Preserve the four tabs."
-  },
-  {
    "v": "1.33",
    "icon": "edit",
    "title": "Return to the exact passage",
@@ -84,6 +71,21 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.32",
+    "icon": "calendar",
+    "title": "Make Today easier to scan",
+    "desc": "Pick up your last page, scan three tasks and decide which deadlines to move.",
+    "body": [
+      "Home. Continue opens your last nonblank page. Expand Recent notes to see up to four more. The three-task preview balances overdue, due today and starred tasks. Pick a date in the seven-day strip to see that day on its own.",
+      "Tasks. The vertical board keeps its group order. Empty status groups have a short heading with an add button. Drag a card to see drop targets or use Move. The filter now says Starred.",
+      "Weekly review. Open Unfinished tasks for the displayed week. Select the tasks you want to reschedule, preview reminders and apply the new date. Undo restores the previous dates. Repeating tasks keep their schedule.",
+      "Journal. Turn on On this day in Journal tools to revisit entries and moments from the same date in previous years. Each workspace starts with this option off."
+    ],
+    "build": "1.32.0 beta 1 · Build 72",
+    "tag": "v1.32.0-beta.1",
+    "ready": "821 automated tests and 166 UI checks passed. The Android 15 emulator retained notes and a dated task when updating from 1.31. A deadline changed in Weekly review stayed on the new date after restart. Physical phone and image performance testing remains pending."
+  },
   {
     "v": "1.31",
     "icon": "search",
