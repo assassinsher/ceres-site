@@ -1,18 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.31",
-   "icon": "search",
-   "title": "Finish the photo workflow",
-   "desc": "Make a shared photo equally easy to see, change and find in every tab.",
-   "body": [
-    "Tasks. Open directly to the photo from a capture confirmation. Add Attach, Replace, Save a copy and Remove. Ask whether a change affects this occurrence or future repeats.",
-    "Search. Add Has photo across Tasks, Journal moments and Notes. Keep With attachments for all note files. Show the owning item and date in results. Allow saving a filtered search using the existing Favorites mechanism.",
-    "Capture. Keep the four destinations and draft picker. Show the pending count on Home only when there are drafts. Keep the destination above the keyboard."
-   ],
-   "ready": "Share the same photo to a task, note and moment. Find each offline, replace one, remove another, duplicate a recurring task, then back up and restore. Check that the untouched original survives and no other workspace appears."
-  },
-  {
    "v": "1.32",
    "icon": "calendar",
    "title": "Make Today easier to scan",
@@ -96,6 +84,20 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.31",
+    "icon": "search",
+    "title": "Photos in tasks, search and quick capture",
+    "desc": "Open the photo you just shared and find it later without remembering its title.",
+    "body": [
+      "Tasks. Tap Open after a photo capture to see it in full details. Attach from the camera or gallery. Photo options lets you replace, save a copy or remove. Choose one occurrence or include future repeats.",
+      "Search. Has photo works across tasks, journal moments, note images and covers. See the owner and date, save the filter and mark it as a favorite. With attachments still includes all note files.",
+      "Capture. The Home pencil counts pending drafts. Choose a draft or switch between New note, Task, Moment and Append above the keyboard."
+    ],
+    "build": "1.31.0 beta 1 · Build 71",
+    "tag": "v1.31.0-beta.1",
+    "ready": "816 Flutter tests and 166 screen checks passed. On Android 15, a shared photo draft survived an upgrade from build 70. Tests covered saved searches, repeat changes, duplicate independence, workspace isolation and restoring photos from a ZIP. Physical phone and image performance checks remain last."
+  },
   {
     "v": "1.30.1",
     "icon": "archive",
