@@ -1,19 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.33",
-   "icon": "edit",
-   "title": "Return to the exact passage",
-   "desc": "Turn a passage into a task, then get back to the sentence that prompted it.",
-   "body": [
-    "Linked tasks. Store a short passage anchor and nearby context when creating a task from selected text. Reuse the existing search highlight. On an ambiguous or edited passage, open the source and offer matches. Keep user edits to the task title independent.",
-    "Reading. Add named bookmarks and a quiet position indicator inside Outline. Keep Last edit separate from last read. Offer saved personal templates for recurring notes and journal entries, scoped to the workspace.",
-    "Editor. Retain the single keyboard-only strip, selection overlay, slash commands and fixed Undo/Redo. Offer pinning or reordering of common tools, with Reset. Keep the rest accessible from Format and Insert. Keep legacy Records data editable and exportable under Advanced.",
-    "Keep sections as the default and Tabs optional. Preserve the blank canvas, inline checklists, information tab and selection overlay. Let writers put their six favorite tools first. Avoid a second toolbar."
-   ],
-   "ready": "Create a task in chapter 12, rename the note, insert paragraphs above the selection and follow the link back. Repeat with duplicate text, missing text, a deleted source and 200% type. Back returns to the originating task without changing saved folds."
-  },
-  {
    "v": "1.34",
    "icon": "check",
    "title": "Fit Focus and Habits to real routines",
@@ -71,6 +58,22 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.33",
+    "icon": "edit",
+    "title": "Return to the exact passage",
+    "desc": "Follow a task back to the words you selected in a note or journal entry.",
+    "body": [
+      "Linked tasks. Select text and choose Create task. Change the title freely. In full task details, open the linked source to highlight the passage. If the words have changed, choose from likely matches when available. Back returns to the task.",
+      "Outline. See your current line and tap the bookmark icon to name a position. Use a bookmark to return after adding paragraphs. Last edit stays separate.",
+      "Templates. In Journal tools, save selected writing or the whole entry as a template. Preview before appending. In Notes, open Insert and choose Templates. Each workspace keeps its own collection.",
+      "Editor. Open Note actions, View, Note settings and Customize toolbar. Select up to six tools in order. Reset returns to the default. Undo and Redo stay fixed.",
+      "Design. Buttons, fields, menus and small labels now follow the same shape and type rules in light and dark mode."
+    ],
+    "build": "1.33.0 beta 1 · Build 73",
+    "tag": "v1.33.0-beta.1",
+    "ready": "829 automated tests and 168 UI checks passed. On the Android 15 emulator, an upgrade from 1.32 retained a note and task. A named bookmark survived a cold restart. Physical phone and image performance checks remain pending."
+  },
   {
     "v": "1.32",
     "icon": "calendar",
