@@ -1,18 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.30.1",
-   "icon": "archive",
-   "title": "Protect photo-heavy workspaces",
-   "desc": "Make a complete backup realistic for a growing journal or manuscript.",
-   "body": [
-    "Capacity. The current limit is 50 MiB. Keep the warning at 80% and the draft review. Increase capacity only after a full save, check and restore round trip succeeds.",
-    "Large ZIPs. Write to a temporary file and restore one attachment at a time. Keep the existing checksums and extraction limits. Extend progress and cancellation through the final write and restore. Read existing 1.28 backups.",
-    "Optional scheduling. After successful manual restore tests, offer scheduled local copies to a folder the user chooses. Show the last successful run and failures. Agree retention before deleting anything. Keep this off by default."
-   ],
-   "ready": "Restore a 100 MiB test workspace on the emulator first without missing photos, duplicated reminders or damage to the original. Test an interrupted export, full storage, missing media and a revoked folder permission. Keep the prior good copy."
-  },
-  {
    "v": "1.31",
    "icon": "search",
    "title": "Finish the photo workflow",
@@ -108,6 +96,20 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.30.1",
+    "icon": "archive",
+    "title": "Larger backups and scheduled copies",
+    "desc": "Save up to 128 MiB and choose whether Android makes daily or weekly copies.",
+    "body": [
+      "Back up. Review unfinished drafts and warnings at 80% of a limit. Ceres prepares the ZIP on disk, checks the saved bytes and keeps earlier copies. Use a private local folder that supports renaming.",
+      "Restore. Check a ZIP before opening it in a separate workspace. Files are restored one at a time with progress and cancellation. Backups from 1.28 still open. Each attachment can be up to 25 MiB.",
+      "Schedule. In Settings → Backups & files, expand Scheduled copies. It starts off for each workspace. Choose Daily or Weekly and a folder. Android controls timing. Check the last success or a problem here. Copies are unencrypted. Only you remove older ones."
+    ],
+    "build": "1.30.1 beta 1 · Build 70",
+    "tag": "v1.30.1-beta.1",
+    "ready": "808 Flutter tests and 166 screen checks passed. Android 15 emulator checks covered a 100 MiB round trip and daily and weekly copies. Tests also covered a 1.28 backup, interrupted writes, missing files and simulated full storage. Physical phone and image performance checks remain last before stable release."
+  },
   {
     "v": "1.30",
     "icon": "calendar",
