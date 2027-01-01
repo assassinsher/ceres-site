@@ -1,30 +1,18 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.35 RC checks",
-   "icon": "list",
-   "title": "Check photo opening and scrolling on a slower phone",
-   "desc": "RC 4 completed the first 120 Hz comparison and repeated cold searches. Investigate the first photo load, illustrated typing and the longest frames. Repeat with real photos, Battery Saver on and a slower ARM64 phone.",
-   "body": [
-    "Write and scroll. At 60 Hz, target at least 95% of frames within 16.7 ms and p95 key-to-visible-text within 50 ms. Include 100,000 words with and without headings, 20 photos, undo and a table with formatted cells.",
-    "Find and reopen. Target p95 warm search under 150 ms including visible results. Track cold startup to editable text separately. Compare 5,000 notes, 500 tasks, a running Focus session and multiple workspaces.",
-    "Memory and power. After ten open, edit and close cycles, compare retained memory after equal idle periods. Check for sustained growth and repeated photo decodes. Count disk writes while typing and leaving the timer alone. Run with battery saver on and off.",
-    "Photos. Compare cold opens, scrolling and reopening after ten cycles with 20 photos and with no photos. Record peak and retained memory, dropped frames, repeated decodes and thumbnail delays on each phone.",
-    "Integrity. Test interrupted saves, low storage, same-name workspaces, deleted sources, stale results, screen rotation and restoration on a second device. A faster build that loses work fails."
-   ],
-   "ready": "Run the same workloads on two ARM64 phones and compare with build 69. Preserve offline edits after a forced close following a confirmed save, backgrounding, low storage and rapid workspace switches. Fix regressions before moving on."
-  },
-  {
-   "v": "1.35",
+   "v": "1.35 stable",
    "icon": "shield",
-   "title": "Decide on a stable release",
-   "desc": "Use the measured results to decide whether to ship stable or continue the beta.",
+   "title": "Release the verified Android build",
+   "desc": "RC 5 is the last planned candidate. Freeze new features and check the cases below before promoting 1.35.",
    "body": [
+    "Search. Compare cold indexing over repeated starts on both phones. First matches showed up sooner in RC 5, but p95 completion rose from 157 to 172 ms. Check distant hits and empty results first. Keep p95 warm search below 150 ms.",
+    "Photos and typing. Repeat with original camera photos, a slower ARM64 phone and Battery Saver enabled. Check that images retain the reading position as they appear. Measure real keyboard input, scroll stalls and memory after ten cycles. Compare to build 69.",
+    "Performance targets. Keep 95% of frames within 16.7 ms at 60 Hz and p95 key-to-visible-text within 50 ms. At 120 Hz report presentation gaps and end-to-end frame time separately. Use 100,000 words, 20 photos, a formatted table and a running timer.",
     "Accessibility. Walk every tab, menu, popup, file picker and editor with TalkBack and a hardware keyboard. Check return focus, selected states, 200% type, landscape, reduced motion, dark mode and high contrast.",
     "Reliability. Upgrade in place from build 65. Compare with historical build 55 where available. Verify notifications, widgets, forced stops, date changes, cross-device restore and offline transfer. Use disposable workspaces only. Check delayed reminders, cross-device transfers and large documents on a slower ARM64 phone with battery saver enabled.",
-    "Release. Keep code signing and Android identity unchanged. Publish the APK, checksum, third-party notices and verified limitations. Keep remaining ideas in the backlog until the core workflows pass.",
-    "Keep searchable settings, widget privacy and empty workspaces. Show clearly which changes apply to every workspace. Keep the last saved file and the last verified file distinct.",
-    "Use short menus for choices, bottom sheets for grouped actions and a full screen for long edits. Preserve Back, focus and scroll position. Animate only the changed section, respect reduced motion and never delay typing for an animation."
+    "Integrity. Test interrupted saves, low storage, same-name workspaces, deleted sources, stale results, screen rotation and restoration on a second device. A faster build that loses work fails.",
+    "Release. Keep code signing and Android identity unchanged. Publish the APK, checksum, third-party notices and verified limitations. Keep remaining ideas in the backlog until the core workflows pass."
    ],
    "ready": "No unresolved data loss, unrecoverable save failures, blocked core interactions or repeatable crashes. Publish the two phone reports, measured budgets and any exceptions. A version number alone does not determine stability."
   },
@@ -32,8 +20,9 @@ const releases = {
    "v": "Later",
    "icon": "grid",
    "title": "Ideas after 1.35",
-   "desc": "Options to evaluate once the core Android experience is stable.",
+   "desc": "After stable, start with image sizing and search, then prioritize optional tools.",
    "body": [
+    "1.35.x · Smooth reading. Remember photo dimensions locally to prevent jumps. Reuse unchanged search results across launches with checks for stale and deleted entries. Keep the four tabs and avoid extra actions on Home.",
     "1.36 · Privacy. Optional device credential or biometric lock, hidden recent-app previews and clear access recovery. Keep widget details private by default. Device locking and backup encryption require separate decisions.",
     "1.37 · History. Bounded local snapshots, version comparison and selective restoration with a visible storage budget.",
     "1.38 · Android shortcuts. Explore Quick Settings capture, a habit widget, improved launcher actions and shortcuts.",
@@ -46,6 +35,20 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+   "v": "1.35 RC 5",
+   "icon": "check",
+   "title": "Load photos as you scroll and see Focus progress",
+   "desc": "The final planned candidate keeps note actions within reach, puts size next to word count and adds a quiet progress line to the Home timer.",
+   "body": [
+    "Motion. Tab icons respond locally. The calendar opens and closes with shorter transitions. Play and pause change in place. Reduced motion skips these transitions.",
+    "Notes. Long pages without tables or folds skip an extra indexing pass. Photos reserve space until the first frame arrives. In a scripted run on one phone the first illustrated open took 80.5 ms, down from 90.9 ms. Peak sampled memory fell from 447 to 383 MiB.",
+    "Phone checks. Scripted scrolling averaged 119.6 fps for prose and 119.2 fps with illustrations. Illustrated typing p95 improved from 14.8 to 13.6 ms. Slow cold search results took longer over 96 trials. See the phone report in the release for the limits of these tests."
+   ],
+   "build": "1.35.0 RC 5 · Build 79",
+   "tag": "v1.35.0-rc.5",
+   "ready": "851 automated tests and 172 UI checks passed. The signed RC 4 upgrade and saved edit survived a cold restart on Android 15. Physical checks used an isolated Android 16 test app."
+  },
   {
     "v": "1.35 RC 4",
     "icon": "check",
