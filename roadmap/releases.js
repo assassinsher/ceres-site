@@ -4,12 +4,12 @@ const releases = {
    "v": "1.35 stable",
    "icon": "shield",
    "title": "Release the verified Android build",
-   "desc": "RC 5 is the last planned candidate. Freeze new features and check the cases below before promoting 1.35.",
+   "desc": "Build 82 is available for testing. Check screen-reader speech, typing and large libraries on a second phone before promoting 1.35.",
    "body": [
     "Search. Compare cold indexing over repeated starts on both phones. First matches showed up sooner in RC 5, but p95 completion rose from 157 to 172 ms. Check distant hits and empty results first. Keep p95 warm search below 150 ms.",
     "Photos and typing. Repeat with original camera photos, a slower ARM64 phone and Battery Saver enabled. Check that images retain the reading position as they appear. Measure real keyboard input, scroll stalls and memory after ten cycles. Compare to build 69.",
     "Performance targets. Keep 95% of frames within 16.7 ms at 60 Hz and p95 key-to-visible-text within 50 ms. At 120 Hz report presentation gaps and end-to-end frame time separately. Use 100,000 words, 20 photos, a formatted table and a running timer.",
-    "Accessibility. Walk every tab, menu, popup, file picker and editor with TalkBack and a hardware keyboard. Check return focus, selected states, 200% type, landscape, reduced motion, dark mode and high contrast.",
+    "Accessibility. Walk every tab, menu, popup, file picker and editor with TalkBack and a hardware keyboard. Check return focus, selected states, Android text at 200% with the app capped at 150%, landscape, reduced motion, dark mode and high contrast.",
     "Reliability. Upgrade in place from build 65. Compare with historical build 55 where available. Verify notifications, widgets, forced stops, date changes, cross-device restore and offline transfer. Use disposable workspaces only. Check delayed reminders, cross-device transfers and large documents on a slower ARM64 phone with battery saver enabled.",
     "Integrity. Test interrupted saves, low storage, same-name workspaces, deleted sources, stale results, screen rotation and restoration on a second device. A faster build that loses work fails.",
     "Release. Keep code signing and Android identity unchanged. Publish the APK, checksum, third-party notices and verified limitations. Keep remaining ideas in the backlog until the core workflows pass."
@@ -35,6 +35,22 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+   "v": "1.35 RC 5 · 82",
+   "icon": "check",
+   "title": "Save moments, mark passages and plan tomorrow",
+   "desc": "Keep writing while the keyboard is open. Revisit five recent notes and choose how large text appears across Ceres.",
+   "body": [
+    "Interface size. Choose Small, Default or Larger in Settings. These apply 90%, 100% or 110% to Android text sizing, with a 150% ceiling. Editor text has the same three choices. Controls retain their touch targets.",
+    "Notes. Pages, Recent and Favorites have independent counts and collapse controls. Recent keeps five distinct visits. Favorites starts closed. The formatting row settles on complete tools beside fixed Undo and Redo. In long notes, bookmark a selection and return to it from Outline.",
+    "Journal. Save moment stays above the keyboard. Closing a draft asks before discarding it. A compact date replaces the week while writing in tight spaces. Find On this day in Settings and Week in words under Review for completed tasks, Focus time and habit progress.",
+    "Home and Tasks. Plan tomorrow after finishing the day’s due tasks. Choose unfinished tasks or add one for tomorrow. Undo a move above the action row. Create the first habit from Home. Change task status in one place.",
+    "Focus and search. Start and pause without shifting the dial or play button. Reduced motion skips the transition. Search keeps the content type beside results, with dates and attachments in Filters. Short windows keep the type selector in Filters when tabs cannot fit."
+   ],
+   "build": "1.35.0 RC 5 · Build 82",
+   "tag": "v1.35.0-rc.5-build82",
+   "ready": "294 distinct scripted checks passed across the Android 16 phone runs, including reruns after correcting test display sizes and asset loading. The signed APK upgraded build 79 on an Android 15 emulator and kept a note after restart. With TalkBack enabled there, keyboard navigation reached each task action and returned focus after closing Note info. Spoken feedback and physical TalkBack still need verification."
+  },
   {
    "v": "1.35 RC 5",
    "icon": "check",
