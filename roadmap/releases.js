@@ -3,8 +3,8 @@ const releases = {
   {
    "v": "1.35 RC checks",
    "icon": "list",
-   "title": "Complete both ARM64 phone reports",
-   "desc": "Build 75 is available. Investigate scrolling and typing delays, then compare against build 69 on two ARM64 phones, including a slower device.",
+   "title": "Check a slower phone and repeat cold starts",
+   "desc": "RC 2 was compared with RC 1 on one ARM64 phone with Battery Saver on. Repeat with Battery Saver off and on a slower phone. Investigate first search, first photo open and illustrated typing.",
    "body": [
     "Write and scroll. At 60 Hz, target at least 95% of frames within 16.7 ms and p95 key-to-visible-text within 50 ms. Include 100,000 words with and without headings, 20 photos, undo and a table with formatted cells.",
     "Find and reopen. Target p95 warm search under 150 ms including visible results. Track cold startup to editable text separately. Compare 5,000 notes, 500 tasks, a running Focus session and multiple workspaces.",
@@ -46,6 +46,20 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.35 RC 2",
+    "icon": "check",
+    "title": "Keep long notes responsive while typing",
+    "desc": "Editing a passage skips nearby tables and photos. Scrolling past a section no longer saves every temporary stop.",
+    "body": [
+      "Notes. Tap a paragraph to work in a smaller passage. Tap a table to edit cells, or choose Write in chapter for more context. Full page takes you back to the manuscript.",
+      "Saving. Only the reading position waits for scrolling to settle. Text edits retain the same autosave deadline, and leaving the app still flushes changes.",
+      "One Android 16 ARM64 phone with Xiaomi Battery Saver enabled and a 120 Hz cap. Plain-text p95 fell from 36 to 17 ms. Across ten illustrated edits, saved revisions fell from 20 to 10 and sampled peak memory fell from 471 to 425 MiB. Photo-heavy typing rose from 18.2 to 20.5 ms."
+    ],
+    "build": "1.35.0 RC 2 · Build 76",
+    "tag": "v1.35.0-rc.2",
+    "ready": "845 automated tests and 172 UI checks passed. The device comparison used generated content. Results measure Flutter frame submission. Physical display latency, a slower second device and cross-device restore remain open."
+  },
   {
     "v": "1.35 RC 1",
     "icon": "check",
