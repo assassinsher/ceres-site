@@ -1,10 +1,10 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.35 RC",
+   "v": "1.35 RC checks",
    "icon": "list",
-   "title": "Final checks on phones and photo-heavy pages",
-   "desc": "Run this last, after the feature work. Compare the release candidate with build 69 on two ARM64 phones, including a slower device.",
+   "title": "Complete both ARM64 phone reports",
+   "desc": "Build 75 is available. Investigate scrolling and typing delays, then compare against build 69 on two ARM64 phones, including a slower device.",
    "body": [
     "Write and scroll. At 60 Hz, target at least 95% of frames within 16.7 ms and p95 key-to-visible-text within 50 ms. Include 100,000 words with and without headings, 20 photos, undo and a table with formatted cells.",
     "Find and reopen. Target p95 warm search under 150 ms including visible results. Track cold startup to editable text separately. Compare 5,000 notes, 500 tasks, a running Focus session and multiple workspaces.",
@@ -46,6 +46,20 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.35 RC 1",
+    "icon": "check",
+    "title": "Edit tables in long notes without opening the whole page",
+    "desc": "Build 75 keeps table editing local, preserves formatted cells and scales down large previews. Available for testing.",
+    "body": [
+      "Notes. Tap a table cell to edit the table in place. Use Undo to revert the change or Full page to return to the manuscript. Bold, italic, underline and strikethrough remain visible.",
+      "Performance. Plain paragraphs skip extra formatting work. The editor reuses unchanged tables, limits preview dimensions and budgets less memory for pages with many images.",
+      "Testing. The signed update from build 69 preserved a note through rotation, backgrounding and a cold restart on Android 15. Tests also cover low-storage retry, switching between same-name workspaces and idle timer writes."
+    ],
+    "build": "1.35.0 RC 1 · Build 75",
+    "tag": "v1.35.0-rc.1",
+    "ready": "843 automated tests and 172 UI checks passed. Emulator scrolling fell short and typing results were mixed. Physical phone tests remain open. This candidate is for testing."
+  },
   {
     "v": "1.34",
     "icon": "check",
