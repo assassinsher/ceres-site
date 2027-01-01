@@ -31,7 +31,7 @@ function update(){expand.textContent=[...results.querySelectorAll('details')].ev
 function render(){
  active=sections.find(t=>'#'+t.toLowerCase()===location.hash)||'Upcoming';
  const q=search.value.trim().toLowerCase();
- const match=x=>!q||('v'+x.v+' '+[x.title,x.desc,x.build,x.ready,...x.body].join(' ')).toLowerCase().includes(q);
+ const match=x=>!q||('v'+x.v+' '+[x.title,x.desc,x.build,x.tag,x.ready,...x.body].join(' ')).toLowerCase().includes(q);
  const lists=Object.fromEntries(sections.map(t=>[t,releases[t].filter(match)]));
  let items=lists[active];
  $('nav').innerHTML=sections.map(t=>'<a href="#'+t.toLowerCase()+'" '+(t===active?'class="selected" aria-current="page"':'')+'>'+t+'<b>'+lists[t].length+'</b></a>').join('');
@@ -39,14 +39,14 @@ function render(){
  results.replaceChildren();expand.hidden=!items.length;expand.style.display=items.length?'':'none';
  if(!items.length){let empty=document.createElement('div');empty.className='empty';empty.innerHTML='<h2>No matches in '+active+'</h2><button>Clear search</button>';empty.lastChild.onclick=()=>{search.value='';render();search.focus()};results.append(empty)}
  for(let x of items){
- const el=document.createElement('details'),key=active+x.v;
- const medal=x===releases.Upcoming[0]?'Up next':x===releases.Finished[0]?'Current':'';
- if(medal)el.className='first';
- el.innerHTML='<summary><span class="ver">v'+x.v+'</span><i class="icon">'+svg(x.icon)+'</i><span class="copy"><span class="title">'+x.title+(medal?'<span class="tag">'+medal+'</span>':'')+'</span><span class="desc">'+x.desc+'</span></span><i class="toggle">'+svg('chev')+'</i></summary><div class="body"></div>';
+ const el=document.createElement('details'),key=active+(x.tag||x.v);
+ const medal=x===releases.Upcoming[0]?'Up next':x===releases.Finished[0]?'Current':x.proposed?'Proposed':'';
+ if(medal && !x.proposed)el.className='first';
+ el.innerHTML='<summary><span class="ver">'+(/^\d/.test(x.v)?'v':'')+x.v.replace('RC ', 'RC&nbsp;')+(x.code?'<small>Build '+x.code+'</small>':'')+'</span><i class="icon">'+svg(x.icon)+'</i><span class="copy"><span class="title">'+x.title+(medal?'<span class="tag">'+medal+'</span>':'')+'</span><span class="desc">'+x.desc+'</span></span><i class="toggle">'+svg('chev')+'</i></summary><div class="body"></div>';
  const body=el.lastChild;
  function add(tag,txt,parent=body){let node=document.createElement(tag);node.textContent=txt;parent.append(node);return node}
- add('h3',x.build||'Planned changes');x.body.forEach(p=>add('p',p));
- if(x.ready){let ready=add('div','');ready.className='ready';add('h3',x.build?'Verified':'Ready when',ready);add('p',x.ready,ready)}
+ add('h3',x.build||(x.v==='Scope'?'Design priorities':x.proposed?'Ideas to evaluate':'Planned changes'));x.body.forEach(p=>add('p',p));
+ if(x.ready){let ready=add('div','');ready.className='ready';add('h3',x.build?'Verified':x.proposed?'How to test it':'Ready when',ready);add('p',x.ready,ready)}
  if(active==='Finished' && !x.bundled){let a=add('a','Release files and checksums');a.href='https://github.com/assassinsher/ceres-site/releases/tag/'+(x.tag || 'v'+(x.v.split('.').length===2?x.v+'.0':x.v)+'-beta.1')}
  el.open=expanded.has(key);
  el.ontoggle=()=>{if(!el.isConnected)return;if(el.open)expanded.add(key);else expanded.delete(key);update()};
@@ -57,7 +57,7 @@ function render(){
 expand.onclick=()=>{const open=expand.textContent==='Expand all';results.querySelectorAll('details').forEach(el=>el.open=open);update()};
 search.oninput=render;
 window.onhashchange=render;
-$('.current').onclick=()=>{search.value='';expanded.add('Finished'+releases.Finished[0].v);if(location.hash==='#finished')render()};
+$('.current').onclick=()=>{search.value='';expanded.add('Finished'+(releases.Finished[0].tag||releases.Finished[0].v));if(location.hash==='#finished')render()};
 render();
 const dialog=$('dialog');
 $('#check').onclick=()=>dialog.showModal();

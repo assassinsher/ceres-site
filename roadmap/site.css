@@ -90,5 +90,5 @@ details{margin:0}details:before,summary:before{display:none}summary{grid-templat
 @media(min-width:701px) and (max-width:780px){nav{gap:14px}.find input{width:132px}.find kbd{display:none}}
 @media(max-width:700px){.ver{font-size:.84rem}footer{gap:10px}}
 
-.release-word{margin-left:-.45em}.current strong{white-space:nowrap}
-@media(max-width:420px){.release-word{display:none}.current{white-space:nowrap}#caption{font-size:.8rem}}
+.release-word{margin-left:-.45em}.current{max-width:100%;flex-wrap:wrap;row-gap:4px}.current strong{white-space:normal}.ver small{display:block;font:inherit;font-size:.84rem;color:var(--muted);margin-top:3px}.ver{white-space:normal}
+@media(max-width:420px){.release-word{display:none}.current{white-space:normal}#caption{font-size:.8rem}}

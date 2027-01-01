@@ -1,45 +1,112 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.35 stable",
+   "v": "1.35.0",
    "icon": "shield",
-   "title": "Release the verified Android build",
-   "desc": "Build 82 is available for testing. Check screen-reader speech, typing and large libraries on a second phone before promoting 1.35.",
+   "title": "Verify Android for the stable release",
+   "desc": "Test spoken TalkBack feedback on a phone, repeat typing and search on a slower device, and verify the system file picker before release.",
    "body": [
-    "Search. Compare cold indexing over repeated starts on both phones. First matches showed up sooner in RC 5, but p95 completion rose from 157 to 172 ms. Check distant hits and empty results first. Keep p95 warm search below 150 ms.",
+    "Search. Compare cold indexing over repeated starts on both phones. First matches showed up sooner in build 79, but p95 completion rose from 157 to 172 ms. Check distant hits and empty results first. Keep p95 warm search below 150 ms.",
     "Photos and typing. Repeat with original camera photos, a slower ARM64 phone and Battery Saver enabled. Check that images retain the reading position as they appear. Measure real keyboard input, scroll stalls and memory after ten cycles. Compare to build 69.",
     "Performance targets. Keep 95% of frames within 16.7 ms at 60 Hz and p95 key-to-visible-text within 50 ms. At 120 Hz report presentation gaps and end-to-end frame time separately. Use 100,000 words, 20 photos, a formatted table and a running timer.",
     "Accessibility. Walk every tab, menu, popup, file picker and editor with TalkBack and a hardware keyboard. Check return focus, selected states, Android text at 200% with the app capped at 150%, landscape, reduced motion, dark mode and high contrast.",
-    "Reliability. Upgrade in place from build 65. Compare with historical build 55 where available. Verify notifications, widgets, forced stops, date changes, cross-device restore and offline transfer. Use disposable workspaces only. Check delayed reminders, cross-device transfers and large documents on a slower ARM64 phone with battery saver enabled.",
+    "Reliability. Check the signed update from build 82, older workspaces and cross-device restore with disposable data. Test delayed reminders, widgets, forced stops, date changes, low storage and offline transfers.",
     "Integrity. Test interrupted saves, low storage, same-name workspaces, deleted sources, stale results, screen rotation and restoration on a second device. A faster build that loses work fails.",
     "Release. Keep code signing and Android identity unchanged. Publish the APK, checksum, third-party notices and verified limitations. Keep remaining ideas in the backlog until the core workflows pass."
    ],
    "ready": "No unresolved data loss, unrecoverable save failures, blocked core interactions or repeatable crashes. Publish the two phone reports, measured budgets and any exceptions. A version number alone does not determine stability."
   },
   {
-   "v": "Later",
-   "icon": "grid",
-   "title": "Ideas after 1.35",
-   "desc": "After stable, start with image sizing and search, then prioritize optional tools.",
+   "v": "1.35.x",
+   "icon": "search",
+   "title": "Keep your place in long notes",
+   "desc": "Open a photo-heavy chapter without losing your line, then find a passage even just after reopening Ceres.",
    "body": [
-    "1.35.x · Smooth reading. Remember photo dimensions locally to prevent jumps. Reuse unchanged search results across launches with checks for stale and deleted entries. Keep the four tabs and avoid extra actions on Home.",
-    "1.36 · Privacy. Optional device credential or biometric lock, hidden recent-app previews and clear access recovery. Keep widget details private by default. Device locking and backup encryption require separate decisions.",
-    "1.37 · History. Bounded local snapshots, version comparison and selective restoration with a visible storage budget.",
-    "1.38 · Android shortcuts. Explore Quick Settings capture, a habit widget, improved launcher actions and shortcuts.",
-    "1.39 · Portability. Evaluate encrypted exports and scheduled local copies after verifying manual restore, permissions and retention.",
-    "1.40 · Desktop evaluation. Revisit Windows only after the Android experience is dependable. Reuse tested Flutter components.",
+    "Save image dimensions locally so the editor reserves the right amount of space before a photo loads.",
+    "Reuse the search index for unchanged notes. Refresh only edited pages and remove deleted results immediately.",
+    "Offer a temporary “Jump back” action after following a search result or backlink. Return to the original paragraph and cursor."
+   ],
+   "ready": "Measure 100,000 words and 20 photos on both phones. Keep the visible paragraph in place and return warm results in under 150 ms for 95% of searches.",
+   "proposed": true
+  },
+  {
+   "v": "1.36",
+   "icon": "shield",
+   "title": "Choose what stays private",
+   "desc": "Hide note and journal previews when switching apps or sharing a phone.",
+   "body": [
+    "Offer a device credential or biometric lock with a clear fallback and a choice of lock delay.",
+    "Let widgets show counts alone. Hide the workspace preview in Android Recents when privacy mode is on.",
+    "Keep lock settings independent of backup encryption. Explain what is visible outside the app."
+   ],
+   "ready": "Verify that widgets, search shortcuts and the app switcher respect the setting after a restart.",
+   "proposed": true
+  },
+  {
+   "v": "1.37",
+   "icon": "edit",
+   "title": "Recover a paragraph and repair links",
+   "desc": "Bring back one section of a note without losing the rest of today’s edits.",
+   "body": [
+    "Keep a limited local history with a visible storage budget. Compare two versions and restore a selected passage as a new revision.",
+    "In Links and backlinks, list missing destinations. Preview a replacement and reconnect the link only after confirmation."
+   ],
+   "ready": "Preserve later edits and images. Make a repair reversible and never guess between pages with the same title.",
+   "proposed": true
+  },
+  {
+   "v": "1.38",
+   "icon": "calendar",
+   "title": "Capture an idea from Android",
+   "desc": "Save a thought or update a habit without opening another Home panel.",
+   "body": [
+    "Offer a Quick Settings tile, launcher shortcuts and an optional habit widget.",
+    "Add a Share to Ceres preview for selected text. Choose a workspace and append to an existing note or make a task."
+   ],
+   "ready": "Cancel without saving. Preserve the destination across rotation and prevent duplicate entries after retrying.",
+   "proposed": true
+  },
+  {
+   "v": "1.39",
+   "icon": "archive",
+   "title": "Check a backup before restoring",
+   "desc": "See which notes, photos and attachments a backup contains before changing any workspace.",
+   "body": [
+    "Run an offline integrity check and flag missing files. Show counts and estimated storage needs.",
+    "Offer a restore into a separate workspace for comparison. Evaluate encrypted exports and scheduled copies after testing manual restore and permissions."
+   ],
+   "ready": "A damaged archive leaves the active workspace untouched. Test a complete round trip on another device.",
+   "proposed": true
+  },
+  {
+   "v": "1.40",
+   "icon": "grid",
+   "title": "Evaluate Windows support",
+   "desc": "Revisit desktop work after Android is dependable.",
+   "body": [
+    "Prototype keyboard navigation, a resizable folder tree and side-by-side reading using shared Flutter components.",
+    "Test moving a workspace between Android and Windows without a cloud account."
+   ],
+   "ready": "Verify that links, photos, timestamps and formatting survive transfer before committing to a desktop release.",
+   "proposed": true
+  },
+  {
+   "v": "Scope",
+   "icon": "grid",
+   "title": "Keep the four tabs simple",
+   "desc": "Keep useful specialist tools available without adding more panels to Home.",
+   "body": [
     "Keep secondary. Keep Records editable, CSV import and export, Markdown source, commands and advanced formatting under their existing menus. Keep mood, energy, timestamps and statistics optional. Reduce repeated creation actions and lengthy empty states.",
     "Defer. Task dependencies, Gantt charts, separate boards, extra priority levels, database builders, AI summaries, accounts, competitive streaks, social features and extra tabs. Protect empty workspaces, offline operation and free, open-source dependencies."
-   ],
-   "ready": "Prioritize reliability, a small interface and fast offline use before adding more tools."
+   ]
   }
  ],
  "Finished": [
   {
-   "v": "1.35 RC 5 · 82",
+   "v": "1.35.0 RC 5",
    "icon": "check",
    "title": "Save moments, mark passages and plan tomorrow",
-   "desc": "Keep writing while the keyboard is open. Revisit five recent notes and choose how large text appears across Ceres.",
+   "desc": "Build 82 keeps five recent notes, adds passage bookmarks and lets you choose Small, Default or Larger text.",
    "body": [
     "Interface size. Choose Small, Default or Larger in Settings. These apply 90%, 100% or 110% to Android text sizing, with a 150% ceiling. Editor text has the same three choices. Controls retain their touch targets.",
     "Notes. Pages, Recent and Favorites have independent counts and collapse controls. Recent keeps five distinct visits. Favorites starts closed. The formatting row settles on complete tools beside fixed Undo and Redo. In long notes, bookmark a selection and return to it from Outline.",
@@ -47,23 +114,25 @@ const releases = {
     "Home and Tasks. Plan tomorrow after finishing the day’s due tasks. Choose unfinished tasks or add one for tomorrow. Undo a move above the action row. Create the first habit from Home. Change task status in one place.",
     "Focus and search. Start and pause without shifting the dial or play button. Reduced motion skips the transition. Search keeps the content type beside results, with dates and attachments in Filters. Short windows keep the type selector in Filters when tabs cannot fit."
    ],
-   "build": "1.35.0 RC 5 · Build 82",
+   "build": "Ceres 1.35.0 RC 5 (Build 82)",
    "tag": "v1.35.0-rc.5-build82",
-   "ready": "294 distinct scripted checks passed across the Android 16 phone runs, including reruns after correcting test display sizes and asset loading. The signed APK upgraded build 79 on an Android 15 emulator and kept a note after restart. With TalkBack enabled there, keyboard navigation reached each task action and returned focus after closing Note info. Spoken feedback and physical TalkBack still need verification."
+   "ready": "294 distinct scripted checks passed across the Android 16 phone runs, including reruns after correcting test display sizes and asset loading. The signed APK upgraded build 79 on an Android 15 emulator and kept a note after restart. With TalkBack enabled there, keyboard navigation reached each task action and returned focus after closing Note info. Spoken feedback and physical TalkBack still need verification.",
+   "code": 82
   },
   {
-   "v": "1.35 RC 5",
+   "v": "1.35.0 RC 5",
    "icon": "check",
    "title": "Load photos as you scroll and see Focus progress",
-   "desc": "The final planned candidate keeps note actions within reach, puts size next to word count and adds a quiet progress line to the Home timer.",
+   "desc": "Build 79 keeps note actions within reach, puts size next to word count and adds a quiet progress line to the Home timer.",
    "body": [
     "Motion. Tab icons respond locally. The calendar opens and closes with shorter transitions. Play and pause change in place. Reduced motion skips these transitions.",
     "Notes. Long pages without tables or folds skip an extra indexing pass. Photos reserve space until the first frame arrives. In a scripted run on one phone the first illustrated open took 80.5 ms, down from 90.9 ms. Peak sampled memory fell from 447 to 383 MiB.",
     "Phone checks. Scripted scrolling averaged 119.6 fps for prose and 119.2 fps with illustrations. Illustrated typing p95 improved from 14.8 to 13.6 ms. Slow cold search results took longer over 96 trials. See the phone report in the release for the limits of these tests."
    ],
-   "build": "1.35.0 RC 5 · Build 79",
+   "build": "Ceres 1.35.0 RC 5 (Build 79)",
    "tag": "v1.35.0-rc.5",
-   "ready": "851 automated tests and 172 UI checks passed. The signed RC 4 upgrade and saved edit survived a cold restart on Android 15. Physical checks used an isolated Android 16 test app."
+   "ready": "851 automated tests and 172 UI checks passed. The signed RC 4 upgrade and saved edit survived a cold restart on Android 15. Physical checks used an isolated Android 16 test app.",
+   "code": 79
   },
   {
     "v": "1.35 RC 4",
