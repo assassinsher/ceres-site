@@ -4,7 +4,7 @@ const releases = {
    "v": "1.35 RC checks",
    "icon": "list",
    "title": "Check a slower phone and repeat cold starts",
-   "desc": "RC 2 was compared with RC 1 on one ARM64 phone with Battery Saver on. Repeat with Battery Saver off and on a slower phone. Investigate first search, first photo open and illustrated typing.",
+   "desc": "RC 3 completed a comparison on one ARM64 phone with Battery Saver off. Repeat on a slower phone and with Battery Saver on. Time filtered searches and later results, test real photos and check frame times against the 8.3 ms budget at 120 Hz.",
    "body": [
     "Write and scroll. At 60 Hz, target at least 95% of frames within 16.7 ms and p95 key-to-visible-text within 50 ms. Include 100,000 words with and without headings, 20 photos, undo and a table with formatted cells.",
     "Find and reopen. Target p95 warm search under 150 ms including visible results. Track cold startup to editable text separately. Compare 5,000 notes, 500 tasks, a running Focus session and multiple workspaces.",
@@ -46,6 +46,20 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.35 RC 3",
+    "icon": "check",
+    "title": "Show early matches and lighten long edits",
+    "desc": "Search can show matching pages while the full index opens. Typing in a passage reuses the text on either side of the cursor.",
+    "body": [
+      "Notes. Edits in a passage no longer rebuild the whole manuscript on every keystroke. Saving, search and export see the latest text. The autosave deadline stays the same.",
+      "Search. In large workspaces the first few matching notes can appear while the rest load. Filters, files and matches later in the workspace still depend on the complete index.",
+      "On one Android 16 phone with Battery Saver off and adaptive refresh up to 120 Hz, the first matching note appeared in 18.2 ms, down from 295.2 ms. Index preparation took 121.5 ms. Illustrated typing p95 fell from 15.5 to 13.4 ms and plain typing from 18.6 to 13.3 ms. These timings end at Flutter frame submission."
+    ],
+    "build": "1.35.0 RC 3 · Build 77",
+    "tag": "v1.35.0-rc.3",
+    "ready": "847 automated tests and 172 UI checks passed. The signed RC 2 upgrade preserved an existing note on Android 15. Repeat cold runs, a slower device and physical input-to-display timing remain open."
+  },
   {
     "v": "1.35 RC 2",
     "icon": "check",
