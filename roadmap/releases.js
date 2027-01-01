@@ -1,18 +1,6 @@
 const releases = {
  "Upcoming": [
   {
-   "v": "1.34",
-   "icon": "check",
-   "title": "Fit Focus and Habits to real routines",
-   "desc": "Make the existing tools easier to use without adding another destination.",
-   "body": [
-    "Habits. Let a water habit add 250 ml, reading add 10 pages and exercise add 15 minutes. Preserve the current default step if no custom value is chosen. Offer exact entry and Undo.",
-    "Focus. Add named durations under the clock. Offer count-up only if there is demand. Keep the Home bar, play button, reset and full-screen dial. Allow a task and its related habit to share a session without double counting.",
-    "Weekly review. Offer a short text summary of completed sessions, habit totals and outstanding tasks. Keep it private and optional. Avoid scores, streak pressure and notifications for missed days."
-   ],
-   "ready": "Pause, restart, cross midnight and switch workspaces mid-session. Count completed work once, preserve partial habit totals and keep widget details private. Test reminder delivery under battery saver."
-  },
-  {
    "v": "1.35 RC",
    "icon": "list",
    "title": "Final checks on phones and photo-heavy pages",
@@ -58,6 +46,21 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.34",
+    "icon": "check",
+    "title": "Fit Focus and Habits to real routines",
+    "desc": "Save a timer you use often, log a measured habit in one tap and review your week privately.",
+    "body": [
+      "Habits. In Daily target, set Quick add to 250 ml, 10 pages or 15 minutes. Leave it blank for the original 5 minutes or 1 unit. Edit total and Undo remain available.",
+      "Focus. Choose Quick start, Standard or Deep work under the idle clock. Create up to 12 named durations per workspace. Reset a paused round before changing the preset.",
+      "Shared sessions. Enable Link to Focus on a minutes habit. Select a task and use Link habit. One finished round adds minutes to the eligible habit on the finish date and records a single session.",
+      "Weekly review. Expand Week in words in Journal tools for completed sessions, habit totals and open tasks due that week. The recap stays local and leaves the journal entry untouched."
+    ],
+    "build": "1.34.0 beta 1 · Build 74",
+    "tag": "v1.34.0-beta.1",
+    "ready": "839 automated tests and 170 UI checks passed. Upgrading from 1.33 on the Android 15 emulator preserved a paused timer and an existing note. The Android timer notification arrived about 45 seconds late with Battery Saver enabled and inexact alarms. No task or habit name appeared. Physical device and photo-heavy checks remain for 1.35 RC."
+  },
   {
     "v": "1.33",
     "icon": "edit",
