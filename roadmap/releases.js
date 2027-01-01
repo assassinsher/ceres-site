@@ -3,8 +3,8 @@ const releases = {
   {
    "v": "1.35 RC checks",
    "icon": "list",
-   "title": "Check a slower phone and repeat cold starts",
-   "desc": "RC 3 completed a comparison on one ARM64 phone with Battery Saver off. Repeat on a slower phone and with Battery Saver on. Time filtered searches and later results, test real photos and check frame times against the 8.3 ms budget at 120 Hz.",
+   "title": "Check photo opening and scrolling on a slower phone",
+   "desc": "RC 4 completed the first 120 Hz comparison and repeated cold searches. Investigate the first photo load, illustrated typing and the longest frames. Repeat with real photos, Battery Saver on and a slower ARM64 phone.",
    "body": [
     "Write and scroll. At 60 Hz, target at least 95% of frames within 16.7 ms and p95 key-to-visible-text within 50 ms. Include 100,000 words with and without headings, 20 photos, undo and a table with formatted cells.",
     "Find and reopen. Target p95 warm search under 150 ms including visible results. Track cold startup to editable text separately. Compare 5,000 notes, 500 tasks, a running Focus session and multiple workspaces.",
@@ -46,6 +46,20 @@ const releases = {
   }
  ],
  "Finished": [
+  {
+    "v": "1.35 RC 4",
+    "icon": "check",
+    "title": "Search inside Notes sooner and check 120 Hz scrolling",
+    "desc": "Notes can show matches before indexing finishes. Long pages do less work when headings and standalone photos scroll into view.",
+    "body": [
+      "Search. In the matched 24-query runs, a first match in the Notes filter took 15.1 ms instead of 131.4 ms at the median. An early match in All took 17.6 ms instead of 12.9 ms. Distant matches still wait for indexing.",
+      "Scrolling. On one Android 16 phone with Battery Saver off, scripted scrolling averaged about 119 fps. Both rendering stages individually finished within 8.33 ms on over 99% of frames. Total latency met that stricter budget on 63% of prose frames and 77% of illustrated frames.",
+      "Validation. RC 4 completed 96 cold-index searches over four process starts. Illustrated typing p95 rose from 13.0 to 14.8 ms. The first illustrated open took 90.9 ms versus 79.0 ms. Repeat these checks with real photos."
+    ],
+    "build": "1.35.0 RC 4 · Build 78",
+    "tag": "v1.35.0-rc.4",
+    "ready": "849 automated tests and 172 UI checks passed. An RC 3 upgrade preserved a note through a cold restart. A second phone, cross-device restore and physical input latency remain open."
+  },
   {
     "v": "1.35 RC 3",
     "icon": "check",
